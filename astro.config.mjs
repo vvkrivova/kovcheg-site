@@ -2,7 +2,8 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://kovcheg-samara.ru',
+  site: process.env.ASTRO_SITE || 'https://kovcheg-samara.ru',
+  base: process.env.ASTRO_BASE || '/',
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'hover',
