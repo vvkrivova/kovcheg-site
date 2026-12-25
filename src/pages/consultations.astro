@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { SPECIALISTS } from '../data/team';
+import { SITE } from '../data/site';
+
+const consultingDoctors = SPECIALISTS.filter(
+  (s) => s.slug === 'golomazov' || s.slug === 'berezhnaya'
+);
+---
+
+<BaseLayout
+  title="Консультации и групповая терапия"
+  description="Очные и онлайн-консультации психиатра-нарколога или психолога, амбулаторная программа КПТ после выписки и группа для близких в МРЦ «Ковчег»."
+>
+  <PageHero
+    title="Консультации и групповая терапия"
+    subtitle="Очный приём в Самаре или онлайн из любого города России и СНГ. Специалист разберёт ситуацию и подберёт программу лечения."
+  />
+
+  <!-- Форматы индивидуальной консультации -->
+  <section class="bg-surface py-14 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <article class="polar-hero text-surface rounded-[22px] p-7 md:p-9 flex flex-col justify-between gap-7">
+          <div>
+            <h2 class="text-[24px] leading-[1.2] font-medium tracking-[-0.02em] text-surface">
+              Первичная консультация
+            </h2>
+            <div class="text-[32px] leading-none font-medium tracking-[-0.03em] text-mint tabular-nums mt-4">
+              3&nbsp;500&nbsp;₽
+            </div>
+            <p class="text-[15px] text-[#EFF8FB] mt-4 leading-relaxed">
+              1–2 часа · очно в клинике или онлайн. Подробный разбор ситуации, ответы на вопросы и план лечения от врача психиатра-нарколога или психолога.
+            </p>
+          </div>
+
+          <div class="pt-5 border-t border-surface/20">
+            <button
+              type="button"
+              data-open-callback
+              data-callback-subject="Первичная консультация (очно или онлайн)"
+              data-callback-source="consultations-primary"
+              class="inline-flex items-center justify-center h-11 px-6 rounded-[12px] bg-mint hover:bg-mint-hover text-obsidian text-[14px] font-medium transition-colors cursor-pointer"
+            >
+              Записаться на консультацию
+            </button>
+          </div>
+        </article>
+
+        <article class="bg-mist border border-hairline rounded-[22px] p-7 md:p-9 flex flex-col justify-between gap-7">
+          <div>
+            <h2 class="text-[24px] leading-[1.2] font-medium tracking-[-0.02em] text-obsidian">
+              Первичный разговор по телефону
+            </h2>
+            <div class="text-[32px] leading-none font-medium tracking-[-0.03em] text-pine mt-4">
+              Бесплатно
+            </div>
+            <p class="text-[15px] text-sage-ink mt-4 leading-relaxed">
+              15 минут со специалистом клиники. Можно обратиться за себя или за близкого, без постановки на учёт и передачи данных.
+            </p>
+          </div>
+
+          <div class="pt-5 border-t border-hairline flex flex-wrap items-center gap-3">
+            <a
+              href={SITE.phoneHref}
+              class="inline-flex items-center justify-center h-11 px-6 rounded-[12px] bg-pine hover:bg-pine-hover text-surface text-[14px] font-medium transition-colors"
+            >
+              Позвонить нам
+            </a>
+            <a
+              href="/prices"
+              class="text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 px-2 transition-colors"
+            >
+              Все цены →
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Групповая терапия (тёмная контрастная секция) -->
+  <section id="groups" class="bg-obsidian text-surface py-14 md:py-18 scroll-mt-24" aria-labelledby="groups-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <h2 id="groups-heading" class="type-h2 text-surface mb-8">Групповая терапия</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="rounded-[20px] bg-surface/[0.06] border border-surface/15 p-7 md:p-9 flex flex-col justify-between gap-8">
+          <div>
+            <h3 class="type-h3 text-surface">Групповая терапия после выписки (КПТ)</h3>
+            <p class="text-[15px] text-sage mt-3 leading-relaxed">
+              Групповая терапия для адаптации человека к жизни без употребления после курса реабилитации. 35 занятий, 2 раза в неделю.
+            </p>
+          </div>
+          <div class="pt-5 border-t border-surface/15 flex flex-wrap items-baseline justify-between gap-4">
+            <span class="text-[20px] font-medium text-mint tabular-nums">70&nbsp;000&nbsp;₽ за 35 занятий</span>
+            <button
+              type="button"
+              data-open-callback
+              data-callback-subject="Амбулаторная программа КПТ (35 занятий)"
+              data-callback-source="consultations-cbt"
+              class="text-[14px] font-medium text-surface hover:text-mint underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              Записаться →
+            </button>
+          </div>
+        </article>
+
+        <article class="rounded-[20px] bg-surface/[0.06] border border-surface/15 p-7 md:p-9 flex flex-col justify-between gap-8">
+          <div>
+            <h3 class="type-h3 text-surface">Группа для близких</h3>
+            <p class="text-[15px] text-sage mt-3 leading-relaxed">
+              Занятия для семьи человека с зависимостью в амбулаторном формате. Реабилитация при созависимости и поддержка родственников.
+            </p>
+          </div>
+          <div class="pt-5 border-t border-surface/15 flex flex-wrap items-baseline justify-between gap-4">
+            <span class="text-[20px] font-medium text-mint tabular-nums">1&nbsp;500&nbsp;₽ · 2 часа</span>
+            <a
+              href="/relatives"
+              class="text-[14px] font-medium text-surface hover:text-mint underline underline-offset-4 transition-colors"
+            >
+              Помощь близким →
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Консультацию ведут -->
+  <section class="bg-fog border-t border-hairline py-14 md:py-18" aria-labelledby="consulting-doctors-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <h2 id="consulting-doctors-heading" class="type-h2 text-obsidian">Консультацию ведут</h2>
+        <a
+          href="/team"
+          class="text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+        >
+          Посмотреть всех →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {consultingDoctors.map((doc) => (
+          <DoctorCard specialist={doc} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock sourcePage="/consultations" />
+</BaseLayout>

@@ -1,0 +1,175 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CallbackModal from '../components/CallbackModal.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  headerTheme?: 'light' | 'teal';
+}
+
+const {
+  title,
+  description = 'Медицинский реабилитационный центр «Ковчег» в Самаре. Лечение алкоголизма и наркомании без кодировок и запретов с 1992 года. Круглосуточная консультация.',
+  headerTheme = 'light',
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const siteOrigin = Astro.site ?? new URL('https://kovcheg-samara.ru');
+const canonicalUrl = new URL(currentPath, siteOrigin).toString();
+const ogImageUrl = new URL('/og-image.png', siteOrigin).toString();
+const fullTitle = `${title} — ${SITE.shortLegalName}`;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.shortLegalName} />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="МРЦ «Ковчег» в Самаре — лечение зависимостей без кодировок и запретов" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="theme-color" content="#19748A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-surface text-obsidian flex flex-col min-h-dvh">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-[12px] focus:bg-obsidian focus:text-white text-[14px]"
+    >
+      Перейти к основному содержанию
+    </a>
+
+    <Header currentPath={currentPath} theme={headerTheme} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <CallbackModal />
+
+    <!-- Smart mobile thumb-zone action bar (hidden on Hero, Contact, Footer, open dialogs/drawer) -->
+    <div
+      id="mobile-bottom-bar"
+      data-hidden="false"
+      class="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-surface/95 backdrop-blur-md border-t border-hairline px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] transition-[opacity,transform] duration-200"
+      role="region"
+      aria-label="Быстрая связь"
+    >
+      <div class="grid grid-cols-2 gap-2.5 max-w-[520px] mx-auto">
+        <a
+          href={SITE.phoneHref}
+          class="inline-flex items-center justify-center gap-2 h-11 px-3 rounded-[14px] bg-fog text-obsidian text-[14px] font-medium"
+        >
+          <svg class="w-4 h-4 text-pine shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path
+              d="M3.5 4.5a1.5 1.5 0 011.5-1.5h2.1a1.5 1.5 0 011.45 1.12l.55 2.2a1.5 1.5 0 01-.4 1.44l-1.15 1.15a11.5 11.5 0 004.54 4.54l1.15-1.15a1.5 1.5 0 011.44-.4l2.2.55A1.5 1.5 0 0118 13.9V16a1.5 1.5 0 01-1.5 1.5h-.75C8.7 17.5 2.5 11.3 2.5 4.25v.25z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Позвонить 24/7</span>
+        </a>
+        <button
+          type="button"
+          data-open-callback
+          data-callback-subject="Напишем текстом — без звонка"
+          data-callback-source="mobile-bar"
+          data-callback-channel="telegram"
+          data-callback-window="text-only"
+          class="inline-flex items-center justify-center h-11 px-3 rounded-[14px] bg-pine hover:bg-pine-hover text-surface text-[14px] font-medium cursor-pointer transition-colors"
+        >
+          Написать тихо
+        </button>
+      </div>
+    </div>
+
+    <style>
+      #mobile-bottom-bar[data-hidden="true"] {
+        opacity: 0;
+        transform: translateY(100%);
+        pointer-events: none;
+      }
+    </style>
+
+    <script>
+      import Lenis from 'lenis';
+      import { attachPhoneMask } from '../lib/phone';
+
+      attachPhoneMask();
+
+      // Smart mobile bar visibility: never duplicate Hero CTA or cover Contact/Footer/Dialogs
+      const bottomBar = document.getElementById('mobile-bottom-bar');
+      if (bottomBar) {
+        const heroEl = document.getElementById('home-hero');
+        const contactEl = document.getElementById('contact-form') ?? document.getElementById('business-contact');
+        const footerEl = document.querySelector('footer');
+        const drawerEl = document.getElementById('mobile-nav-drawer');
+
+        let heroVisible = Boolean(heroEl);
+        let contactVisible = false;
+        let footerVisible = false;
+
+        const syncBar = () => {
+          const anyDialog = Boolean(document.querySelector('dialog[open]'));
+          const drawerOpen = Boolean(drawerEl && !drawerEl.hidden);
+          const hide = heroVisible || contactVisible || footerVisible || anyDialog || drawerOpen;
+          bottomBar.dataset.hidden = String(hide);
+          if (hide) bottomBar.setAttribute('inert', '');
+          else bottomBar.removeAttribute('inert');
+        };
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.target === heroEl) heroVisible = entry.isIntersecting;
+                if (entry.target === contactEl) contactVisible = entry.isIntersecting;
+                if (entry.target === footerEl) footerVisible = entry.isIntersecting;
+              });
+              syncBar();
+            },
+            { threshold: 0.08 }
+          );
+          if (heroEl) io.observe(heroEl);
+          if (contactEl) io.observe(contactEl);
+          if (footerEl) io.observe(footerEl);
+        }
+
+        window.addEventListener('kovcheg:ui-overlay', syncBar);
+        syncBar();
+      }
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion) {
+        new Lenis({
+          autoRaf: true,
+          lerp: 0.22,
+          wheelMultiplier: 1.3,
+          smoothWheel: true,
+          anchors: { offset: -84 },
+          prevent: (node) => Boolean(node.closest('dialog, [data-lenis-prevent]')),
+        });
+      }
+    </script>
+  </body>
+</html>

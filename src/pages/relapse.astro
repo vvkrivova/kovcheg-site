@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+
+const relapseSteps = [
+  {
+    num: '01',
+    title: 'Консультация',
+    text: 'Приходит сам человек или его близкий. Врач психиатр-нарколог разбирается в ситуации и предлагает формат лечения.',
+    cta: '3\u00A0500\u00A0₽ →',
+    href: '/consultations',
+  },
+  {
+    num: '02',
+    title: 'Вывод из запоя',
+    text: 'Амбулаторно или в стационаре, от 1 до 10 дней. Перед капельницей врач психиатр-нарколог осматривает человека.',
+    cta: 'от 5\u00A0000\u00A0₽ →',
+    href: '/detox',
+  },
+  {
+    num: '03',
+    title: 'Реабилитация или группа',
+    text: 'Реабилитация в стационаре 14 дней, а после выписки — группа, которую ведёт врач психиатр-нарколог.',
+    cta: '14 дней · 126\u00A0000\u00A0₽ →',
+    href: '/rehab',
+  },
+];
+
+const afterDischargePrices = [
+  {
+    name: 'Группа с врачом психиатром-наркологом после выписки, 3 часа, 1 раз в неделю',
+    price: '2\u00A0000\u00A0₽',
+  },
+  {
+    name: 'Консультация психиатра-нарколога после выписки',
+    price: '5\u00A0000\u00A0₽',
+  },
+  {
+    name: 'Амбулаторная программа: 35 занятий групповой терапии (КПТ), 2 раза в неделю',
+    price: '70\u00A0000\u00A0₽',
+  },
+  {
+    name: 'Разговор с психологом по телефону, 15 минут',
+    price: 'бесплатно',
+    isFree: true,
+  },
+];
+
+const relapseFaq = [
+  {
+    question: 'Вы кодируете?',
+    answer:
+      'Нет. Мы работаем с причиной зависимости. Если человек уже кодировался и сорвался, это частая история — с ней к нам и приходят.',
+  },
+  {
+    question: 'Сколько длится лечение?',
+    answer:
+      'Стационар 14 дней. Если нужен вывод из запоя, до этого ещё от 1 до 10 дней. После выписки человек ходит в группу с врачом психиатром-наркологом столько, сколько ему нужно.',
+  },
+];
+---
+
+<BaseLayout
+  title="Что делать при срыве"
+  description="Срыв не значит, что всё было зря. Почему кодировка держит только до поры и с чего начать восстановление в МРЦ «Ковчег» в Самаре."
+>
+  <PageHero
+    title="Что делать при срыве?"
+    subtitle="Срыв не значит, что всё было зря. Расскажем, почему запрет держит только до поры и что можно сделать дальше."
+    subtitleNoWrap={true}
+  />
+
+  <!-- Видео из подкаста + объяснение -->
+  <section class="bg-surface py-14 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <figure class="lg:col-span-5 space-y-3">
+          <div class="photo-slot aspect-video w-full rounded-[18px]">
+            <span>видео</span>
+          </div>
+          <figcaption class="text-[14px] text-sage-ink leading-relaxed">
+            Александр Голомазов, главный врач «Ковчега», о том, почему запрет держит только до поры.
+          </figcaption>
+        </figure>
+
+        <div class="lg:col-span-7 space-y-4">
+          <h2 class="type-h2 text-obsidian">С этим к нам приходят чаще всего</h2>
+          <p class="text-[16px] text-sage-ink leading-relaxed">
+            Запрет держит, пока действует. Когда заканчивается срок кодировки или силы, уходит и то, что удерживало. Причина, по которой человек пил, при этом остаётся.
+          </p>
+          <p class="text-[16px] text-sage-ink leading-relaxed">
+            Поэтому в «Ковчеге» нет кодировки. Здесь мы помогаем человеку учиться жить так, чтобы не было желания выпить, и разбираемся, что раньше заменял ему алкоголь.
+          </p>
+          <p class="text-[18px] font-medium text-obsidian pt-2 pl-5 border-l-2 border-pine">
+            Срыв — это повод разобраться, что именно не сработало.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- С чего начать после срыва (тёмная контрастная секция) -->
+  <section class="bg-obsidian text-surface py-14 md:py-18" aria-labelledby="relapse-steps-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <h2 id="relapse-steps-heading" class="type-h2 text-surface mb-8">
+        С чего начать после срыва
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {relapseSteps.map((step) => (
+          <article class="card-interactive group rounded-[20px] bg-surface/[0.06] hover:bg-surface/[0.11] border border-surface/15 hover:border-mint/50 transition-colors p-6 md:p-8 flex flex-col justify-between gap-7">
+            <div>
+              <span class="text-[14px] font-medium text-mint tabular-nums">{step.num}</span>
+              <h3 class="type-h3 text-surface mt-2.5">
+                <a href={step.href} class="card-stretch-link group-hover:text-mint transition-colors">
+                  {step.title}
+                </a>
+              </h3>
+              <p class="text-[14px] text-sage mt-2.5 leading-relaxed">{step.text}</p>
+            </div>
+            <div class="pt-4 border-t border-surface/15">
+              <span class="text-[15px] font-medium text-mint tabular-nums" aria-hidden="true">
+                {step.cta}
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Группа после выписки -->
+  <section class="bg-surface py-14 md:py-18" aria-labelledby="after-discharge-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <h2 id="after-discharge-heading" class="type-h2 text-obsidian">Группа после выписки</h2>
+          <p class="text-[15px] text-sage-ink leading-relaxed">
+            Человек возвращается домой и продолжает ходить в группу, которую ведёт врач психиатр-нарколог. Здесь заранее разбирают ситуации, в которых тянет выпить: на работе, в праздники, после ссоры.
+          </p>
+          <p class="text-[16px] font-medium text-obsidian leading-relaxed">
+            Срыв чаще случается в обычной жизни, поэтому главная работа начинается после выписки.
+          </p>
+          <a
+            href="/prices"
+            class="inline-block pt-1 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+          >
+            Посмотреть все цены →
+          </a>
+        </div>
+
+        <div class="lg:col-span-7 bg-mist border border-hairline rounded-[18px] overflow-hidden">
+          <ul class="divide-y divide-hairline">
+            {afterDischargePrices.map((row) => (
+              <li class="px-6 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
+                <span class="text-[15px] text-obsidian leading-snug">{row.name}</span>
+                <span
+                  class:list={[
+                    'text-[16px] font-medium tabular-nums whitespace-nowrap',
+                    row.isFree ? 'text-pine' : 'text-obsidian',
+                  ]}
+                >
+                  {row.price}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Вопросы (2 колонки, в ритме /faq и /relatives) -->
+  <section class="bg-fog border-t border-hairline py-14 md:py-18" aria-labelledby="relapse-faq-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-4">
+        <h2 id="relapse-faq-heading" class="type-h2 text-obsidian">Вопросы и ответы</h2>
+        <p class="text-[15px] text-sage-ink mt-3 leading-relaxed">
+          Коротко о подходе к лечению без кодировок и сроках восстановления.
+        </p>
+        <a
+          href="/faq"
+          class="inline-block mt-4 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+        >
+          Все вопросы →
+        </a>
+      </div>
+
+      <div class="lg:col-span-8">
+        <FaqAccordion items={relapseFaq} />
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock sourcePage="/relapse" />
+</BaseLayout>

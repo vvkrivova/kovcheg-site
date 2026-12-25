@@ -1,0 +1,346 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+
+const b2bServices = [
+  {
+    title: 'Тестирование на алкоголь и наркотики',
+    text: 'Тестирование ваших сотрудников на содержание алкоголя и наркотиков в крови.',
+    price: 'от 2\u00A0500\u00A0₽',
+  },
+  {
+    title: 'Вывод из запоя',
+    text: 'Амбулаторно или в стационаре, от 1 до 10 дней под наблюдением врача.',
+    price: 'от 5\u00A0000\u00A0₽',
+  },
+  {
+    title: 'Программа реабилитации, 14 дней',
+    text: 'Стационар: ежедневные занятия с психологом, групповая терапия, круглосуточное наблюдение.',
+    price: '126\u00A0000\u00A0₽',
+  },
+];
+
+const avoidedRisks = [
+  {
+    title: 'Увольнение',
+    text: 'При ошибке в процедуре суд восстанавливает работника и взыскивает с компании оплату вынужденного прогула.',
+  },
+  {
+    title: 'Штрафы',
+    text: 'Во многих договорах подрядчиков есть штраф от 100\u00A0000\u00A0₽ за каждый случай опьянения работника на объекте.',
+  },
+  {
+    title: 'Сорванная смена или рейс',
+    text: 'Нетрезвого работника обязаны отстранить. Положительный алкотест на предрейсовом осмотре оставляет машину и груз на месте.',
+  },
+  {
+    title: 'Ответственность руководителя',
+    text: 'За несчастный случай руководитель отвечает лично. Травма нетрезвого работника всё равно признаётся производственной.',
+  },
+  {
+    title: 'Алкотестер не решает проблему',
+    text: 'Прибор на проходной фиксирует факт, а что делать с человеком дальше, он не подсказывает.',
+  },
+  {
+    title: 'Сложность в поиске новых специалистов',
+    text: 'Замена опытного сотрудника обходится в 5–6 его месячных окладов: простой, переработки бригады, доплаты за совмещение, время на поиск.',
+  },
+];
+
+const workflowSteps = [
+  { num: '01', title: 'Направление', text: 'Направьте сотрудника в наш центр.' },
+  {
+    num: '02',
+    title: 'Приём',
+    text: 'Врач психиатр-нарколог проведёт первичный приём и тестирование на наличие наркотических веществ и алкоголя в крови.',
+  },
+  {
+    num: '03',
+    title: 'Заключение',
+    text: 'По результатам приёма вы получите заключение о состоянии человека и при необходимости программу реабилитации.',
+  },
+  {
+    num: '04',
+    title: 'Поддержка',
+    text: 'После выписки человек продолжает посещать групповую терапию под наблюдением врача психиатра-нарколога, чтобы снизить риск рецидива.',
+  },
+];
+
+const b2bPriceTable = [
+  { name: 'Тест на наркотики', price: '2\u00A0500\u00A0₽' },
+  { name: 'Освидетельствование на алкоголь и наркотики', price: 'по запросу' },
+  { name: 'Приём психиатра-нарколога', price: '3\u00A0500\u00A0₽' },
+  { name: 'Вывод из запоя, амбулаторно', price: 'от 5\u00A0000\u00A0₽' },
+  { name: 'Курс реабилитации, 14 дней', price: '126\u00A0000\u00A0₽' },
+];
+---
+
+<BaseLayout
+  title="Услуги для бизнеса"
+  description="Анонимное тестирование, осмотр и реабилитация сотрудников для компаний в Самаре. Сохранение врачебной тайны и снижение производственных рисков."
+>
+  <PageHero
+    title="Услуги для бизнеса"
+    subtitle="Анонимно и конфиденциально. Мы не передаём данные о наших пациентах третьим лицам, в том числе в государственные медицинские организации."
+  />
+
+  <!-- Направления и риски -->
+  <section class="bg-surface py-14 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-14">
+      <!-- 3 ключевых формата для компаний -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+        {b2bServices.map((srv) => (
+          <article class="bg-mist border border-hairline rounded-[20px] p-6 md:p-7 flex flex-col justify-between gap-6">
+            <div>
+              <h2 class="text-[19px] font-medium text-obsidian leading-snug">{srv.title}</h2>
+              <p class="text-[14px] text-sage-ink mt-2.5 leading-relaxed">{srv.text}</p>
+            </div>
+            <div class="pt-4 border-t border-hairline text-[18px] font-medium text-pine tabular-nums">
+              {srv.price}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Каких проблем можно избежать -->
+      <div class="pt-10 border-t border-hairline">
+        <h2 class="type-h2 text-obsidian mb-8">Каких проблем можно избежать</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {avoidedRisks.map((risk) => (
+            <article class="bg-mist border border-hairline rounded-[18px] p-6 md:p-7">
+              <h3 class="text-[18px] font-medium text-obsidian leading-snug">{risk.title}</h3>
+              <p class="text-[14px] text-sage-ink mt-2.5 leading-relaxed">{risk.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <p class="mt-8 pl-5 border-l-2 border-pine text-[18px] md:text-[20px] font-medium text-obsidian tracking-[-0.015em]">
+          До увольнения есть ещё один шаг: сотрудника можно направить к нам.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как это работает (тёмная контрастная секция) -->
+  <section class="bg-obsidian text-surface py-14 md:py-18" aria-labelledby="b2b-workflow-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <h2 id="b2b-workflow-heading" class="type-h2 text-surface">Как это работает</h2>
+        <p class="text-[14px] text-sage">
+          Сведения о лечении составляют врачебную тайну.
+        </p>
+      </div>
+
+      <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {workflowSteps.map((st) => (
+          <li class="rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-start">
+            <span class="text-[14px] font-medium text-mint tabular-nums">{st.num}</span>
+            <h3 class="text-[19px] font-medium text-surface mt-2.5">{st.title}</h3>
+            <p class="text-[14px] text-sage mt-2.5 leading-relaxed">{st.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Услуги и стоимость -->
+  <section class="bg-surface py-14 md:py-18" aria-labelledby="b2b-prices-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-4">
+        <h2 id="b2b-prices-heading" class="type-h2 text-obsidian">Услуги и стоимость</h2>
+        <p class="text-[15px] text-sage-ink mt-3 leading-relaxed">
+          Для организаций возможны индивидуальные условия и регулярное сопровождение сотрудников.
+        </p>
+        <a
+          href="#business-contact"
+          class="inline-block mt-4 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+        >
+          Обсудить условия ↓
+        </a>
+      </div>
+
+      <div class="lg:col-span-8 bg-mist border border-hairline rounded-[18px] overflow-hidden">
+        <ul class="divide-y divide-hairline">
+          {b2bPriceTable.map((row) => (
+            <li class="px-6 py-4 flex items-baseline justify-between gap-6">
+              <span class="text-[16px] text-obsidian">{row.name}</span>
+              <span class="text-[16px] font-medium text-obsidian tabular-nums whitespace-nowrap">
+                {row.price}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Корпоративный контактный блок -->
+  <section id="business-contact" class="obsidian-atmosphere text-surface py-14 md:py-18 scroll-mt-20">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-stretch">
+        <div class="lg:col-span-5 flex flex-col justify-between gap-8">
+          <div class="space-y-5">
+            <h2 class="type-h2 text-surface">Обсудим персональные условия для вашей компании</h2>
+            <p class="text-[16px] text-fog leading-relaxed">
+              Оставьте телефон — исполнительный директор центра позвонит вам в удобное время.
+            </p>
+
+            <a
+              href={SITE.phoneHref}
+              class="inline-block text-[28px] font-medium text-surface tabular-nums tracking-[-0.02em] hover:text-mint transition-colors"
+            >
+              {SITE.phoneDisplay}
+            </a>
+          </div>
+
+          <div class="pt-5 border-t border-surface/25 text-[14px] text-fog space-y-1.5">
+            <p class="text-surface font-medium">{SITE.address}</p>
+            <p>
+              <a href={`mailto:${SITE.email}`} class="text-surface underline underline-offset-4 hover:text-mint transition-colors">
+                {SITE.email}
+              </a>
+            </p>
+            <p>Лицензия №&nbsp;{SITE.licenseNumber}</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-surface text-obsidian rounded-[22px] p-6 md:p-8 border border-hairline">
+          <form id="b2b-lead-form" class="space-y-4" novalidate>
+            <div>
+              <label for="b2b-company" class="block text-[14px] font-medium text-obsidian mb-1.5">
+                Компания
+              </label>
+              <input
+                id="b2b-company"
+                name="company"
+                type="text"
+                autocomplete="organization"
+                placeholder="Название компании"
+                class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[14px] text-obsidian placeholder:text-sage-ink/70"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="b2b-name" class="block text-[14px] font-medium text-obsidian mb-1.5">
+                  Как к вам обращаться
+                </label>
+                <input
+                  id="b2b-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Имя и должность"
+                  class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[14px] text-obsidian placeholder:text-sage-ink/70"
+                />
+              </div>
+
+              <div>
+                <label for="b2b-phone" class="block text-[14px] font-medium text-obsidian mb-1.5">
+                  Телефон <span class="text-pine">*</span>
+                </label>
+                <input
+                  id="b2b-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  required
+                  minlength="10"
+                  placeholder="+7 (917) 000-00-00"
+                  class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[14px] text-obsidian tabular-nums placeholder:text-sage-ink/70"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-1 pt-1">
+              <label class="flex items-start gap-2.5 text-[14px] text-obsidian cursor-pointer">
+                <input
+                  type="checkbox"
+                  name="consent"
+                  required
+                  class="mt-0.5 w-4 h-4 rounded border-hairline accent-pine shrink-0 cursor-pointer"
+                />
+                <span>Даю согласие на обработку персональных данных.</span>
+              </label>
+              <p class="pl-[26px] text-[12px] text-sage-ink leading-relaxed">
+                <a href="/legal#privacy" class="text-pine underline underline-offset-2 hover:text-obsidian transition-colors">
+                  Подробнее в политике обработки персональных данных
+                </a>
+              </p>
+            </div>
+
+            <div id="b2b-lead-status" class="hidden rounded-[12px] px-4 py-3 text-[14px]" role="status" aria-live="polite"></div>
+
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center h-12 px-7 rounded-[14px] bg-obsidian hover:bg-pine text-surface text-[15px] font-medium transition-colors cursor-pointer"
+            >
+              Оставить заявку
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { submitLead } from '../lib/lead';
+  import { attachPhoneMask } from '../lib/phone';
+
+  const form = document.getElementById('b2b-lead-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('b2b-lead-status');
+
+  if (form) {
+    attachPhoneMask(form);
+  }
+
+  form?.querySelector<HTMLInputElement>('input[name="consent"]')?.addEventListener('change', (e) => {
+    if ((e.target as HTMLInputElement).checked) statusEl?.classList.add('hidden');
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const company = String(fd.get('company') || '').trim();
+    const name = String(fd.get('name') || '').trim();
+    const phone = String(fd.get('phone') || '').trim();
+    const phoneInput = form.querySelector<HTMLInputElement>('input[name="phone"]');
+
+    const res = await submitLead({
+      audience: 'business',
+      name: [company, name].filter(Boolean).join(' · '),
+      phone,
+      subject: 'Корпоративное сотрудничество (/business)',
+      sourcePage: '/business',
+      consent: fd.get('consent') === 'on',
+    });
+
+    if (!statusEl) return;
+    statusEl.classList.remove('hidden', 'bg-fog', 'text-obsidian', 'bg-red-50', 'text-red-900', 'border', 'border-pine/30', 'border-red-200');
+    if (res.ok) {
+      phoneInput?.classList.remove('user-invalid-fallback');
+      phoneInput?.setAttribute('aria-invalid', 'false');
+      statusEl.classList.add('hidden');
+      form.reset();
+      window.dispatchEvent(
+        new CustomEvent('kovcheg:lead-submitted', {
+          detail: {
+            phone,
+            channel: 'call',
+            safeWindow: 'now',
+            returnPhoneEl: phoneInput,
+          },
+        })
+      );
+    } else {
+      phoneInput?.classList.add('user-invalid-fallback');
+      phoneInput?.setAttribute('aria-invalid', 'true');
+      statusEl.classList.add('bg-red-50', 'text-red-900', 'border', 'border-red-200');
+      statusEl.textContent = res.message;
+      phoneInput?.focus();
+    }
+  });
+</script>

@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+
+const methods = [
+  {
+    title: 'Психотерапия',
+    text: 'Индивидуальная и групповая терапия для пациентов и их близких.',
+  },
+  {
+    title: 'Комфортная среда',
+    text: 'Заказное питание, тренажёрный зал, пребывание в двухместной палате.',
+  },
+  {
+    title: 'Помощь',
+    text: 'Психологическое сопровождение во время и после лечения.',
+  },
+  {
+    title: 'Медицинское наблюдение',
+    text: 'Наши специалисты круглосуточно наблюдают за пациентами клиники.',
+  },
+];
+
+const patientLetters = [
+  {
+    title: 'Письмо отцу',
+    pages: ['Страница 1', 'Страница 2'],
+  },
+  {
+    title: 'Письмо в детство',
+    pages: ['Страница 1', 'Страница 2'],
+  },
+];
+---
+
+<BaseLayout
+  title="О центре"
+  description="Клиника лечения зависимостей в Самаре МРЦ «Ковчег». Основан 3 июня 1992 года, более 20 000 пациентов, программа «12 шагов» и круглосуточное медицинское наблюдение."
+>
+  <PageHero
+    title="Клиника лечения зависимостей в Самаре МРЦ «Ковчег»"
+    subtitle="Более 30 лет мы помогаем людям справиться с зависимостями и начать счастливую жизнь."
+  />
+
+  <!-- Факты + фото здания + география -->
+  <section class="bg-surface py-14 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-12">
+      <!-- Чистая строка фактов без рамок-коробок -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-10 border-b border-hairline">
+        <div>
+          <div class="type-kpi text-obsidian">3 июня 1992</div>
+          <p class="text-[14px] text-sage-ink mt-1.5">основан центр в Самаре</p>
+        </div>
+        <div>
+          <div class="type-kpi text-obsidian">20 000+</div>
+          <p class="text-[14px] text-sage-ink mt-1.5">пациентов прошли лечение за 30+ лет</p>
+        </div>
+        <div>
+          <a href="/reviews" class="group inline-block">
+            <div class="type-kpi text-obsidian group-hover:text-pine transition-colors">{SITE.yandexRating}</div>
+            <p class="text-[14px] text-sage-ink mt-1.5 group-hover:text-obsidian transition-colors">
+              рейтинг на Яндекс Картах →
+            </p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Фото клиники + бирюзовая карточка географии и документов -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+          <div class="photo-slot aspect-[16/10] w-full rounded-[20px]">
+            <span>фото</span>
+          </div>
+          <p class="text-[14px] text-sage-ink leading-relaxed">
+            Лицензия № {SITE.licenseNumber} от 02.10.2015 г., выдана Министерством здравоохранения Самарской области.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 polar-hero text-surface rounded-[22px] p-7 md:p-9 flex flex-col justify-between gap-8">
+          <div>
+            <h2 class="text-[24px] leading-[1.2] font-medium tracking-[-0.02em] text-surface">
+              К нам едут из разных городов
+            </h2>
+            <p class="text-[15px] text-[#EFF8FB] mt-3 leading-relaxed">
+              Принимаем пациентов со всей России, из Казахстана и других стран. Первичную консультацию можно провести онлайн, а реабилитацию — очно в Самаре.
+            </p>
+          </div>
+
+          <div class="pt-6 border-t border-surface/20 space-y-4">
+            <p class="text-[14px] text-sage leading-relaxed">
+              Официальные лицензии, график приёма, контролирующие органы и полный штат открыты на сайте.
+            </p>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium">
+              <a href="/legal" class="text-mint hover:text-surface underline underline-offset-4 transition-colors">
+                Сведения и лицензия →
+              </a>
+              <a href="/team" class="text-surface hover:text-mint underline underline-offset-4 transition-colors">
+                Врачи клиники →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Наши методы (контрастная тёмная секция в ритме Главной и Цен) -->
+  <section class="bg-obsidian text-surface py-14 md:py-18" aria-labelledby="about-methods-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <h2 id="about-methods-heading" class="type-h2 text-surface">Наши методы</h2>
+        <a
+          href="/prices"
+          class="text-[14px] font-medium text-mint hover:text-surface underline underline-offset-4 transition-colors"
+        >
+          Посмотреть цены →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {methods.map((item) => (
+          <article class="rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-start">
+            <h3 class="text-[19px] font-medium text-surface leading-snug">{item.title}</h3>
+            <p class="text-[14px] text-sage mt-2.5 leading-relaxed">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Программа «12 шагов» -->
+  <section class="bg-surface py-14 md:py-18" aria-labelledby="twelve-steps-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-5">
+        <h2 id="twelve-steps-heading" class="type-h2 text-obsidian">
+          Программа «12 шагов»
+        </h2>
+        <a
+          href="/rehab"
+          class="inline-block mt-4 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+        >
+          14-дневная программа реабилитации →
+        </a>
+      </div>
+
+      <div class="lg:col-span-7 space-y-4">
+        <p class="text-[16px] text-sage-ink leading-relaxed">
+          «12 шагов» появились в 1935 году в США вместе с сообществом Анонимных Алкоголиков. Сегодня по этой программе работают группы взаимопомощи по всему миру.
+        </p>
+        <p class="text-[16px] text-obsidian leading-relaxed">
+          В «Ковчеге» по программе «12 шагов» проводится реабилитация при алкоголизме и созависимости. Она дополняет работу врачей и психологов.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Творчество наших пациентов -->
+  <section class="bg-fog border-t border-hairline py-14 md:py-18" aria-labelledby="patient-creativity-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <h2 id="patient-creativity-heading" class="type-h2 text-obsidian mb-8">
+        Творчество наших пациентов
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {patientLetters.map((letter) => (
+          <article class="bg-surface border border-hairline rounded-[20px] p-6 md:p-7">
+            <h3 class="type-h3 text-obsidian pb-4 border-b border-hairline">{letter.title}</h3>
+
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {letter.pages.map((pageLabel) => (
+                <figure class="space-y-2.5">
+                  <div class="photo-slot aspect-[3/4] w-full rounded-[14px]">
+                    <span>фото</span>
+                  </div>
+                  <figcaption class="text-[14px] text-sage-ink">
+                    {pageLabel}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

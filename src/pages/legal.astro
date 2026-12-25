@@ -1,0 +1,396 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+
+interface AuthorityItem {
+  name: string;
+  details: string[];
+  phones: { label: string; display: string; href: string }[];
+}
+
+const sectionAnchors = [
+  { href: '#registration', label: 'Регистрация и лицензия' },
+  { href: '#schedule', label: 'Режим работы и приём' },
+  { href: '#authorities', label: 'Контролирующие органы' },
+  { href: '#documents', label: 'ЖНВЛП и документы' },
+];
+
+const authorities: AuthorityItem[] = [
+  {
+    name: 'Заместитель председателя Правительства Самарской области',
+    details: [
+      'Фетисов Александр Борисович',
+      'Почтовый адрес: 443054, Самарская обл., г. Самара, ул. Революционная, 44',
+    ],
+    phones: [
+      { label: 'Телефон приёмной', display: '+7 (846) 334-27-02', href: 'tel:+78463342702' },
+      { label: 'Телефон для обращений граждан', display: '+7 (846) 334-57-55', href: 'tel:+78463345755' },
+      { label: 'По вопросам организации оказания медицинской помощи', display: '+7 (846) 332-93-09', href: 'tel:+78463329309' },
+    ],
+  },
+  {
+    name: 'Областной наркологический диспансер',
+    details: ['Щербань Валерий Андреевич — главный врач областного наркологического диспансера'],
+    phones: [
+      { label: 'Телефон', display: '+7 (846) 266-05-39', href: 'tel:+78462660539' },
+    ],
+  },
+  {
+    name: 'ФГУЗ «Центр гигиены и эпидемиологии»',
+    details: [
+      'Роспотребнадзор, управление по Самарской области, 443079, г. Самара, пр. Георгия Митирева, д. 1',
+    ],
+    phones: [
+      { label: 'Телефон', display: '+7 (846) 262-38-25', href: 'tel:+78462623825' },
+    ],
+  },
+  {
+    name: 'Управление Роспотребнадзора по Самарской области',
+    details: [
+      'Управление Федеральной службы по надзору в сфере защиты прав потребителей и благополучия человека по Самарской области',
+    ],
+    phones: [
+      { label: 'Телефон', display: '+7 (846) 260-34-73', href: 'tel:+78462603473' },
+      { label: 'Телефон', display: '+7 (846) 373-49-22', href: 'tel:+78463734922' },
+      { label: 'Телефон', display: '+7 (846) 260-50-25', href: 'tel:+78462605025' },
+    ],
+  },
+  {
+    name: '«Потребитель всегда прав!»',
+    details: [
+      'Самарская региональная общественная организация по защите прав потребителей',
+      '443080, Самарская обл., г. Самара, ул. Санфировой, 91А',
+    ],
+    phones: [
+      { label: 'Телефон', display: '+7 (846) 222-08-90', href: 'tel:+78462220890' },
+    ],
+  },
+  {
+    name: 'Главное управление МВД России по Самарской области',
+    details: ['Обращения и сообщения граждан'],
+    phones: [
+      { label: 'Телефон доверия', display: '+7 (846) 278-13-40', href: 'tel:+78462781340' },
+    ],
+  },
+];
+
+const medicationDocs = [
+  {
+    title: 'ЖНВЛП',
+    note: 'Перечень жизненно необходимых и важнейших лекарственных препаратов для медицинского применения (распоряжение Правительства РФ от 12.10.2019 №\u00A02406-р). Файл PDF готовится к размещению.',
+  },
+  {
+    title: 'Лекарства для льготников',
+    note: 'Перечень лекарственных препаратов, отпускаемых населению в соответствии с перечнем групп населения и категорий заболеваний. Файл PDF готовится к размещению.',
+  },
+  {
+    title: 'Назначение по врачебной комиссии',
+    note: 'Перечень лекарственных препаратов, назначаемых по решению врачебных комиссий медицинских организаций. Файл PDF готовится к размещению.',
+  },
+];
+
+const legalDocs = [
+  {
+    id: undefined,
+    title: 'Правила предоставления платных медицинских услуг',
+    note: 'Порядок и условия предоставления платных медицинских услуг в ООО МРЦ «Ковчег» в соответствии с Постановлением Правительства РФ. Полный документ доступен на стойке регистратуры; PDF-версия готовится к публикации.',
+  },
+  {
+    id: 'privacy',
+    title: 'Политика обработки персональных данных',
+    note: 'ООО МРЦ «Ковчег» обрабатывает персональные данные пациентов и обратившихся лиц в соответствии с Федеральным законом №\u00A0152-ФЗ «О персональных данных» и соблюдает врачебную тайну. Данные из форм обратной связи используются исключительно для связи по обращению и не передаются третьим лицам. PDF-версия документа готовится к публикации.',
+    openByDefault: true,
+  },
+  {
+    id: undefined,
+    title: 'Запрет на обработку персональных данных',
+    note: 'Порядок отзыва согласия и подачи заявления о прекращении обработки персональных данных. Обращения принимаются по адресу клиники или на mrc.kovcheg.samara@yandex.ru.',
+  },
+  {
+    id: undefined,
+    title: 'Права и обязанности пациентов',
+    note: 'Права и обязанности граждан в сфере охраны здоровья в соответствии с Федеральным законом №\u00A0323-ФЗ. Полная памятка доступна в регистратуре клиники; PDF-версия готовится к публикации.',
+  },
+  {
+    id: undefined,
+    title: 'ОМС',
+    note: 'ООО МРЦ «Ковчег» является частной медицинской организацией и оказывает услуги на платной основе. Информация о возможности получения медицинской помощи в рамках программы государственных гарантий бесплатного оказания гражданам медицинской помощи доступна в регистратуре; PDF-версия готовится к публикации.',
+  },
+];
+---
+
+<BaseLayout
+  title="Сведения о медицинской организации"
+  description="Официальные сведения ООО МРЦ «Ковчег» в Самаре: ИНН 6318302420, ОГРН 1026301528483, лицензия № ЛО-63-01-003363, режим работы, контролирующие органы, ЖНВЛП и документы."
+>
+  <PageHero
+    title="Сведения о медицинской организации"
+    subtitle="Общество с ограниченной ответственностью Медицинский реабилитационный центр «Ковчег»."
+  >
+    <div
+      slot="bottom"
+      class="price-tablist-wrap max-w-full"
+      style="--tablist-fade: var(--color-fog);"
+    >
+      <nav
+        aria-label="Разделы сведений"
+        class="price-tablist flex items-center gap-2 overflow-x-auto pb-1"
+      >
+        {sectionAnchors.map((item) => (
+          <a
+            href={item.href}
+            class="shrink-0 inline-flex items-center h-[42px] px-4 rounded-[12px] bg-surface border border-hairline hover:border-pine hover:bg-mist text-[14px] font-medium text-obsidian transition-colors whitespace-nowrap"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </PageHero>
+
+  <!-- 1. Регистрация и лицензия -->
+  <section
+    id="registration"
+    aria-labelledby="registration-heading"
+    class="bg-surface py-14 md:py-18 scroll-mt-24"
+  >
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <h2 id="registration-heading" class="type-h2 text-obsidian">
+          Регистрация и лицензия
+        </h2>
+
+        <dl class="divide-y divide-hairline border-y border-hairline text-[15px]">
+          <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
+            <dt class="sm:col-span-4 text-sage-ink font-medium">Адрес</dt>
+            <dd class="sm:col-span-8 text-obsidian">
+              443045, г. Самара, переулок Ветлужский, д. 3
+            </dd>
+          </div>
+          <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
+            <dt class="sm:col-span-4 text-sage-ink font-medium">Регистрация</dt>
+            <dd class="sm:col-span-8 text-obsidian leading-relaxed">
+              Зарегистрирован 22.05.2000 г. Министерством РФ по налогам и сборам по Советскому р-ну г. Самары (серия 63 № 001120800)
+            </dd>
+          </div>
+          <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
+            <dt class="sm:col-span-4 text-sage-ink font-medium">ИНН / ОГРН</dt>
+            <dd class="sm:col-span-8 text-obsidian font-medium tabular-nums">
+              ИНН {SITE.inn} · ОГРН {SITE.ogrn}
+            </dd>
+          </div>
+          <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
+            <dt class="sm:col-span-4 text-sage-ink font-medium">Лицензия</dt>
+            <dd class="sm:col-span-8 text-obsidian leading-relaxed">
+              Лицензия № {SITE.licenseNumber} от 02.10.2015 г. на оказание медицинских услуг по психиатрии-наркологии, выданная Министерством здравоохранения Самарской области (ул. Революционная, 44, тел.{' '}
+              <a href="tel:+78463342702" class="text-pine hover:text-obsidian underline underline-offset-4 tabular-nums whitespace-nowrap">
+                +7 (846) 334-27-02
+              </a>
+              )
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- 2 слота под сканы лицензии -->
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {['Лист 1', 'Лист 2'].map((sheet) => (
+          <figure class="space-y-2.5">
+            <div class="photo-slot aspect-[3/4] w-full rounded-[16px]">
+              <span>фото</span>
+            </div>
+            <figcaption class="text-[14px] text-sage-ink">
+              Лицензия, {sheet.toLowerCase()}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Режим работы, приём врачей и прейскурант (контрастный тёмный блок) -->
+  <section
+    id="schedule"
+    aria-labelledby="schedule-heading"
+    class="bg-obsidian text-surface py-14 md:py-18 scroll-mt-24"
+  >
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <h2 id="schedule-heading" class="type-h2 text-surface mb-8">
+        Режим работы и приём специалистов
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <article class="lg:col-span-4 rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-between gap-6">
+          <div>
+            <h3 class="text-[19px] font-medium text-surface">Режим работы МРЦ «Ковчег»</h3>
+            <p class="text-[15px] text-surface mt-3.5 leading-relaxed">
+              Ежедневно — <span class="tabular-nums font-medium text-mint">с 9:00 до 22:00</span>
+            </p>
+            <p class="text-[14px] text-sage mt-1.5">
+              Без выходных · приём по предварительному звонку
+            </p>
+          </div>
+          <p class="text-[14px] text-sage pt-4 border-t border-surface/15">
+            Телефон круглосуточно:{' '}
+            <a href={SITE.phoneHref} class="text-surface font-medium underline underline-offset-4 tabular-nums hover:text-mint transition-colors">
+              {SITE.phoneDisplay}
+            </a>
+          </p>
+        </article>
+
+        <article class="lg:col-span-5 rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-between gap-6">
+          <div>
+            <h3 class="text-[19px] font-medium text-surface">Приём ведут</h3>
+            <ul class="mt-3.5 space-y-3.5 text-[14px] text-sage leading-relaxed">
+              <li>
+                <span class="font-medium tabular-nums text-mint">с 9:00 до 15:00</span> —{' '}
+                <a href="/team/berezhnaya" class="text-surface font-medium underline underline-offset-4 hover:text-mint transition-colors">
+                  Бережная Ирина
+                </a>, психолог.
+              </li>
+              <li>
+                <span class="font-medium tabular-nums text-mint">с 12:00 до 17:00</span> —{' '}
+                <a href="/team/golomazov" class="text-surface font-medium underline underline-offset-4 hover:text-mint transition-colors">
+                  Голомазов Александр Владимирович
+                </a>, главный врач, психиатр-нарколог, психотерапевт.
+              </li>
+            </ul>
+          </div>
+          <a href="/team" class="text-[14px] font-medium text-mint hover:text-surface underline underline-offset-4 transition-colors">
+            Все специалисты →
+          </a>
+        </article>
+
+        <article class="lg:col-span-3 rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-between gap-6">
+          <div>
+            <h3 class="text-[19px] font-medium text-surface">Прейскурант</h3>
+            <p class="text-[14px] text-sage mt-3 leading-relaxed">
+              Действует с {SITE.preiskurantDate}. Утверждён директором {SITE.shortLegalName} Макеевым А. В.
+            </p>
+          </div>
+          <a
+            href="/prices"
+            class="inline-flex items-center justify-center h-11 px-5 rounded-[12px] bg-mint hover:bg-mint-hover text-obsidian text-[14px] font-medium transition-colors"
+          >
+            Открыть прейскурант →
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Вышестоящие и контролирующие органы -->
+  <section
+    id="authorities"
+    aria-labelledby="authorities-heading"
+    class="bg-surface py-14 md:py-18 scroll-mt-24"
+  >
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <h2 id="authorities-heading" class="type-h2 text-obsidian mb-8">
+        Телефоны вышестоящих и контролирующих органов
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {authorities.map((item) => (
+          <article class="bg-mist border border-hairline rounded-[18px] p-6 md:p-7 flex flex-col justify-between gap-5">
+            <div>
+              <h3 class="text-[18px] font-medium text-obsidian leading-snug">
+                {item.name}
+              </h3>
+              <div class="mt-2.5 space-y-1.5 text-[14px] text-sage-ink leading-relaxed">
+                {item.details.map((line) => (
+                  <p>{line}</p>
+                ))}
+              </div>
+            </div>
+
+            <ul class="pt-4 border-t border-hairline space-y-1.5 text-[14px]">
+              {item.phones.map((ph) => (
+                <li class="flex flex-wrap items-baseline justify-between gap-2">
+                  <span class="text-sage-ink">{ph.label}:</span>
+                  <a
+                    href={ph.href}
+                    class="font-medium text-obsidian hover:text-pine tabular-nums whitespace-nowrap transition-colors"
+                  >
+                    {ph.display}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Лекарственное обеспечение (ЖНВЛП) и Документы -->
+  <section
+    id="documents"
+    aria-labelledby="documents-heading"
+    class="bg-fog border-t border-hairline py-14 md:py-18 scroll-mt-24"
+  >
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-14">
+      <!-- Лекарственное обеспечение -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-4">
+          <h2 class="type-h2 text-obsidian">Лекарственное обеспечение</h2>
+          <p class="text-[15px] text-sage-ink mt-3 leading-relaxed">
+            Перечень жизненно необходимых и важнейших лекарственных препаратов (ЖНВЛП) по распоряжению Правительства РФ от 12.10.2019 №&nbsp;2406-р.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 border-t border-hairline">
+          {medicationDocs.map((doc) => (
+            <details class="legal-doc-item group border-b border-hairline">
+              <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none text-[16px] font-medium text-obsidian hover:text-pine transition-colors">
+                <span>{doc.title}</span>
+                <span class="w-7 h-7 rounded-full border border-hairline flex items-center justify-center text-pine shrink-0 text-[18px] leading-none font-normal transition-transform group-open:rotate-45 group-open:bg-surface" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="pb-5 pr-8 text-[14px] text-sage-ink leading-relaxed max-w-[740px]">{doc.note}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <!-- Правовые документы -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-10 border-t border-hairline">
+        <div class="lg:col-span-4">
+          <h2 id="documents-heading" class="type-h2 text-obsidian">Документы</h2>
+          <p class="text-[15px] text-sage-ink mt-3 leading-relaxed">
+            Порядок предоставления платных услуг, политика обработки персональных данных, права пациентов и сведения об ОМС.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 border-t border-hairline">
+          {legalDocs.map((doc) => (
+            <details
+              id={doc.id}
+              open={doc.openByDefault}
+              class="legal-doc-item group border-b border-hairline scroll-mt-28"
+            >
+              <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none text-[16px] font-medium text-obsidian hover:text-pine transition-colors">
+                <span>{doc.title}</span>
+                <span class="w-7 h-7 rounded-full border border-hairline flex items-center justify-center text-pine shrink-0 text-[18px] leading-none font-normal transition-transform group-open:rotate-45 group-open:bg-surface" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p class="pb-5 pr-8 text-[14px] text-sage-ink leading-relaxed max-w-[740px]">{doc.note}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-doc-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .legal-doc-item[open] > p {
+    animation: kovchegSoftFade 160ms ease-out;
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FaqItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="border-t-2 border-hairline divide-y-2 divide-hairline">
+  {items.map((item) => (
+    <details class="faq-item group py-4 md:py-5">
+      <summary class="flex items-start justify-between gap-4 cursor-pointer list-none text-[17px] font-medium text-obsidian leading-snug hover:text-pine transition-colors">
+        <span>{item.question}</span>
+        <span
+          class="w-7 h-7 text-pine inline-flex items-center justify-center shrink-0 mt-0.5 transition-transform duration-200 group-open:rotate-45"
+          aria-hidden="true"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M10 4v12M4 10h12" stroke-linecap="round" />
+          </svg>
+        </span>
+      </summary>
+      <p class="mt-3 pr-10 text-[15px] text-sage-ink leading-relaxed max-w-[840px]">
+        {item.answer}
+      </p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item[open] > p {
+    animation: kovchegSoftFade 160ms ease-out;
+  }
+</style>

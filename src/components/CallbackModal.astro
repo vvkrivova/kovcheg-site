@@ -1,0 +1,663 @@
+---
+import KovchegLogo from './KovchegLogo.astro';
+import { SITE } from '../data/site';
+---
+
+<dialog
+  id="callback-dialog"
+  data-state="form"
+  class="kovcheg-dialog"
+  aria-labelledby="callback-dialog-title"
+  {...({ closedby: 'any' } as Record<string, string>)}
+>
+  <!-- FORM VIEW (clean heading without pill badge) -->
+  <div id="modal-form-view" class="p-6 md:p-8 max-h-[calc(100dvh-2rem)] overflow-y-auto">
+    <div class="flex items-center justify-between gap-4">
+      <h2 id="callback-dialog-title" class="text-[22px] font-medium tracking-[-0.02em] text-obsidian">
+        Анонимная консультация
+      </h2>
+
+      <button
+        type="button"
+        data-close-callback
+        aria-label="Закрыть окно"
+        class="w-10 h-10 rounded-[12px] border border-hairline hover:bg-fog inline-flex items-center justify-center text-obsidian shrink-0 cursor-pointer transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <form id="modal-lead-form" class="mt-5 space-y-4" novalidate>
+      <div>
+        <label for="modal-phone" class="block text-[14px] font-medium text-obsidian mb-1.5">
+          Телефон <span class="text-pine">*</span>
+        </label>
+        <input
+          id="modal-phone"
+          name="phone"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          spellcheck="false"
+          enterkeyhint="send"
+          required
+          placeholder="+7 (917) 000-00-00"
+          aria-describedby="modal-phone-hint modal-phone-err"
+          class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[15px] text-obsidian tabular-nums placeholder:text-sage-ink/70"
+        />
+        <div class="phone-feedback-slot">
+          <p id="modal-phone-hint" class="text-[12px] text-sage-ink leading-relaxed" data-channel-hint>
+            Позвоним с {SITE.phoneDisplay} — отвечает специалист клиники, не колл-центр.
+          </p>
+          <p id="modal-phone-err" class="text-[12px] font-medium text-[#9B2C2C] leading-relaxed" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend class="text-[13px] font-medium text-sage-ink mb-2">Как удобнее связаться</legend>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+            <input type="radio" name="channel" value="call" checked class="sr-only" />
+            <span>Позвонить</span>
+          </label>
+          <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+            <input type="radio" name="channel" value="telegram" class="sr-only" />
+            <span>Telegram</span>
+          </label>
+          <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+            <input type="radio" name="channel" value="whatsapp" class="sr-only" />
+            <span>WhatsApp</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-[13px] font-medium text-sage-ink mb-2">Когда безопасно ответить</legend>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[13px] sm:text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+            <input type="radio" name="safeWindow" value="now" checked class="sr-only" />
+            <span>Сейчас</span>
+          </label>
+          <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[13px] sm:text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+            <input type="radio" name="safeWindow" value="morning" class="sr-only" />
+            <span>После 9:00</span>
+          </label>
+          <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[13px] sm:text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+            <input type="radio" name="safeWindow" value="text-only" class="sr-only" />
+            <span>Только текст</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-[13px] font-medium text-sage-ink mb-2">Кто обращается</legend>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center justify-center h-11 px-3 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+            <input type="radio" name="audience" value="relative" checked class="sr-only" />
+            <span>О близком</span>
+          </label>
+          <label class="flex items-center justify-center h-11 px-3 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+            <input type="radio" name="audience" value="self" class="sr-only" />
+            <span>О себе</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div>
+        <label for="modal-name" class="block text-[14px] font-medium text-obsidian mb-1.5">
+          Как к вам обращаться <span class="font-normal text-sage-ink">(необязательно)</span>
+        </label>
+        <input
+          id="modal-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          placeholder="Имя или оставьте пустым"
+          class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[14px] text-obsidian placeholder:text-sage-ink/70"
+        />
+      </div>
+
+      <div>
+        <div class="space-y-1">
+          <label class="flex items-start gap-2.5 text-[13px] text-obsidian cursor-pointer">
+            <input
+              type="checkbox"
+              name="consent"
+              required
+              class="mt-0.5 w-4 h-4 rounded border-hairline accent-pine shrink-0 cursor-pointer"
+            />
+            <span>Даю согласие на обработку персональных данных.</span>
+          </label>
+          <p class="pl-[26px] text-[12px] text-sage-ink leading-relaxed">
+            <a href="/legal#privacy" class="text-pine underline underline-offset-2 hover:text-obsidian transition-colors">
+              Подробнее в политике обработки персональных данных
+            </a>
+          </p>
+        </div>
+        <div class="consent-feedback-slot">
+          <p id="modal-consent-err" class="text-[12px] font-medium text-[#9B2C2C]" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full h-12 rounded-[14px] bg-obsidian hover:bg-obsidian-hover text-surface text-[15px] font-medium transition-colors cursor-pointer"
+      >
+        Оставить заявку
+      </button>
+    </form>
+  </div>
+
+  <!-- MEMO VIEW (Variant A: 1-field Telegram memo form) -->
+  <div id="modal-memo-view" hidden class="p-6 md:p-8 max-h-[calc(100dvh-2rem)] overflow-y-auto">
+    <div class="flex items-center justify-between gap-4">
+      <h2 id="modal-memo-title" class="text-[22px] font-medium tracking-[-0.02em] text-obsidian">
+        Пришлём памятку в Telegram
+      </h2>
+
+      <button
+        type="button"
+        data-close-callback
+        aria-label="Закрыть окно"
+        class="w-10 h-10 rounded-[12px] border border-hairline hover:bg-fog inline-flex items-center justify-center text-obsidian shrink-0 cursor-pointer transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <p class="mt-2.5 text-[14px] text-sage-ink leading-relaxed">
+      Короткий текст от врачей «Ковчега» — без звонков и навязывания.
+    </p>
+
+    <form id="modal-memo-form" class="mt-5 space-y-4" novalidate>
+      <div>
+        <label for="memo-contact" class="block text-[14px] font-medium text-obsidian mb-1.5">
+          Ник в Telegram или номер телефона <span class="text-pine">*</span>
+        </label>
+        <input
+          id="memo-contact"
+          name="contact"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="send"
+          required
+          placeholder="@username или +7 (917) 000-00-00"
+          aria-describedby="memo-contact-hint memo-contact-err"
+          class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[15px] text-obsidian placeholder:text-sage-ink/70"
+        />
+        <div class="phone-feedback-slot">
+          <p id="memo-contact-hint" class="text-[12px] text-sage-ink leading-relaxed">
+            Пришлём только файл памятки — звонить не будем.
+          </p>
+          <p id="memo-contact-err" class="text-[12px] font-medium text-[#9B2C2C] leading-relaxed" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <div>
+        <div class="space-y-1">
+          <label class="flex items-start gap-2.5 text-[13px] text-obsidian cursor-pointer">
+            <input
+              type="checkbox"
+              name="consent"
+              required
+              class="mt-0.5 w-4 h-4 rounded border-hairline accent-pine shrink-0 cursor-pointer"
+            />
+            <span>Даю согласие на обработку персональных данных.</span>
+          </label>
+          <p class="pl-[26px] text-[12px] text-sage-ink leading-relaxed">
+            <a href="/legal#privacy" class="text-pine underline underline-offset-2 hover:text-obsidian transition-colors">
+              Подробнее в политике обработки персональных данных
+            </a>
+          </p>
+        </div>
+        <div class="consent-feedback-slot">
+          <p id="memo-consent-err" class="text-[12px] font-medium text-[#9B2C2C]" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full h-12 rounded-[14px] bg-obsidian hover:bg-obsidian-hover text-surface text-[15px] font-medium transition-colors cursor-pointer"
+      >
+        Получить памятку
+      </button>
+    </form>
+  </div>
+
+  <!-- SUCCESS VIEW (Variant 3: Deep Teal Relief Card, no top-right X, clinic phone on its own line) -->
+  <div id="modal-success-view" hidden class="polar-hero text-surface p-7 md:p-8" role="status" aria-live="polite">
+    <div class="inline-flex items-center gap-2.5 text-surface">
+      <KovchegLogo size={26} class="shrink-0" />
+      <span class="text-[16px] font-semibold tracking-[-0.015em]">{SITE.brand}</span>
+    </div>
+
+    <h2 id="modal-success-title" class="mt-5 text-[26px] leading-[1.16] font-medium tracking-[-0.022em] text-surface">
+      Заявка принята
+    </h2>
+
+    <p id="modal-success-desc" class="mt-3 text-[15px] leading-relaxed text-[#EFF8FB]">
+      <span id="modal-success-line1">Перезвоним в ближайшее время с номера</span>
+      <span id="modal-success-line2" class="block mt-1 text-[18px] font-medium text-mint tabular-nums whitespace-nowrap">{SITE.phoneDisplay}</span>
+    </p>
+
+    <div class="mt-5 rounded-[14px] bg-[#071E31]/30 border border-surface/15 px-4 py-3.5 text-[13px] leading-relaxed text-fog">
+      <p>
+        <span id="modal-success-contact-prefix">Номер</span> <strong id="modal-success-user-phone" class="font-medium text-mint tabular-nums whitespace-nowrap"></strong> · <span id="modal-success-meta">звонок, сейчас</span>.
+      </p>
+      <p class="mt-1 text-[#EFF8FB]/90">
+        Врачебная тайна (323-ФЗ), без постановки на учёт.
+      </p>
+    </div>
+
+    <div class="mt-6 flex flex-col items-center gap-3">
+      <button
+        type="button"
+        id="modal-success-close"
+        class="w-full h-12 rounded-[14px] bg-mint hover:bg-mint-hover text-obsidian text-[15px] font-semibold transition-colors cursor-pointer"
+      >
+        Понятно, закрыть
+      </button>
+
+      <button
+        type="button"
+        id="modal-success-edit"
+        class="text-[13px] text-fog hover:text-surface underline underline-offset-4 decoration-surface/40 hover:decoration-surface transition-colors cursor-pointer py-1"
+      >
+        Изменить номер
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { submitLead, CHANNEL_HINTS, type ContactChannel, type SafeWindow } from '../lib/lead';
+
+  const CLINIC_PHONE = '+7 (917) 818-87-02';
+  const dialog = document.getElementById('callback-dialog') as HTMLDialogElement | null;
+  const formView = document.getElementById('modal-form-view');
+  const memoView = document.getElementById('modal-memo-view');
+  const successView = document.getElementById('modal-success-view');
+  const modalForm = document.getElementById('modal-lead-form') as HTMLFormElement | null;
+  const memoForm = document.getElementById('modal-memo-form') as HTMLFormElement | null;
+  const phoneInput = modalForm?.querySelector<HTMLInputElement>('input[name="phone"]');
+  const consentInput = modalForm?.querySelector<HTMLInputElement>('input[name="consent"]');
+  const phoneHint = document.getElementById('modal-phone-hint');
+  const phoneErr = document.getElementById('modal-phone-err');
+  const consentErr = document.getElementById('modal-consent-err');
+
+  const memoContactInput = memoForm?.querySelector<HTMLInputElement>('input[name="contact"]');
+  const memoConsentInput = memoForm?.querySelector<HTMLInputElement>('input[name="consent"]');
+  const memoContactHint = document.getElementById('memo-contact-hint');
+  const memoContactErr = document.getElementById('memo-contact-err');
+  const memoConsentErr = document.getElementById('memo-consent-err');
+
+  const successLine1 = document.getElementById('modal-success-line1');
+  const successLine2 = document.getElementById('modal-success-line2');
+  const successContactPrefix = document.getElementById('modal-success-contact-prefix');
+  const successUserPhone = document.getElementById('modal-success-user-phone');
+  const successMeta = document.getElementById('modal-success-meta');
+  const successCloseBtn = document.getElementById('modal-success-close');
+  const successEditBtn = document.getElementById('modal-success-edit');
+
+  let currentSubject = 'Бесплатная консультация — 15 минут';
+  let currentSourceTrigger = '';
+  let lastSubmittedPhone = '';
+  let lastSuccessOrigin: 'form' | 'memo' | 'external' = 'form';
+  let externalReturnPhoneInput: HTMLInputElement | null = null;
+
+  const syncChannelHint = (animate = false) => {
+    if (!modalForm || !phoneHint) return;
+    const ch = (modalForm.querySelector<HTMLInputElement>('input[name="channel"]:checked')?.value || 'call') as ContactChannel;
+    phoneHint.textContent = CHANNEL_HINTS[ch] || CHANNEL_HINTS.call;
+    if (animate) {
+      phoneHint.classList.remove('kovcheg-fade-in');
+      void phoneHint.offsetWidth;
+      phoneHint.classList.add('kovcheg-fade-in');
+    }
+  };
+
+  const clearErrors = () => {
+    if (phoneErr) {
+      phoneErr.textContent = '';
+      phoneErr.hidden = true;
+    }
+    if (phoneHint) phoneHint.hidden = false;
+    if (consentErr) {
+      consentErr.textContent = '';
+      consentErr.hidden = true;
+    }
+    phoneInput?.classList.remove('user-invalid-fallback');
+  };
+
+  const clearMemoErrors = () => {
+    if (memoContactErr) {
+      memoContactErr.textContent = '';
+      memoContactErr.hidden = true;
+    }
+    if (memoContactHint) memoContactHint.hidden = false;
+    if (memoConsentErr) {
+      memoConsentErr.textContent = '';
+      memoConsentErr.hidden = true;
+    }
+    memoContactInput?.classList.remove('user-invalid-fallback');
+  };
+
+  const setDialogState = (state: 'form' | 'memo' | 'success', animate = true) => {
+    if (!dialog || !formView || !memoView || !successView) return;
+    dialog.dataset.state = state;
+    dialog.setAttribute(
+      'aria-labelledby',
+      state === 'success' ? 'modal-success-title' : state === 'memo' ? 'modal-memo-title' : 'callback-dialog-title'
+    );
+    formView.hidden = state !== 'form';
+    memoView.hidden = state !== 'memo';
+    successView.hidden = state !== 'success';
+    if (animate) {
+      const target = state === 'success' ? successView : state === 'memo' ? memoView : formView;
+      target.classList.remove('kovcheg-pop-in');
+      void target.offsetWidth;
+      target.classList.add('kovcheg-pop-in');
+    }
+  };
+
+  const showSuccessConfirmation = (opts: {
+    phone: string;
+    channel?: ContactChannel;
+    safeWindow?: SafeWindow;
+    isMemo?: boolean;
+    returnPhoneEl?: HTMLInputElement | null;
+  }) => {
+    if (!dialog) return;
+    lastSubmittedPhone = opts.phone;
+    externalReturnPhoneInput = opts.returnPhoneEl || null;
+    lastSuccessOrigin = opts.returnPhoneEl ? 'external' : opts.isMemo ? 'memo' : 'form';
+
+    const ch: ContactChannel = opts.channel || 'call';
+    const sw: SafeWindow = opts.safeWindow || 'now';
+    const windowWhen = sw === 'morning' ? 'после 9:00' : sw === 'text-only' ? 'только текстом' : 'в ближайшее время';
+    const windowShort = sw === 'morning' ? 'после 9:00' : sw === 'text-only' ? 'только текст' : 'сейчас';
+
+    if (successLine1 && successLine2) {
+      if (opts.isMemo) {
+        successLine1.textContent = 'Отправим памятку в Telegram';
+        successLine2.textContent = 'без звонка — в ближайшее время';
+      } else if (ch === 'telegram') {
+        successLine1.textContent = 'Напишем в Telegram — без звонка';
+        successLine2.textContent = sw === 'morning' ? 'после 9:00' : sw === 'text-only' ? 'только текстом' : 'в ближайшее время';
+      } else if (ch === 'whatsapp') {
+        successLine1.textContent = `Напишем в WhatsApp ${windowWhen} с\u00A0номера`;
+        successLine2.textContent = CLINIC_PHONE;
+      } else if (sw === 'text-only') {
+        successLine1.textContent = 'Напишем текстом без звонка с\u00A0номера';
+        successLine2.textContent = CLINIC_PHONE;
+      } else {
+        successLine1.textContent = `Перезвоним ${windowWhen} с\u00A0номера`;
+        successLine2.textContent = CLINIC_PHONE;
+      }
+    }
+
+    if (successContactPrefix) successContactPrefix.textContent = opts.isMemo ? 'Контакт' : 'Номер';
+    if (successUserPhone) successUserPhone.textContent = opts.phone;
+    if (successMeta) {
+      if (opts.isMemo) {
+        successMeta.textContent = 'памятка для близких';
+      } else {
+        const chShort = ch === 'telegram' ? 'Telegram' : ch === 'whatsapp' ? 'WhatsApp' : sw === 'text-only' ? 'сообщение' : 'звонок';
+        successMeta.textContent = `${chShort}, ${windowShort}`;
+      }
+    }
+    if (successEditBtn) {
+      successEditBtn.textContent = opts.isMemo ? 'Изменить контакт' : 'Изменить номер';
+    }
+
+    setDialogState('success');
+    if (!dialog.open) {
+      dialog.showModal();
+      window.dispatchEvent(new CustomEvent('kovcheg:ui-overlay'));
+    }
+    successCloseBtn?.focus();
+  };
+
+  modalForm?.querySelectorAll<HTMLInputElement>('input[name="channel"]').forEach((r) => {
+    r.addEventListener('change', () => syncChannelHint(true));
+  });
+
+  consentInput?.addEventListener('change', () => {
+    if (consentInput.checked && consentErr && !consentErr.hidden) {
+      consentErr.hidden = true;
+    }
+  });
+
+  phoneInput?.addEventListener('input', () => {
+    if (phoneErr && !phoneErr.hidden) {
+      phoneErr.hidden = true;
+      if (phoneHint) phoneHint.hidden = false;
+      phoneInput.classList.remove('user-invalid-fallback');
+    }
+  });
+
+  const openModal = (opts: { subject?: string; source?: string; channel?: string; window?: string; audience?: string }) => {
+    if (!dialog) return;
+    currentSubject = opts.subject || 'Бесплатная консультация — 15 минут';
+    currentSourceTrigger = opts.source || '';
+    externalReturnPhoneInput = null;
+    if (modalForm) {
+      if (opts.channel) {
+        const ch = modalForm.querySelector<HTMLInputElement>(`input[name="channel"][value="${opts.channel}"]`);
+        if (ch) ch.checked = true;
+      }
+      if (opts.window) {
+        const sw = modalForm.querySelector<HTMLInputElement>(`input[name="safeWindow"][value="${opts.window}"]`);
+        if (sw) sw.checked = true;
+      }
+      if (opts.audience) {
+        const au = modalForm.querySelector<HTMLInputElement>(`input[name="audience"][value="${opts.audience}"]`);
+        if (au) au.checked = true;
+      }
+      syncChannelHint();
+    }
+    clearErrors();
+    setDialogState('form', false);
+    dialog.showModal();
+    window.dispatchEvent(new CustomEvent('kovcheg:ui-overlay'));
+    if (window.matchMedia('(pointer: fine)').matches) {
+      phoneInput?.focus();
+    }
+  };
+
+  memoContactInput?.addEventListener('input', () => {
+    if (memoContactErr && !memoContactErr.hidden) {
+      memoContactErr.hidden = true;
+      if (memoContactHint) memoContactHint.hidden = false;
+      memoContactInput.classList.remove('user-invalid-fallback');
+    }
+  });
+
+  memoConsentInput?.addEventListener('change', () => {
+    if (memoConsentInput.checked && memoConsentErr && !memoConsentErr.hidden) {
+      memoConsentErr.hidden = true;
+    }
+  });
+
+  const openMemoModal = (subject?: string, source?: string) => {
+    if (!dialog) return;
+    currentSubject = subject || 'Памятка для близких в Telegram';
+    currentSourceTrigger = source || 'relatives-memo';
+    externalReturnPhoneInput = null;
+    clearMemoErrors();
+    setDialogState('memo', false);
+    dialog.showModal();
+    window.dispatchEvent(new CustomEvent('kovcheg:ui-overlay'));
+    if (window.matchMedia('(pointer: fine)').matches) {
+      memoContactInput?.focus();
+    }
+  };
+
+  document.addEventListener('click', (e) => {
+    const memoTrigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-open-memo]');
+    if (memoTrigger) {
+      openMemoModal(memoTrigger.dataset.memoSubject, memoTrigger.dataset.memoSource);
+      return;
+    }
+    const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-open-callback]');
+    if (!trigger) return;
+    openModal({
+      subject: trigger.dataset.callbackSubject,
+      source: trigger.dataset.callbackSource,
+      channel: trigger.dataset.callbackChannel,
+      window: trigger.dataset.callbackWindow,
+      audience: trigger.dataset.callbackAudience,
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-close-callback]').forEach((btn) => {
+    btn.addEventListener('click', () => dialog?.close());
+  });
+
+  successCloseBtn?.addEventListener('click', () => {
+    dialog?.close();
+  });
+
+  successEditBtn?.addEventListener('click', () => {
+    if (lastSuccessOrigin === 'external' && externalReturnPhoneInput) {
+      const targetInput = externalReturnPhoneInput;
+      targetInput.value = lastSubmittedPhone;
+      dialog?.close();
+      targetInput.focus();
+      targetInput.select();
+      return;
+    }
+    if (lastSuccessOrigin === 'memo') {
+      setDialogState('memo');
+      if (memoContactInput) {
+        memoContactInput.value = lastSubmittedPhone;
+        memoContactInput.focus();
+        memoContactInput.select();
+      }
+      return;
+    }
+    setDialogState('form');
+    if (phoneInput) {
+      phoneInput.value = lastSubmittedPhone;
+      phoneInput.focus();
+      phoneInput.select();
+    }
+  });
+
+  dialog?.addEventListener('close', () => {
+    if (!dialog.open) setDialogState('form');
+    window.dispatchEvent(new CustomEvent('kovcheg:ui-overlay'));
+  });
+
+  // Unified confirmation trigger from inline forms (ContactBlock, /business)
+  window.addEventListener('kovcheg:lead-submitted', (ev) => {
+    const detail = (ev as CustomEvent<{
+      phone: string;
+      channel?: ContactChannel;
+      safeWindow?: SafeWindow;
+      returnPhoneEl?: HTMLInputElement | null;
+    }>).detail;
+    if (!detail?.phone) return;
+    showSuccessConfirmation(detail);
+  });
+
+  // Safari light-dismiss fallback
+  if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!inside) dialog.close();
+    });
+  }
+
+  modalForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+    const fd = new FormData(modalForm);
+    const submittedPhone = String(fd.get('phone') || '').trim();
+    const channel = (fd.get('channel') as ContactChannel) || 'call';
+    const safeWindow = (fd.get('safeWindow') as SafeWindow) || 'now';
+
+    const res = await submitLead({
+      audience: (fd.get('audience') as 'relative' | 'self') || 'relative',
+      channel,
+      safeWindow,
+      name: String(fd.get('name') || '').trim(),
+      phone: submittedPhone,
+      subject: currentSubject,
+      sourcePage: window.location.pathname,
+      sourceTrigger: currentSourceTrigger || undefined,
+      consent: fd.get('consent') === 'on',
+    });
+
+    if (!res.ok) {
+      if (res.field === 'phone' && phoneErr) {
+        phoneErr.textContent = res.message;
+        phoneErr.hidden = false;
+        if (phoneHint) phoneHint.hidden = true;
+        phoneInput?.classList.add('user-invalid-fallback');
+        phoneInput?.focus();
+      } else if (res.field === 'consent' && consentErr) {
+        consentErr.textContent = res.message;
+        consentErr.hidden = false;
+        consentErr.classList.remove('kovcheg-fade-in');
+        void consentErr.offsetWidth;
+        consentErr.classList.add('kovcheg-fade-in');
+        consentInput?.focus();
+      }
+      return;
+    }
+
+    modalForm.reset();
+    syncChannelHint();
+    showSuccessConfirmation({ phone: submittedPhone, channel, safeWindow });
+  });
+
+  memoForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearMemoErrors();
+    const fd = new FormData(memoForm);
+    const contact = String(fd.get('contact') || '').trim();
+
+    const res = await submitLead({
+      audience: 'relative',
+      channel: 'telegram',
+      safeWindow: 'text-only',
+      name: '',
+      phone: contact,
+      subject: currentSubject,
+      sourcePage: window.location.pathname,
+      sourceTrigger: currentSourceTrigger || 'relatives-memo',
+      consent: fd.get('consent') === 'on',
+      allowTelegramUsername: true,
+    });
+
+    if (!res.ok) {
+      if (res.field === 'phone' && memoContactErr) {
+        memoContactErr.textContent = res.message;
+        memoContactErr.hidden = false;
+        if (memoContactHint) memoContactHint.hidden = true;
+        memoContactInput?.classList.add('user-invalid-fallback');
+        memoContactInput?.focus();
+      } else if (res.field === 'consent' && memoConsentErr) {
+        memoConsentErr.textContent = res.message;
+        memoConsentErr.hidden = false;
+        memoConsentInput?.focus();
+      }
+      return;
+    }
+
+    memoForm.reset();
+    showSuccessConfirmation({ phone: contact, channel: 'telegram', safeWindow: 'text-only', isMemo: true });
+  });
+</script>

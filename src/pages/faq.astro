@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+
+const treatmentFaq = [
+  {
+    question: 'Можно прийти, если он не хочет лечиться?',
+    answer:
+      'Да, конечно. Вы можете прийти на консультацию без него. Наш специалист выслушает вас, разберёт ситуацию и подскажет, как помочь близкому.',
+  },
+  {
+    question: 'Вы держите взаперти?',
+    answer:
+      'Нет. Лечение у нас добровольное, и человек остаётся в центре по своему решению.',
+  },
+  {
+    question: 'Вы кодируете?',
+    answer:
+      'Нет. Мы работаем с причиной зависимости. Многие приходят к нам после кодировки и срыва.',
+  },
+  {
+    question: '«12 шагов» — это что-то вроде секты?',
+    answer:
+      'Нет. Мы используем Миннесотскую модель и когнитивно-поведенческую терапию. Это медицинская программа, её ведут врачи и психологи.',
+  },
+  {
+    question: 'Сколько длится лечение?',
+    answer:
+      'Курс в стационаре длится 14 дней. Если нужен вывод из запоя, он проводится перед курсом и занимает от 1 до 10 дней. После выписки человек продолжает ходить в группу, которую ведёт врач психиатр-нарколог.',
+  },
+  {
+    question: 'Как оплатить?',
+    answer: 'Вы можете оплатить лечение наличными или банковской картой.',
+  },
+  {
+    question: 'Можно приехать из другого города?',
+    answer: 'Да, к нам приезжают со всей России.',
+  },
+];
+
+const detoxFaq = [
+  {
+    question: 'Амбулаторно или в стационаре?',
+    answer:
+      'Лечение в обоих случаях одинаковое. В стационаре человек находится под круглосуточным наблюдением, поэтому мы рекомендуем его при риске осложнений или если человек живёт один.',
+  },
+  {
+    question: 'Когда обращаться при запое?',
+    answer:
+      'Лучше обратиться как можно раньше — так меньше вреда для здоровья. Резко прекращать пить самостоятельно опасно: это может привести к инфаркту, инсульту или кровотечению.',
+  },
+  {
+    question: 'Выезжаете на дом?',
+    answer:
+      'Мы не выезжаем на дом. Дома врач психиатр-нарколог может поставить только одну капельницу, а в центре мы наблюдаем за состоянием человека и при необходимости меняем лечение.',
+  },
+  {
+    question: 'Сколько длится вывод из запоя?',
+    answer: 'Обычно от 1 до 10 дней, в зависимости от состояния человека.',
+  },
+];
+
+const faqGroups = [
+  { id: 'all', label: 'Все' },
+  { id: 'treatment', label: 'О лечении' },
+  { id: 'detox', label: 'О выводе из запоя' },
+] as const;
+---
+
+<BaseLayout
+  title="Вопросы и ответы"
+  description="Ответы врачей и психологов МРЦ «Ковчег» на частые вопросы о лечении зависимостей, добровольности, программе «12 шагов», оплате и выводе из запоя."
+>
+  <PageHero
+    title="Вопросы и ответы"
+    subtitle="Собрали ответы на вопросы, которые нам задают чаще всего. Если не нашли свой, позвоните или оставьте номер — специалист проконсультирует бесплатно."
+  >
+    <div
+      slot="bottom"
+      class="price-tablist-wrap max-w-full"
+      style="--tablist-fade: var(--color-fog);"
+    >
+      <div
+        role="group"
+        aria-label="Фильтр по разделам вопросов"
+        class="price-tablist flex items-center gap-2 overflow-x-auto pb-1"
+      >
+        {faqGroups.map((group, idx) => (
+          <button
+            type="button"
+            data-faq-filter={group.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class="faq-filter-btn shrink-0 h-[42px] px-4 rounded-[12px] text-[14px] font-medium border transition-colors cursor-pointer whitespace-nowrap"
+          >
+            {group.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  </PageHero>
+
+  <!-- Группа 1: О лечении -->
+  <section
+    id="treatment-faq"
+    data-faq-group="treatment"
+    aria-labelledby="treatment-faq-heading"
+    class="faq-group-section bg-surface py-14 md:py-18 scroll-mt-24"
+  >
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-24">
+        <h2 id="treatment-faq-heading" class="type-h2 text-obsidian">
+          О лечении
+        </h2>
+        <p class="mt-3 text-[15px] text-sage-ink leading-relaxed">
+          Добровольность, методика, сроки реабилитации и порядок оплаты.
+        </p>
+        <a
+          href="/rehab"
+          class="inline-block mt-4 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+        >
+          Подробнее о программе →
+        </a>
+      </div>
+
+      <div class="lg:col-span-8">
+        <FaqAccordion items={treatmentFaq} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Группа 2: О выводе из запоя -->
+  <section
+    id="detox-faq"
+    data-faq-group="detox"
+    aria-labelledby="detox-faq-heading"
+    class="faq-group-section bg-fog border-t border-hairline py-14 md:py-18 scroll-mt-24"
+  >
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-24">
+        <h2 id="detox-faq-heading" class="type-h2 text-obsidian">
+          О выводе из запоя
+        </h2>
+        <p class="mt-3 text-[15px] text-sage-ink leading-relaxed">
+          Форматы наблюдения в клинике, сроки и почему мы не ставим разовые капельницы на дому.
+        </p>
+        <a
+          href="/detox"
+          class="inline-block mt-4 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+        >
+          Подробнее о выводе из запоя →
+        </a>
+      </div>
+
+      <div class="lg:col-span-8">
+        <FaqAccordion items={detoxFaq} />
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock sourcePage="/faq" />
+</BaseLayout>
+
+<style>
+  .faq-filter-btn[aria-pressed='true'] {
+    background-color: var(--color-pine);
+    border-color: var(--color-pine);
+    color: var(--color-surface);
+  }
+  .faq-filter-btn[aria-pressed='false'] {
+    background-color: var(--color-surface);
+    border-color: var(--color-hairline);
+    color: var(--color-obsidian);
+  }
+  .faq-filter-btn[aria-pressed='false']:hover {
+    border-color: var(--color-pine);
+    background-color: var(--color-mist);
+  }
+</style>
+
+<script>
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-faq-filter]'));
+  const groupSections = Array.from(document.querySelectorAll<HTMLElement>('[data-faq-group]'));
+  const validGroups = new Set(groupSections.map((el) => el.dataset.faqGroup ?? ''));
+
+  function applyFaqFilter(selected: string) {
+    const target = selected === 'all' || validGroups.has(selected) ? selected : 'all';
+
+    filterBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.faqFilter === target));
+    });
+
+    groupSections.forEach((section) => {
+      const show = target === 'all' || section.dataset.faqGroup === target;
+      section.hidden = !show;
+      if (show) {
+        section.classList.remove('kovcheg-fade-in');
+        void section.offsetWidth;
+        section.classList.add('kovcheg-fade-in');
+      }
+    });
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.faqFilter ?? 'all';
+      applyFaqFilter(target);
+      if (target === 'all') {
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } else {
+        history.replaceState(null, '', `#${target}-faq`);
+      }
+    });
+  });
+
+  const initialHash = window.location.hash.replace(/^#/, '').replace(/-faq$/, '');
+  if (validGroups.has(initialHash)) {
+    applyFaqFilter(initialHash);
+  }
+</script>

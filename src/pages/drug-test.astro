@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+
+const testSteps = [
+  {
+    num: '01',
+    title: 'Анонимное обращение',
+    text: 'Проверка проводится конфиденциально — без постановки на учёт и передачи сведений третьим лицам.',
+  },
+  {
+    num: '02',
+    title: 'Анализ в клинике',
+    text: 'Тестирование на содержание наркотических веществ в крови проходит в МРЦ «Ковчег» в Ветлужском переулке, 3.',
+  },
+  {
+    num: '03',
+    title: 'Поддержка по итогам',
+    text: 'Если тест покажет употребление, наш специалист разберёт ситуацию и подскажет, что делать дальше.',
+  },
+];
+---
+
+<BaseLayout
+  title="Тестирование на наркотики"
+  description="Анонимное и конфиденциальное тестирование на содержание наркотических веществ в крови для детей и взрослых в Самаре — 2 500 ₽."
+>
+  <PageHero
+    title="Тестирование на наркотики"
+    subtitle="Проверка на содержание наркотических веществ в крови в Самаре. Анонимно и конфиденциально."
+  />
+
+  <!-- Стоимость и порядок проведения -->
+  <section class="bg-surface py-14 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <article class="lg:col-span-5 polar-hero text-surface rounded-[22px] p-7 md:p-9 flex flex-col justify-between gap-7">
+          <div>
+            <h2 class="text-[24px] leading-[1.2] font-medium tracking-[-0.02em] text-surface">
+              Тест на наркотики
+            </h2>
+            <div class="text-[36px] leading-none font-medium tracking-[-0.03em] tabular-nums text-mint mt-4">
+              2&nbsp;500&nbsp;₽
+            </div>
+            <p class="text-[15px] text-[#EFF8FB] mt-4 leading-relaxed">
+              Если тест покажет употребление, наш специалист подскажет, что делать дальше.
+            </p>
+          </div>
+
+          <div class="pt-5 border-t border-surface/20">
+            <button
+              type="button"
+              data-open-callback
+              data-callback-subject="Запись на тестирование на наркотики (2 500 ₽)"
+              data-callback-source="drug-test-card"
+              class="inline-flex items-center justify-center h-11 px-6 rounded-[12px] bg-mint hover:bg-mint-hover text-obsidian text-[14px] font-medium transition-colors cursor-pointer"
+            >
+              Записаться на тестирование
+            </button>
+          </div>
+        </article>
+
+        <div class="lg:col-span-7 bg-mist border border-hairline rounded-[22px] p-7 md:p-9">
+          <h2 class="type-h3 text-obsidian pb-4 border-b border-hairline">Как проходит</h2>
+          <ol class="divide-y divide-hairline mt-1">
+            {testSteps.map((step) => (
+              <li class="py-4 flex items-start gap-4">
+                <span class="text-[14px] font-medium text-pine tabular-nums pt-0.5 shrink-0">{step.num}</span>
+                <div>
+                  <h3 class="text-[16px] font-medium text-obsidian">{step.title}</h3>
+                  <p class="text-[14px] text-sage-ink mt-1 leading-relaxed">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Связанные сценарии -->
+  <section class="bg-fog border-t border-hairline py-14 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-surface border border-hairline rounded-[20px] p-7 md:p-9 flex flex-col justify-between gap-6">
+          <div>
+            <h2 class="type-h3 text-obsidian">Тестирование сотрудников</h2>
+            <p class="text-[15px] text-sage-ink mt-3 leading-relaxed">
+              Проводим анонимное тестирование сотрудников организаций на содержание алкоголя и наркотиков в крови.
+            </p>
+          </div>
+          <div>
+            <a
+              href="/business"
+              class="text-[15px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+            >
+              Услуги для бизнеса →
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-hairline rounded-[20px] p-7 md:p-9 flex flex-col justify-between gap-6">
+          <div>
+            <h2 class="type-h3 text-obsidian">Близкий употребляет и не хочет лечиться?</h2>
+            <p class="text-[15px] text-sage-ink mt-3 leading-relaxed">
+              Если ваш близкий пока не готов к лечению, вы можете прийти на консультацию без него. Наш специалист разберёт ситуацию и подскажет, что делать дальше.
+            </p>
+          </div>
+          <div>
+            <a
+              href="/relatives"
+              class="text-[15px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+            >
+              Помощь близким →
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock sourcePage="/drug-test" />
+</BaseLayout>

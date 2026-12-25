@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PriceTable from '../components/PriceTable.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { SITE } from '../data/site';
+
+const keyFormats = [
+  {
+    title: 'Консультация и первый шаг',
+    text: '15\u00A0минут с психологом по телефону бесплатно. Полноценный приём врача с планом лечения — 3\u00A0500\u00A0₽.',
+    price: 'Бесплатно',
+    href: '/consultations',
+    linkLabel: 'Консультации →',
+  },
+  {
+    title: 'Вывод из запоя',
+    text: 'Амбулаторно или в стационаре (1–10 дней) с ЭКГ, анализами и круглосуточным наблюдением.',
+    price: 'от 5 000 ₽',
+    href: '/detox',
+    linkLabel: 'Подробнее →',
+  },
+  {
+    title: '14-дневная реабилитация',
+    text: 'Полный стационарный курс: палата, 3-разовое питание, психолог каждый день и группы с наркологом.',
+    price: '126 000 ₽',
+    href: '/rehab',
+    linkLabel: 'О программе →',
+  },
+];
+---
+
+<BaseLayout
+  title="Цены на лечение и реабилитацию"
+  description="Актуальный прейскурант ООО МРЦ «Ковчег» в Самаре: 14-дневная реабилитация, вывод из запоя, консультации, групповая терапия и диагностика. Оплата наличными или картой."
+>
+  <PageHero
+    title="Цены"
+    subtitle={`Прейскурант утверждён директором ${SITE.shortLegalName} Макеевым А. В., действует с ${SITE.preiskurantDate}.`}
+    subtitleNoWrap={true}
+  />
+
+  <!-- Ключевые форматы лечения -->
+  <section class="bg-obsidian text-surface py-14 md:py-16" aria-labelledby="prices-key-formats-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <h2 id="prices-key-formats-heading" class="type-h2 text-surface">
+        Ключевые форматы лечения
+      </h2>
+
+      <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
+        {keyFormats.map((card) => (
+          <article class="rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-between gap-6">
+            <div>
+              <h3 class="text-[19px] font-medium text-surface leading-snug">{card.title}</h3>
+              <p class="mt-2.5 text-[14px] text-sage leading-relaxed">{card.text}</p>
+            </div>
+
+            <footer class="pt-4 border-t border-surface/15 flex flex-wrap items-baseline justify-between gap-3">
+              <span class="text-[22px] font-medium text-mint tabular-nums">{card.price}</span>
+              <a
+                href={card.href}
+                class="text-[14px] font-medium text-surface hover:text-mint transition-colors"
+              >
+                {card.linkLabel}
+              </a>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Полный прейскурант (чистая 3-колоночная таблица со стабильными колонками) -->
+  <PriceTable surface="surface" />
+
+  <ContactBlock sourcePage="/prices" />
+</BaseLayout>

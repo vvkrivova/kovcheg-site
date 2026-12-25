@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Контакты"
+  description="Контакты ООО МРЦ «Ковчег» в Самаре: Ветлужский переулок, 3, круглосуточный телефон +7 (917) 818-87-02, режим работы, мессенджеры, соцсети и карта проезда."
+>
+  <PageHero
+    title="Связаться с нами"
+    subtitle="Общество с ограниченной ответственностью Медицинский реабилитационный центр «Ковчег»."
+  />
+
+  <!-- Бирюзовая карточка прямых контактов + широкая карта -->
+  <section class="bg-surface py-14 md:py-16" aria-labelledby="contacts-details-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <h2 id="contacts-details-heading" class="sr-only">Контактные данные и карта проезда</h2>
+
+      <!-- Бирюзовая карточка прямой связи -->
+      <div class="polar-hero text-surface rounded-[22px] p-7 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-7">
+          <p class="text-[13px] text-sage">Круглосуточная линия клиники</p>
+
+          <div class="mt-2 flex flex-wrap items-center gap-3.5">
+            <a
+              href={SITE.phoneHref}
+              class="text-[clamp(26px,3.2vw,40px)] leading-[1.1] font-medium tracking-[-0.025em] text-mint hover:text-surface tabular-nums transition-colors"
+            >
+              {SITE.phoneDisplay}
+            </a>
+            <button
+              type="button"
+              data-copy-text={SITE.phoneDisplay}
+              class="inline-flex items-center justify-center h-9 px-3.5 rounded-[10px] bg-surface/12 hover:bg-surface/20 border border-surface/25 text-[13px] font-medium text-surface transition-colors cursor-pointer"
+            >
+              Скопировать
+            </button>
+          </div>
+
+          <p class="mt-3 text-[14px] md:text-[15px] text-[#EFF8FB] max-w-[520px] leading-relaxed">
+            Первичный разговор по телефону 15 минут бесплатно — отвечает специалист клиники.
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            {SITE.messengers.map((m) => (
+              <a
+                href={m.href}
+                class="inline-flex items-center justify-center h-10 px-4 rounded-[12px] bg-surface/12 hover:bg-surface/20 border border-surface/25 text-[14px] font-medium text-surface transition-colors"
+              >
+                {m.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-[18px] bg-obsidian/30 border border-surface/15 p-5 md:p-6 divide-y divide-surface/15">
+          <div class="pb-3.5">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[12px] text-sage">Адрес</span>
+              <button
+                type="button"
+                data-copy-text={SITE.fullAddress}
+                class="inline-flex items-center justify-center h-7 px-2.5 rounded-[8px] bg-surface/12 hover:bg-surface/20 border border-surface/20 text-[12px] font-medium text-surface transition-colors cursor-pointer"
+              >
+                Скопировать
+              </button>
+            </div>
+            <p class="mt-1 text-[15px] font-medium text-surface leading-snug">{SITE.fullAddress}</p>
+          </div>
+
+          <div class="py-3.5">
+            <span class="text-[12px] text-sage">Режим работы</span>
+            <p class="mt-1 text-[15px] font-medium text-surface leading-snug">
+              Клиника: {SITE.clinicHoursShort} · Телефон: круглосуточно
+            </p>
+          </div>
+
+          <div class="pt-3.5">
+            <span class="text-[12px] text-sage">Email</span>
+            <p class="mt-1">
+              <a
+                href={`mailto:${SITE.email}`}
+                class="text-[15px] font-medium text-surface hover:text-mint underline underline-offset-4 transition-colors break-words"
+              >
+                {SITE.email.split('@')[0]}<wbr />@{SITE.email.split('@')[1]}
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Живая интерактивная Яндекс Карта -->
+      <div class="mt-9 md:mt-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+          <h2 class="text-[22px] font-medium tracking-[-0.02em] text-obsidian">Как добраться</h2>
+          <a
+            href={SITE.yandexMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+          >
+            Открыть маршрут в Яндекс Картах ↗
+          </a>
+        </div>
+
+        <div
+          id="contacts-map-shell"
+          class="relative rounded-[20px] border border-hairline overflow-hidden bg-mist h-[420px] md:h-[480px]"
+        >
+          <iframe
+            src={SITE.yandexMapEmbedUrl}
+            title="МРЦ «Ковчег» на Яндекс Картах — Самара, Ветлужский переулок, 3"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+            class="w-full h-full border-0 block"
+          ></iframe>
+          <button
+            type="button"
+            id="contacts-map-guard"
+            aria-label="Активировать интерактивную карту"
+            class="absolute inset-0 bg-transparent cursor-pointer flex items-end justify-end p-4 pb-10 transition-opacity duration-200"
+          >
+            <span class="inline-flex items-center px-3.5 py-2 rounded-[12px] bg-obsidian/90 text-surface text-[13px] font-medium backdrop-blur-sm shadow-[0_8px_20px_-8px_rgba(7,30,49,0.45)]">
+              Нажмите на карту, чтобы двигать и масштабировать
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Мы в соцсетях -->
+  <section class="bg-fog border-y border-hairline py-14 md:py-18" aria-labelledby="contacts-socials-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-4">
+        <h2 id="contacts-socials-heading" class="type-h2 text-obsidian">Мы в соцсетях</h2>
+        <p class="mt-3 text-[15px] text-sage-ink leading-relaxed">
+          Если хочется сначала присмотреться к центру, почитать врачей и послушать разборы, — подпишитесь на удобную площадку.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 border-t border-hairline">
+        {SITE.socials.map((soc) => (
+          <a
+            href={soc.href}
+            class="group grid grid-cols-[42px_1fr_auto] gap-4 md:gap-5 items-center py-4 md:py-5 border-b border-hairline"
+          >
+            <span class="w-[42px] h-[42px] rounded-[12px] bg-surface border border-hairline group-hover:border-pine text-pine flex items-center justify-center transition-colors" aria-hidden="true">
+              {soc.id === 'telegram' && (
+                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 5 2 12.5l7 2.5M21 5l-3 14-6-4m9-10-9 10m0 0v5l3.5-3.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
+              {soc.id === 'vk' && (
+                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 7c.5 6.5 4.2 10.5 10 10.5h.5v-3.7c2 .2 3.5 1.7 4.2 3.7H21c-.8-3-3-4.6-4.4-5.2C18 11.4 19.8 9.6 20.4 7h-3c-.6 2.2-2.4 4.2-3.9 4.4V7h-3v7.7C8.9 14.3 6.8 12 6.6 7H3Z" stroke-linejoin="round" />
+                </svg>
+              )}
+              {soc.id === 'youtube' && (
+                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+                  <path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" stroke="none" />
+                </svg>
+              )}
+              {soc.id === 'ok' && (
+                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="7.5" r="3.2" />
+                  <path d="M8.5 13.5c2.2 1.2 4.8 1.2 7 0M12 14.5l-3.5 4.5M12 14.5l3.5 4.5" stroke-linecap="round" />
+                </svg>
+              )}
+              {soc.id === 'tiktok' && (
+                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M14 4v10.5a3.5 3.5 0 1 1-2.5-3.35M14 4c.8 2.4 2.7 4 5 4.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
+            </span>
+
+            <div class="min-w-0">
+              <div class="text-[17px] font-medium text-obsidian group-hover:text-pine transition-colors">
+                {soc.label}
+              </div>
+              <div class="text-[14px] text-sage-ink mt-0.5 leading-snug">
+                {soc.description}
+              </div>
+            </div>
+
+            <span class="text-[14px] font-medium text-pine group-hover:text-obsidian transition-colors whitespace-nowrap">
+              Перейти →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock sourcePage="/contacts" formOnly={true} />
+</BaseLayout>
+
+<style>
+  #contacts-map-shell.is-interactive #contacts-map-guard {
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  const mapShell = document.getElementById('contacts-map-shell');
+  const mapGuard = document.getElementById('contacts-map-guard');
+  if (mapShell && mapGuard) {
+    mapGuard.addEventListener('click', () => mapShell.classList.add('is-interactive'));
+    mapShell.addEventListener('mouseleave', () => mapShell.classList.remove('is-interactive'));
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+    const defaultLabel = btn.textContent?.trim() || 'Скопировать';
+    let timer: number | undefined;
+
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copyText || '';
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        // Clipboard permission unavailable — keep UI responsive
+      }
+      btn.textContent = 'Скопировано';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        btn.textContent = defaultLabel;
+      }, 1800);
+    });
+  });
+</script>

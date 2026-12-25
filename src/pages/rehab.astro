@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+
+const included = [
+  'Индивидуальная программа реабилитации',
+  'Индивидуальные занятия каждый день',
+  'Консультации врача психиатра-нарколога',
+  'Работа с мышлением и поведением',
+  'Задания, которые проверяет куратор',
+  'Ежедневная групповая терапия с врачом психиатром-наркологом',
+];
+
+const conditions = [
+  'Комфортные палаты',
+  '3-разовое питание',
+  'Комната для курения',
+  'Круглосуточное наблюдение специалистов',
+];
+
+const diagnostics = [
+  'Общий анализ крови',
+  'Эластометрия печени FibroScan',
+  'Гепатограмма',
+];
+
+const stages = [
+  {
+    num: '01',
+    title: 'Диагностика',
+    text: 'Оценка состояния и консультация врача психиатра-нарколога.',
+  },
+  {
+    num: '02',
+    title: 'Осознание',
+    text: 'Поиск причин зависимости, работа с отрицанием и мотивацией.',
+  },
+  {
+    num: '03',
+    title: 'Изменение',
+    text: 'Новые способы думать и действовать без алкоголя и наркотиков.',
+  },
+  {
+    num: '04',
+    title: 'Закрепление',
+    text: 'Личный план трезвости на время после выписки и рекомендации по профилактике рецидива.',
+  },
+];
+
+const exclusions = [
+  'младше 18 лет;',
+  'при уголовном деле в стадии производства;',
+  'с тяжёлыми сопутствующими психическими заболеваниями;',
+  'с большими сроками судимости.',
+];
+---
+
+<BaseLayout
+  title="14-дневная программа реабилитации"
+  description="Стационарная 14-дневная программа реабилитации от алкоголизма и наркомании по модели «Миннесота» в Самаре. 126 000 ₽ с проживанием и питанием."
+>
+  <PageHero
+    title="14-дневная программа реабилитации от алкоголизма и наркомании"
+    subtitle="Ежедневные занятия с психологом, групповая терапия и круглосуточное наблюдение в стационаре в Самаре."
+    subtitleNoWrap={true}
+  />
+
+  <!-- Ключевые параметры + Что входит / Условия / Дополнительно -->
+  <section class="bg-surface py-14 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-12">
+      <!-- Чистая строка фактов -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-10 border-b border-hairline">
+        <div>
+          <div class="type-kpi text-obsidian tabular-nums">126&nbsp;000&nbsp;₽</div>
+          <p class="text-[14px] text-sage-ink mt-1.5">полный курс, проживание и питание включены</p>
+        </div>
+        <div>
+          <div class="type-kpi text-obsidian">14 дней</div>
+          <p class="text-[14px] text-sage-ink mt-1.5">стационарного пребывания в клинике</p>
+        </div>
+        <div>
+          <div class="type-kpi text-obsidian">Ежедневно</div>
+          <p class="text-[14px] text-sage-ink mt-1.5">индивидуальные и групповые занятия</p>
+        </div>
+      </div>
+
+      <!-- 3 карточки состава курса -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+        <article class="bg-mist border border-hairline rounded-[20px] p-7 md:p-8">
+          <h2 class="type-h3 text-obsidian">Что входит</h2>
+          <ul class="mt-5 space-y-3 text-[15px] text-sage-ink leading-relaxed">
+            {included.map((line) => (
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-pine mt-2 shrink-0" aria-hidden="true" />
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="bg-mist border border-hairline rounded-[20px] p-7 md:p-8">
+          <h2 class="type-h3 text-obsidian">Условия</h2>
+          <ul class="mt-5 space-y-3 text-[15px] text-sage-ink leading-relaxed">
+            {conditions.map((line) => (
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-pine mt-2 shrink-0" aria-hidden="true" />
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="polar-hero text-surface rounded-[20px] p-7 md:p-8 flex flex-col justify-between gap-7">
+          <div>
+            <h2 class="type-h3 text-surface">Дополнительно</h2>
+            <ul class="mt-5 space-y-3 text-[15px] text-[#EFF8FB] leading-relaxed">
+              {diagnostics.map((line) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-mint mt-2 shrink-0" aria-hidden="true" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-surface/20 space-y-4">
+            <div class="text-[18px] font-medium text-mint tabular-nums">
+              Пакет анализов · 15&nbsp;000&nbsp;₽
+            </div>
+            <button
+              type="button"
+              data-open-callback
+              data-callback-subject="Консультация по 14-дневной программе и пакету анализов"
+              data-callback-source="rehab-diagnostics"
+              class="inline-flex items-center justify-center h-11 px-5 rounded-[12px] bg-mint hover:bg-mint-hover text-obsidian text-[14px] font-medium transition-colors cursor-pointer"
+            >
+              Обсудить программу
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как проходит курс (тёмная контрастная секция) -->
+  <section class="bg-obsidian text-surface py-14 md:py-18" aria-labelledby="rehab-stages-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <h2 id="rehab-stages-heading" class="type-h2 text-surface">Как проходит курс</h2>
+        <a
+          href="/prices"
+          class="text-[14px] font-medium text-mint hover:text-surface underline underline-offset-4 transition-colors"
+        >
+          Посмотреть цены →
+        </a>
+      </div>
+
+      <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {stages.map((st) => (
+          <li class="rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-start">
+            <span class="text-[14px] font-medium text-mint tabular-nums">{st.num}</span>
+            <h3 class="text-[19px] font-medium text-surface mt-2.5">{st.title}</h3>
+            <p class="text-[14px] text-sage mt-2.5 leading-relaxed">{st.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Ограничения приёма + Фото палат + Отзывы -->
+  <section class="bg-surface py-14 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <article class="lg:col-span-6 bg-mist border border-hairline rounded-[20px] p-7 md:p-8 flex flex-col justify-between gap-6">
+          <div>
+            <h2 class="type-h3 text-obsidian">На реабилитацию не принимаем:</h2>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-sage-ink leading-relaxed">
+              {exclusions.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="text-pine" aria-hidden="true">—</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-hairline space-y-4">
+            <p class="text-[14px] text-obsidian leading-relaxed">
+              Если человек находится в состоянии запоя, перед реабилитацией необходимо пройти курс детоксикации.
+            </p>
+            <a
+              href="/detox"
+              class="inline-block text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+            >
+              Подробнее о выводе из запоя →
+            </a>
+          </div>
+        </article>
+
+        <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+            {[1, 2].map(() => (
+              <div class="photo-slot aspect-[4/3] sm:aspect-auto sm:min-h-[260px] rounded-[18px]">
+                <span>фото</span>
+              </div>
+            ))}
+          </div>
+          <p class="text-[14px] text-sage-ink">
+            Палаты и общие пространства клиники в Ветлужском переулке, 3.
+          </p>
+        </div>
+      </div>
+
+      <!-- Отзывы -->
+      <div class="bg-fog border border-hairline rounded-[20px] p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="type-h3 text-obsidian">Отзывы пациентов и близких</h2>
+          <p class="text-[14px] text-sage-ink mt-1.5">
+            Живые отзывы с Яндекс Карт и портала ПроДокторов без ручной модерации.
+          </p>
+        </div>
+        <a
+          href="/reviews"
+          class="inline-flex items-center justify-center h-11 px-6 rounded-[12px] bg-surface border border-hairline hover:border-pine text-obsidian text-[14px] font-medium transition-colors shrink-0"
+        >
+          Читать отзывы →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock sourcePage="/rehab" />
+</BaseLayout>

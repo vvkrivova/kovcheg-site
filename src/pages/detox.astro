@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { SITE } from '../data/site';
+
+const steps = [
+  {
+    num: '01',
+    title: 'Осмотр',
+    text: 'Врач психиатр-нарколог осматривает человека, делает ЭКГ, пульсоксиметрию и анализы крови.',
+  },
+  {
+    num: '02',
+    title: 'Формат',
+    text: 'По результатам осмотра врач психиатр-нарколог назначит лечение: амбулаторно или в стационаре.',
+  },
+  {
+    num: '03',
+    title: 'Капельницы',
+    text: 'От 1 до 10 дней. Самочувствие улучшается уже в первый день.',
+  },
+  {
+    num: '04',
+    title: 'Выписка',
+    text: 'Когда состояние стабильно, человек возвращается домой.',
+  },
+];
+
+const outpatientPrices = [
+  { period: '1 день', price: '5\u00A0000\u00A0₽', note: '' },
+  { period: '2 дня', price: '8\u00A0000\u00A0₽', note: '4\u00A0000\u00A0₽ в сутки' },
+  { period: '5 дней', price: '20\u00A0000\u00A0₽', note: '4\u00A0000\u00A0₽ в сутки' },
+  { period: '10 дней', price: '40\u00A0000\u00A0₽', note: '4\u00A0000\u00A0₽ в сутки' },
+];
+
+const inpatientPrices = [
+  { room: 'Шестиместная палата', price: '8\u00A0000\u00A0₽' },
+  { room: 'Двухместная палата', price: '9\u00A0000\u00A0₽' },
+  { room: 'Одноместная палата «Люкс»', price: '10\u00A0000\u00A0₽' },
+];
+
+const signs = [
+  'без новой порции спиртного трясутся руки, болят мышцы, тревожно;',
+  'пьёт, но почти не ест;',
+  'не может уснуть без алкоголя.',
+];
+
+const detoxQuestions = [
+  {
+    question: 'Амбулаторно или в стационаре?',
+    answer:
+      'Лечение в обоих случаях одинаковое. В стационаре человек находится под круглосуточным наблюдением, поэтому мы рекомендуем его при риске осложнений или если человек живёт один.',
+  },
+  {
+    question: 'Выезжаете на дом?',
+    answer:
+      'Мы не выезжаем на дом. Дома врач психиатр-нарколог может поставить только одну капельницу, а в центре мы наблюдаем за состоянием человека и при необходимости меняем лечение.',
+  },
+  {
+    question: 'Когда обращаться?',
+    answer:
+      'Лучше обратиться как можно раньше — так меньше вреда для здоровья. Резко прекращать пить самостоятельно опасно: это может привести к инфаркту, инсульту или кровотечению.',
+  },
+];
+---
+
+<BaseLayout
+  title="Вывод из запоя в Самаре"
+  description="Медицинский вывод из запоя амбулаторно (от 5 000 ₽) или в стационаре (от 8 000 ₽ в сутки) в Самаре. Осмотр нарколога, ЭКГ, анализы, круглосуточное наблюдение."
+>
+  <PageHero
+    title="Вывод из запоя"
+    subtitle="Амбулаторно или в стационаре в Самаре, от 1 до 10 дней под наблюдением врача психиатра-нарколога."
+    subtitleNoWrap={true}
+  />
+
+  <!-- На дом не выезжаем + Как проходит + Фото палат -->
+  <section class="bg-surface py-14 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-14">
+      <!-- Бирюзовая карточка безопасности -->
+      <div class="polar-hero text-surface rounded-[22px] p-7 md:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8">
+          <h2 class="text-[22px] md:text-[26px] leading-[1.2] font-medium tracking-[-0.02em] text-surface">
+            На дом не выезжаем — помогаем в клинике
+          </h2>
+          <p class="mt-2.5 text-[15px] text-[#EFF8FB] leading-relaxed max-w-[680px]">
+            Дома врач может поставить только одну капельницу. В центре проводим ЭКГ, анализы крови и наблюдаем за состоянием, корректируя лечение до полной стабилизации.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 lg:flex lg:justify-end">
+          <a
+            href={SITE.phoneHref}
+            class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-[14px] bg-mint hover:bg-mint-hover text-obsidian text-[15px] font-medium transition-colors whitespace-nowrap"
+          >
+            Позвонить нам
+          </a>
+        </div>
+      </div>
+
+      <!-- Как проходит -->
+      <div>
+        <h2 class="type-h2 text-obsidian mb-8">Как проходит</h2>
+
+        <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {steps.map((st) => (
+            <li class="bg-mist border border-hairline rounded-[18px] p-6 md:p-7 flex flex-col justify-start">
+              <span class="text-[14px] font-medium text-pine tabular-nums">{st.num}</span>
+              <h3 class="text-[19px] font-medium text-obsidian mt-2.5">{st.title}</h3>
+              <p class="text-[14px] text-sage-ink mt-2.5 leading-relaxed">{st.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <!-- Фото палат -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {[1, 2, 3, 4].map(() => (
+          <div class="photo-slot aspect-[4/3] rounded-[16px]">
+            <span>фото</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Стоимость (тёмная контрастная секция) -->
+  <section id="detox-prices" class="bg-obsidian text-surface py-14 md:py-18 scroll-mt-24" aria-labelledby="detox-prices-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <h2 id="detox-prices-heading" class="type-h2 text-surface">Стоимость</h2>
+        <a
+          href="/prices"
+          class="text-[14px] font-medium text-mint hover:text-surface underline underline-offset-4 transition-colors"
+        >
+          Полный прейскурант →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Амбулаторно -->
+        <article class="rounded-[20px] bg-surface/[0.06] border border-surface/15 p-6 md:p-8">
+          <h3 class="text-[20px] font-medium text-surface pb-4 border-b border-surface/15">
+            Амбулаторно
+          </h3>
+          <ul class="divide-y divide-surface/12 mt-1">
+            {outpatientPrices.map((row) => (
+              <li class="py-4 flex items-baseline justify-between gap-4">
+                <span class="text-[16px] text-surface">{row.period}</span>
+                <div class="text-right">
+                  <span class="text-[18px] font-medium text-mint tabular-nums whitespace-nowrap">
+                    {row.price}
+                  </span>
+                  {row.note && (
+                    <span class="block text-[12px] text-sage tabular-nums mt-0.5">{row.note}</span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <!-- В стационаре -->
+        <article class="rounded-[20px] bg-surface/[0.06] border border-surface/15 p-6 md:p-8">
+          <h3 class="text-[20px] font-medium text-surface pb-4 border-b border-surface/15">
+            В стационаре, за сутки
+          </h3>
+          <ul class="divide-y divide-surface/12 mt-1">
+            {inpatientPrices.map((row) => (
+              <li class="py-4 flex items-baseline justify-between gap-4">
+                <span class="text-[16px] text-surface">{row.room}</span>
+                <span class="text-[18px] font-medium text-mint tabular-nums whitespace-nowrap">
+                  {row.price}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Признаки запоя + Вопросы + Переход на реабилитацию -->
+  <section class="bg-surface py-14 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <article class="lg:col-span-5 bg-mist border border-hairline rounded-[20px] p-7 md:p-8">
+          <h2 class="type-h3 text-obsidian">Как понять, что это запой:</h2>
+          <ul class="mt-5 space-y-3 text-[15px] text-sage-ink leading-relaxed">
+            {signs.map((s) => (
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-pine mt-2 shrink-0" aria-hidden="true" />
+                <span>{s}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <div class="lg:col-span-7">
+          <FaqAccordion items={detoxQuestions} />
+          <div class="mt-6">
+            <a
+              href="/faq"
+              class="inline-flex items-center gap-1.5 text-[15px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+            >
+              Все вопросы →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-fog border border-hairline rounded-[20px] p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="type-h3 text-obsidian">Следующий шаг после стабилизации</h2>
+          <p class="text-[15px] text-sage-ink mt-1.5">
+            После вывода из запоя начинается основное лечение — 14-дневная программа реабилитации.
+          </p>
+        </div>
+        <a
+          href="/rehab"
+          class="inline-flex items-center justify-center h-11 px-6 rounded-[12px] bg-pine hover:bg-pine-hover text-surface text-[14px] font-medium transition-colors shrink-0"
+        >
+          Подробнее о программе →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock sourcePage="/detox" />
+</BaseLayout>

@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+
+const reserveRoles = [
+  {
+    title: 'Врачи психиатры-наркологи',
+    note: 'Ведение пациентов в стационаре, диагностика и групповая терапия.',
+  },
+  {
+    title: 'Клинические психологи',
+    note: 'Индивидуальные и семейные консультации, работа с мотивацией и срывами.',
+  },
+  {
+    title: 'Консультанты по химической зависимости',
+    note: 'Сопровождение пациентов в рамках 14-дневной программы реабилитации.',
+  },
+  {
+    title: 'Медицинский персонал',
+    note: 'Дежурство в стационаре, выполнение назначений врача и уход за пациентами.',
+  },
+];
+---
+
+<BaseLayout
+  title="Вакансии"
+  description="Вакансии в ООО МРЦ «Ковчег» в Самаре. Резюме и предложения о сотрудничестве можно направить на электронную почту центра."
+>
+  <PageHero
+    title="Вакансии"
+    subtitle="В настоящее время открытых вакансий в МРЦ «Ковчег» нет."
+  />
+
+  <!-- Кадровый резерв -->
+  <section class="bg-surface py-14 md:py-18" aria-labelledby="vacancies-reserve-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-12 md:space-y-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-5">
+          <h2 id="vacancies-reserve-heading" class="type-h2 text-obsidian">
+            Кадровый резерв
+          </h2>
+          <p class="mt-3 text-[15px] text-sage-ink leading-relaxed max-w-[440px]">
+            Мы сохраняем резюме профильных специалистов и связываемся напрямую, когда в клинике открывается подходящая позиция.
+          </p>
+          <a
+            href="/team"
+            class="inline-block mt-5 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+          >
+            Познакомиться с командой →
+          </a>
+        </div>
+
+        <ul class="lg:col-span-7 list-none m-0 p-0 border-t border-hairline">
+          {reserveRoles.map((role) => (
+            <li class="py-5 border-b border-hairline">
+              <h3 class="text-[18px] font-medium text-obsidian leading-snug">{role.title}</h3>
+              <p class="mt-1.5 text-[14px] text-sage-ink leading-relaxed">{role.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Бирюзовая карточка отправки резюме -->
+      <div class="polar-hero text-surface rounded-[22px] p-7 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          <h2 class="text-[24px] md:text-[28px] leading-[1.18] font-medium tracking-[-0.02em] text-surface">
+            Хотите работать в «Ковчеге»?
+          </h2>
+          <p class="mt-2.5 text-[15px] text-[#EFF8FB] leading-relaxed max-w-[620px]">
+            Отправьте резюме и пару слов о вашем опыте на электронную почту центра — мы рассмотрим его и свяжемся при открытии вакансии.
+          </p>
+
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${SITE.email}?subject=Резюме%20в%20МРЦ%20Ковчег`}
+              class="text-[18px] md:text-[20px] font-medium text-mint hover:text-surface underline underline-offset-4 transition-colors break-words"
+            >
+              {SITE.email.split('@')[0]}<wbr />@{SITE.email.split('@')[1]}
+            </a>
+            <button
+              type="button"
+              id="copy-vacancies-email"
+              data-copy-email={SITE.email}
+              class="inline-flex items-center justify-center h-9 px-3.5 rounded-[10px] bg-surface/12 hover:bg-surface/20 border border-surface/25 text-[13px] font-medium text-surface transition-colors cursor-pointer"
+            >
+              Скопировать
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 lg:flex lg:justify-end">
+          <a
+            href={`mailto:${SITE.email}?subject=Резюме%20в%20МРЦ%20Ковчег`}
+            class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-[14px] bg-mint hover:bg-mint-hover text-obsidian text-[15px] font-medium transition-colors"
+          >
+            Написать на почту
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const btn = document.getElementById('copy-vacancies-email');
+  if (btn) {
+    const initial = btn.textContent?.trim() || 'Скопировать';
+    const email = btn.dataset.copyEmail || '';
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        // Clipboard permission unavailable
+      }
+      btn.textContent = 'Скопировано';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        btn.textContent = initial;
+      }, 1800);
+    });
+  }
+</script>

@@ -1,0 +1,313 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Отзывы пациентов и близких"
+  description="Отзывы пациентов и близких о лечении алкоголизма и наркомании в МРЦ «Ковчег» в Самаре. Живые отзывы с Яндекс Карт и портала ПроДокторов."
+>
+  <PageHero
+    title="Отзывы пациентов и близких"
+    subtitle="34 года рядом с теми, кто выбрал трезвость. Все отзывы публикуются на независимых площадках без ручной модерации."
+  />
+
+  <!-- Живые виджеты независимых площадок -->
+  <section class="bg-surface py-14 md:py-18" aria-labelledby="reviews-platforms-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <h2 id="reviews-platforms-heading" class="sr-only">Независимые площадки с отзывами</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <!-- 1. Яндекс Карты (живой iframe-виджет) -->
+        <article
+          id="yandex-reviews"
+          class="rounded-[22px] border border-hairline overflow-hidden bg-surface flex flex-col scroll-mt-24"
+        >
+          <div class="polar-hero text-surface p-6 md:p-7 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-[22px] md:text-[24px] leading-[1.18] font-medium tracking-[-0.02em] text-surface">
+                Яндекс Карты
+              </h2>
+              <p class="mt-1.5 text-[14px] text-[#EFF8FB] leading-snug">
+                Рейтинг <span class="font-medium text-mint tabular-nums">{SITE.yandexRating}</span> · карточка клиники в Самаре
+              </p>
+            </div>
+
+            <a
+              href={SITE.yandexMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[12px] bg-mint hover:bg-mint-hover text-obsidian text-[14px] font-medium transition-colors whitespace-nowrap"
+            >
+              Открыть на Картах ↗
+            </a>
+          </div>
+
+          <div class="bg-surface p-3 md:p-4 flex-1 flex flex-col">
+            <div class="relative w-full h-[640px] rounded-[14px] overflow-hidden bg-mist">
+              <iframe
+                src={SITE.yandexReviewsWidgetUrl}
+                title="Живые отзывы о МРЦ «Ковчег» на Яндекс Картах"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="w-full h-full border-0 block"
+              ></iframe>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. ПроДокторов (живой виджет из официального API виджета ЛПУ #11489) -->
+        <article
+          id="prodoctorov-reviews"
+          class="rounded-[22px] border border-hairline overflow-hidden bg-surface flex flex-col scroll-mt-24"
+        >
+          <div class="bg-obsidian text-surface p-6 md:p-7 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-[22px] md:text-[24px] leading-[1.18] font-medium tracking-[-0.02em] text-surface">
+                ПроДокторов
+              </h2>
+              <p id="pd-subtitle" class="mt-1.5 text-[14px] text-sage leading-snug">
+                Проверенные отзывы пациентов о клинике
+              </p>
+            </div>
+
+            <a
+              href={SITE.prodoctorovUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[12px] bg-surface/12 hover:bg-surface/20 border border-surface/20 text-surface text-[14px] font-medium transition-colors whitespace-nowrap"
+            >
+              Все отзывы ↗
+            </a>
+          </div>
+
+          <div class="bg-surface p-4 md:p-5 flex-1 flex flex-col justify-between gap-4">
+            <!-- Лента отзывов с прокруткой, совпадает по высоте с Яндекс Картами -->
+            <div
+              id="pd-reviews-feed"
+              data-api-url={SITE.prodoctorovWidgetApiUrl}
+              data-prodoctorov-url={SITE.prodoctorovUrl}
+              data-lenis-prevent
+              class="h-[560px] overflow-y-auto pr-1 space-y-3.5"
+              aria-live="polite"
+            >
+              <div class="pd-loading space-y-3.5" aria-busy="true">
+                {[1, 2, 3].map(() => (
+                  <div class="rounded-[14px] border border-hairline bg-mist/60 p-5 animate-pulse space-y-2.5">
+                    <div class="h-4 w-1/3 rounded bg-hairline/70"></div>
+                    <div class="h-3.5 w-full rounded bg-hairline/50"></div>
+                    <div class="h-3.5 w-5/6 rounded bg-hairline/50"></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Нижняя панель виджета ПроДокторов -->
+            <div class="pt-3.5 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+              <div class="text-[13px] text-sage-ink">
+                Данные с портала{' '}
+                <a
+                  href={SITE.prodoctorovUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-pine hover:text-obsidian underline underline-offset-4 font-medium transition-colors"
+                >
+                  ПроДокторов
+                </a>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={SITE.prodoctorovRateUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center h-9 px-4 rounded-[10px] bg-pine hover:bg-pine-hover text-surface text-[13px] font-medium transition-colors"
+                >
+                  Оставить отзыв
+                </a>
+                <a
+                  href="/team"
+                  class="inline-flex items-center justify-center h-9 px-3.5 rounded-[10px] border border-hairline hover:border-pine text-obsidian text-[13px] font-medium transition-colors"
+                >
+                  Врачи клиники →
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  interface ProDoctorovRate {
+    id: number;
+    author?: string;
+    comment?: string | null;
+    comment_plus?: string | null;
+    comment_minus?: string | null;
+    stars?: string | null;
+    dt_created?: string | null;
+    dt_visit?: string | null;
+  }
+
+  interface ProDoctorovWidgetResponse {
+    total_rates?: number;
+    rates?: ProDoctorovRate[];
+  }
+
+  function pluralReviews(count: number): string {
+    const mod100 = count % 100;
+    const mod10 = count % 10;
+    if (mod100 >= 11 && mod100 <= 14) return `${count} отзывов`;
+    if (mod10 === 1) return `${count} отзыв`;
+    if (mod10 >= 2 && mod10 <= 4) return `${count} отзыва`;
+    return `${count} отзывов`;
+  }
+
+  function cleanText(value: string | null | undefined): string {
+    const trimmed = (value ?? '').trim();
+    if (!trimmed || trimmed === '-' || trimmed === '—' || trimmed === '–') return '';
+    return trimmed;
+  }
+
+  function createStarBadge(starsStr: string): HTMLElement | null {
+    const num = Number(starsStr);
+    if (!Number.isFinite(num) || num <= 0) return null;
+    const badge = document.createElement('span');
+    badge.className =
+      'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-fog text-obsidian text-[12px] font-medium tabular-nums shrink-0';
+    badge.textContent = `★ ${num.toFixed(1).replace('.', ',')}`;
+    return badge;
+  }
+
+  async function initProDoctorovWidget() {
+    const feed = document.getElementById('pd-reviews-feed');
+    const subtitle = document.getElementById('pd-subtitle');
+    if (!feed) return;
+
+    const apiUrl = feed.dataset.apiUrl;
+    const fallbackUrl = feed.dataset.prodoctorovUrl || 'https://prodoctorov.ru/samara/lpu/11489-kovcheg/#otzivi';
+    if (!apiUrl) return;
+
+    try {
+      const res = await fetch(apiUrl, { mode: 'cors' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json()) as ProDoctorovWidgetResponse;
+      const rates = Array.isArray(data.rates) ? data.rates : [];
+
+      if (subtitle && typeof data.total_rates === 'number' && data.total_rates > 0) {
+        subtitle.textContent = `${pluralReviews(data.total_rates)} · проверены по визиту или документам`;
+      }
+
+      if (rates.length === 0) {
+        throw new Error('Empty rates');
+      }
+
+      const frag = document.createDocumentFragment();
+
+      for (const item of rates) {
+        const card = document.createElement('article');
+        card.className = 'rounded-[14px] border border-hairline bg-mist/45 p-4 md:p-5 space-y-2.5';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-start justify-between gap-3';
+
+        const meta = document.createElement('div');
+        const author = document.createElement('div');
+        author.className = 'text-[14px] font-medium text-obsidian';
+        author.textContent = cleanText(item.author) || 'Пациент клиники';
+
+        const dateLine = document.createElement('div');
+        dateLine.className = 'text-[12px] text-sage-ink mt-0.5';
+        const parts = [cleanText(item.dt_created), cleanText(item.dt_visit)].filter(Boolean);
+        dateLine.textContent = parts.join(' · ');
+
+        meta.appendChild(author);
+        if (parts.length > 0) meta.appendChild(dateLine);
+        header.appendChild(meta);
+
+        const starBadge = createStarBadge(cleanText(item.stars));
+        if (starBadge) header.appendChild(starBadge);
+        card.appendChild(header);
+
+        const plus = cleanText(item.comment_plus);
+        const comment = cleanText(item.comment);
+        const minus = cleanText(item.comment_minus);
+
+        if (plus) {
+          const p = document.createElement('p');
+          p.className = 'text-[14px] text-obsidian leading-relaxed';
+          if (comment) {
+            const label = document.createElement('span');
+            label.className = 'font-medium text-pine';
+            label.textContent = 'Понравилось: ';
+            p.appendChild(label);
+            p.appendChild(document.createTextNode(plus));
+          } else {
+            p.textContent = plus;
+          }
+          card.appendChild(p);
+        }
+
+        if (comment) {
+          const p = document.createElement('p');
+          p.className = 'text-[14px] text-sage-ink leading-relaxed';
+          p.textContent = comment;
+          card.appendChild(p);
+        }
+
+        if (minus) {
+          const p = document.createElement('p');
+          p.className = 'text-[13px] text-sage-ink leading-relaxed';
+          const label = document.createElement('span');
+          label.className = 'font-medium text-obsidian';
+          label.textContent = 'Комментарий: ';
+          p.appendChild(label);
+          p.appendChild(document.createTextNode(minus));
+          card.appendChild(p);
+        }
+
+        frag.appendChild(card);
+      }
+
+      const moreLinkWrap = document.createElement('div');
+      moreLinkWrap.className = 'pt-1 pb-2 text-center';
+      const moreLink = document.createElement('a');
+      moreLink.href = fallbackUrl;
+      moreLink.target = '_blank';
+      moreLink.rel = 'noopener noreferrer';
+      moreLink.className =
+        'inline-flex items-center justify-center h-10 px-5 rounded-[12px] bg-fog hover:bg-hairline/40 text-pine text-[14px] font-medium transition-colors';
+      moreLink.textContent =
+        typeof data.total_rates === 'number' && data.total_rates > rates.length
+          ? `Читать все ${pluralReviews(data.total_rates)} на ПроДокторов ↗`
+          : 'Читать все отзывы на ПроДокторов ↗';
+      moreLinkWrap.appendChild(moreLink);
+      frag.appendChild(moreLinkWrap);
+
+      feed.replaceChildren(frag);
+    } catch {
+      const box = document.createElement('div');
+      box.className = 'rounded-[14px] border border-hairline bg-mist p-6 space-y-3';
+      const p = document.createElement('p');
+      p.className = 'text-[14px] text-sage-ink leading-relaxed';
+      p.textContent =
+        'Не удалось загрузить ленту отзывов прямо сейчас. Все проверенные отзывы о клинике открываются напрямую на портале ПроДокторов.';
+      const a = document.createElement('a');
+      a.href = fallbackUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className =
+        'inline-flex items-center justify-center h-10 px-4 rounded-[12px] bg-pine hover:bg-pine-hover text-surface text-[14px] font-medium transition-colors';
+      a.textContent = 'Открыть отзывы на ПроДокторов ↗';
+      box.appendChild(p);
+      box.appendChild(a);
+      feed.replaceChildren(box);
+    }
+  }
+
+  initProDoctorovWidget();
+</script>

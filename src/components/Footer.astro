@@ -1,0 +1,93 @@
+---
+import KovchegLogo from './KovchegLogo.astro';
+import { FOOTER_LEGAL_LINKS, SITE } from '../data/site';
+---
+
+<footer class="bg-[#071E31] text-fog border-t border-white/10">
+  <div class="max-w-[1320px] mx-auto px-5 md:px-10 pt-11 pb-12 lg:pb-10">
+    <!-- Main row: Phone accent on the left, Clinic address & contacts on the right -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pb-9 border-b border-white/15 items-start">
+      <!-- Primary Focus: Brand + Hero Phone -->
+      <div class="lg:col-span-6 space-y-5">
+        <a href="/" class="inline-flex items-center gap-2.5 text-white hover:opacity-85 transition-opacity">
+          <KovchegLogo size={34} class="text-white shrink-0" />
+          <span class="text-[20px] font-semibold tracking-[-0.02em]">{SITE.brand}</span>
+        </a>
+
+        <div>
+          <a
+            href={SITE.phoneHref}
+            class="inline-block text-[clamp(28px,3.1vw,40px)] leading-[1.08] font-medium tracking-[-0.025em] text-mint hover:text-white tabular-nums transition-colors"
+          >
+            {SITE.phoneDisplay}
+          </a>
+          <p class="text-[14px] text-[#CFE4EC] mt-2">
+            Круглосуточно · анонимно · первичный разговор 15 минут бесплатно
+          </p>
+        </div>
+      </div>
+
+      <!-- Important Clinic Info: Address, Hours, Email & Messengers -->
+      <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 lg:pt-1">
+        <div class="space-y-2 text-[14px] leading-relaxed">
+          <p class="text-[12px] font-medium uppercase tracking-[0.08em] text-[#9EC0CF]">
+            Адрес и режим работы
+          </p>
+          <p class="text-white font-medium">{SITE.fullAddress}</p>
+          <p class="text-[#CFE4EC]">Клиника: {SITE.clinicHoursShort}</p>
+          <p class="text-[#CFE4EC]">Телефон: круглосуточно</p>
+        </div>
+
+        <div class="space-y-3 text-[14px] leading-relaxed">
+          <p class="text-[12px] font-medium uppercase tracking-[0.08em] text-[#9EC0CF]">
+            Контакты
+          </p>
+          <p>
+            <a
+              href={`mailto:${SITE.email}`}
+              class="text-white hover:text-mint underline underline-offset-4 decoration-white/30 hover:decoration-mint transition-colors break-words"
+            >
+              {SITE.email.split('@')[0]}<wbr />@{SITE.email.split('@')[1]}
+            </a>
+          </p>
+          <div class="flex flex-wrap gap-2 pt-0.5">
+            {SITE.messengers.map((m) => (
+              <a
+                href={m.href}
+                class="inline-flex items-center justify-center h-9 px-3.5 rounded-[10px] border border-white/15 bg-white/[0.05] hover:border-mint/60 hover:text-mint text-[13px] font-medium text-fog transition-colors"
+              >
+                {m.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Mandatory Legal & License Strip -->
+    <div class="pt-6 space-y-2.5">
+      <div class="flex flex-col lg:flex-row lg:items-baseline justify-between gap-3 text-[12px] leading-relaxed text-[#9EC0CF]">
+        <p class="tabular-nums">
+          {SITE.legalName} · ИНН {SITE.inn} · ОГРН {SITE.ogrn} · Лицензия №&nbsp;<span class="whitespace-nowrap">{SITE.licenseNumber}</span> от 02.10.2015, выдана Минздравом Самарской области
+        </p>
+
+        <ul class="flex flex-wrap gap-x-5 gap-y-1.5 text-[#CFE4EC] shrink-0">
+          {FOOTER_LEGAL_LINKS.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="hover:text-mint underline underline-offset-4 decoration-white/30 hover:decoration-mint transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <p class="text-[12px] text-[#9EC0CF]/85">
+        {SITE.disclaimer}
+      </p>
+    </div>
+  </div>
+</footer>

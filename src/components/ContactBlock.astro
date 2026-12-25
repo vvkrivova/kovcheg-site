@@ -1,0 +1,304 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  sourcePage?: string;
+  formOnly?: boolean;
+}
+
+const { sourcePage = '/', formOnly = false } = Astro.props;
+---
+
+<section id="contact-form" class="obsidian-atmosphere text-surface py-14 md:py-18 scroll-mt-20">
+  <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+    <div class:list={['grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12', formOnly ? 'lg:items-center' : 'lg:items-stretch']}>
+      <!-- Left info column -->
+      <div class:list={['lg:col-span-5', formOnly ? 'space-y-6' : 'flex flex-col justify-between gap-6']}>
+        <div class="space-y-6">
+          <div class="space-y-3">
+            <h2 class="type-h2 text-surface">Расскажите о своей ситуации</h2>
+            <p class="text-[15px] text-fog leading-relaxed">
+              {formOnly
+                ? 'Оставьте номер — специалист клиники свяжется удобным для вас способом. Первичный разговор 15 минут бесплатно.'
+                : 'Первичный разговор 15 минут бесплатно. Отвечает специалист клиники — можно выбрать звонок или тихий ответ текстом.'}
+            </p>
+          </div>
+
+          {formOnly ? (
+            <ul class="pt-5 border-t border-surface/25 text-[14px] text-fog space-y-2.5 leading-relaxed">
+              <li class="text-surface font-medium">Анонимно — можно не называть фамилию</li>
+              <li>Без постановки на наркологический учёт (323-ФЗ)</li>
+              <li>Отвечает специалист клиники, не колл-центр</li>
+            </ul>
+          ) : (
+            <>
+              <div>
+                <a
+                  href={SITE.phoneHref}
+                  class="inline-block text-[28px] font-medium text-surface tabular-nums tracking-[-0.02em] hover:text-mint transition-colors"
+                >
+                  {SITE.phoneDisplay}
+                </a>
+              </div>
+
+              <div class="pt-5 border-t border-surface/25 text-[14px] text-fog space-y-2 leading-relaxed">
+                <p class="text-surface font-medium">{SITE.address}</p>
+                <p>
+                  Телефон: <span class="text-surface font-medium">круглосуточно</span> · Клиника:{' '}
+                  <span class="text-surface font-medium">{SITE.clinicHoursShort}</span>
+                </p>
+                <p>
+                  Email:{' '}
+                  <a href={`mailto:${SITE.email}`} class="text-surface underline underline-offset-4 hover:text-mint transition-colors">
+                    {SITE.email}
+                  </a>
+                </p>
+              </div>
+            </>
+          )}
+        </div>
+
+        {!formOnly && (
+          <a
+            href={SITE.yandexMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group rounded-[14px] border border-surface/30 hover:border-mint bg-obsidian/35 hover:bg-obsidian/55 p-4 h-[116px] flex flex-col justify-between transition-colors"
+          >
+            <span class="flex items-center justify-between gap-3 text-[12px] text-fog">
+              <span class="tabular-nums">Яндекс Карты · {SITE.yandexRating}</span>
+              <span class="text-[13px] font-medium text-mint group-hover:text-surface transition-colors">
+                Открыть маршрут ↗
+              </span>
+            </span>
+            <span class="flex items-baseline justify-between gap-3 text-[14px]">
+              <span class="text-surface font-medium">{SITE.address}</span>
+              <span class="text-[12px] text-fog shrink-0">м. Спортивная</span>
+            </span>
+          </a>
+        )}
+      </div>
+
+      <!-- Right callback form card (phone-first + safe window + 0px feedback slot) -->
+      <div class="lg:col-span-7 bg-surface text-obsidian rounded-[22px] p-6 md:p-8 border border-hairline">
+        <form class="kovcheg-lead-form space-y-4" data-source-page={sourcePage} novalidate>
+          <div>
+            <label for="contact-phone" class="block text-[14px] font-medium text-obsidian mb-1.5">
+              Телефон <span class="text-pine">*</span>
+            </label>
+            <input
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              spellcheck="false"
+              enterkeyhint="send"
+              required
+              placeholder="+7 (917) 000-00-00"
+              class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[15px] text-obsidian tabular-nums placeholder:text-sage-ink/70 focus:border-pine"
+            />
+            <div class="phone-feedback-slot">
+              <p class="text-[12px] text-sage-ink leading-relaxed" data-channel-hint>
+                Позвоним с {SITE.phoneDisplay} — отвечает специалист клиники, не колл-центр.
+              </p>
+              <p class="text-[12px] font-medium text-[#9B2C2C] leading-relaxed" data-phone-err role="alert" hidden></p>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend class="text-[13px] font-medium text-sage-ink mb-2">Как удобнее связаться</legend>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+                <input type="radio" name="channel" value="call" checked class="sr-only" />
+                <span>Позвонить</span>
+              </label>
+              <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+                <input type="radio" name="channel" value="telegram" class="sr-only" />
+                <span>Telegram</span>
+              </label>
+              <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+                <input type="radio" name="channel" value="whatsapp" class="sr-only" />
+                <span>WhatsApp</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="text-[13px] font-medium text-sage-ink mb-2">Когда безопасно ответить</legend>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[13px] sm:text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+                <input type="radio" name="safeWindow" value="now" checked class="sr-only" />
+                <span>Сейчас</span>
+              </label>
+              <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[13px] sm:text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+                <input type="radio" name="safeWindow" value="morning" class="sr-only" />
+                <span>После 9:00</span>
+              </label>
+              <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[13px] sm:text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+                <input type="radio" name="safeWindow" value="text-only" class="sr-only" />
+                <span>Только текст</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+            <fieldset>
+              <legend class="text-[13px] font-medium text-sage-ink mb-2">Кто обращается</legend>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center justify-center h-12 px-3 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+                  <input type="radio" name="audience" value="relative" checked class="sr-only" />
+                  <span>О близком</span>
+                </label>
+                <label class="flex items-center justify-center h-12 px-3 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+                  <input type="radio" name="audience" value="self" class="sr-only" />
+                  <span>О себе</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div>
+              <label for="contact-name" class="block text-[13px] font-medium text-sage-ink mb-2">
+                Как к вам обращаться (необязательно)
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Имя или оставьте пустым"
+                class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[14px] text-obsidian placeholder:text-sage-ink/70 focus:border-pine"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="flex items-start gap-2.5 text-[13px] text-obsidian leading-relaxed cursor-pointer">
+              <input
+                type="checkbox"
+                name="consent"
+                required
+                class="mt-0.5 w-4 h-4 rounded border-hairline accent-pine shrink-0 cursor-pointer"
+              />
+              <span>Даю согласие на обработку персональных данных.</span>
+            </label>
+            <p class="mt-1 pl-[26px] text-[12px]">
+              <a href="/legal#privacy" class="text-pine underline underline-offset-2 hover:text-obsidian transition-colors">
+                Подробнее в политике обработки персональных данных
+              </a>
+            </p>
+            <div class="consent-feedback-slot">
+              <p class="text-[12px] font-medium text-[#9B2C2C]" data-consent-err role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="lead-status hidden rounded-[12px] px-4 py-3 text-[14px]" role="status" aria-live="polite"></div>
+
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center h-12 px-7 rounded-[14px] bg-obsidian hover:bg-obsidian-hover text-surface text-[15px] font-medium transition-colors cursor-pointer"
+          >
+            Оставить заявку
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { submitLead, CHANNEL_HINTS, type ContactChannel, type SafeWindow } from '../lib/lead';
+
+  document.querySelectorAll<HTMLFormElement>('.kovcheg-lead-form').forEach((form) => {
+    const statusBox = form.querySelector<HTMLElement>('.lead-status');
+    const phoneInput = form.querySelector<HTMLInputElement>('input[name="phone"]');
+    const consentInput = form.querySelector<HTMLInputElement>('input[name="consent"]');
+    const phoneHint = form.querySelector<HTMLElement>('[data-channel-hint]');
+    const phoneErr = form.querySelector<HTMLElement>('[data-phone-err]');
+    const consentErr = form.querySelector<HTMLElement>('[data-consent-err]');
+
+    const syncHint = (animate = false) => {
+      if (!phoneHint) return;
+      const ch = (form.querySelector<HTMLInputElement>('input[name="channel"]:checked')?.value || 'call') as ContactChannel;
+      phoneHint.textContent = CHANNEL_HINTS[ch] || CHANNEL_HINTS.call;
+      if (animate) {
+        phoneHint.classList.remove('kovcheg-fade-in');
+        void phoneHint.offsetWidth;
+        phoneHint.classList.add('kovcheg-fade-in');
+      }
+    };
+
+    form.querySelectorAll<HTMLInputElement>('input[name="channel"]').forEach((r) => {
+      r.addEventListener('change', () => syncHint(true));
+    });
+
+    consentInput?.addEventListener('change', () => {
+      if (consentInput.checked && consentErr && !consentErr.hidden) {
+        consentErr.hidden = true;
+      }
+    });
+
+    phoneInput?.addEventListener('input', () => {
+      if (phoneErr && !phoneErr.hidden) {
+        phoneErr.hidden = true;
+        if (phoneHint) phoneHint.hidden = false;
+        phoneInput.classList.remove('user-invalid-fallback');
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (phoneErr) phoneErr.hidden = true;
+      if (phoneHint) phoneHint.hidden = false;
+      if (consentErr) consentErr.hidden = true;
+
+      const fd = new FormData(form);
+      const submittedPhone = String(fd.get('phone') || '').trim();
+      const channel = (fd.get('channel') as ContactChannel) || 'call';
+      const safeWindow = (fd.get('safeWindow') as SafeWindow) || 'now';
+      const res = await submitLead({
+        audience: (fd.get('audience') as 'relative' | 'self') || 'relative',
+        channel,
+        safeWindow,
+        name: String(fd.get('name') || '').trim(),
+        phone: submittedPhone,
+        subject: form.dataset.subject || 'Заявка с контактного блока',
+        sourcePage: form.dataset.sourcePage || window.location.pathname,
+        sourceTrigger: 'contact-block',
+        consent: fd.get('consent') === 'on',
+      });
+
+      if (!res.ok) {
+        if (res.field === 'phone' && phoneErr) {
+          phoneErr.textContent = res.message;
+          phoneErr.hidden = false;
+          if (phoneHint) phoneHint.hidden = true;
+          phoneInput?.classList.add('user-invalid-fallback');
+          phoneInput?.focus();
+        } else if (res.field === 'consent' && consentErr) {
+          consentErr.textContent = res.message;
+          consentErr.hidden = false;
+          consentErr.classList.remove('kovcheg-fade-in');
+          void consentErr.offsetWidth;
+          consentErr.classList.add('kovcheg-fade-in');
+          consentInput?.focus();
+        }
+        return;
+      }
+
+      if (statusBox) statusBox.classList.add('hidden');
+      form.reset();
+      syncHint();
+      window.dispatchEvent(
+        new CustomEvent('kovcheg:lead-submitted', {
+          detail: {
+            phone: submittedPhone,
+            channel,
+            safeWindow,
+            returnPhoneEl: phoneInput,
+          },
+        })
+      );
+    });
+  });
+</script>

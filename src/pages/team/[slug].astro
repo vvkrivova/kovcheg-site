@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DoctorCard from '../../components/DoctorCard.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+import { SITE } from '../../data/site';
+import { SPECIALISTS, type Specialist } from '../../data/team';
+
+export function getStaticPaths() {
+  return SPECIALISTS.map((specialist) => ({
+    params: { slug: specialist.slug },
+    props: { specialist },
+  }));
+}
+
+interface Props {
+  specialist: Specialist;
+}
+
+const { specialist } = Astro.props;
+const documentsHeading = specialist.documentsLinkLabel ?? 'Диплом и сертификаты';
+
+const otherSpecialists = SPECIALISTS.filter((s) => s.slug !== specialist.slug).slice(0, 3);
+---
+
+<BaseLayout
+  title={`${specialist.fullName} — ${specialist.role}`}
+  description={`${specialist.fullName} — ${specialist.role}${specialist.experience ? `, ${specialist.experience}` : ''}. Приём в МРЦ «Ковчег» в Самаре.`}
+>
+  <!-- Компактная двухколоночная карточка специалиста (без пустых вертикальных провалов) -->
+  <section class="bg-fog border-b border-hairline pt-[96px] pb-10 md:pt-[112px] md:pb-12">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Портрет -->
+        <div class="lg:col-span-5">
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-[20px] border border-hairline bg-surface">
+            <img
+              src={specialist.photo}
+              alt={`${specialist.fullName} — ${specialist.role}`}
+              loading="eager"
+              decoding="async"
+              class:list={['w-full h-full object-cover', specialist.photoClass ?? 'object-[50%_18%]']}
+            />
+          </div>
+        </div>
+
+        <!-- Информация о специалисте -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div>
+            <a
+              href="/team"
+              class="inline-flex items-center gap-1.5 text-[13px] font-medium text-pine hover:text-obsidian transition-colors"
+            >
+              ← Все специалисты
+            </a>
+
+            <h1 class="type-display text-obsidian mt-3">
+              {specialist.fullName}
+            </h1>
+
+            <p class="text-[16px] md:text-[17px] text-sage-ink mt-2.5 leading-relaxed">
+              {specialist.role}
+            </p>
+          </div>
+
+          <dl class="pt-5 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {specialist.experienceValue && (
+              <div>
+                <dt class="text-[13px] font-medium text-sage-ink">
+                  Стаж работы
+                </dt>
+                <dd class="text-[20px] font-medium text-obsidian mt-1 tabular-nums">
+                  {specialist.experienceValue}
+                </dd>
+              </div>
+            )}
+
+            <div>
+              <dt class="text-[13px] font-medium text-sage-ink">
+                Клиника
+              </dt>
+              <dd class="text-[15px] font-medium text-obsidian mt-1 leading-snug">
+                {SITE.shortLegalName}
+                <span class="block text-[14px] font-normal text-sage-ink mt-0.5">{SITE.address}</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Диплом и сертификаты / Документы -->
+  <section
+    id="documents"
+    aria-labelledby="specialist-documents-heading"
+    class="bg-surface py-12 md:py-16 scroll-mt-24"
+  >
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="mb-7">
+        <h2 id="specialist-documents-heading" class="type-h2 text-obsidian">
+          {documentsHeading}
+        </h2>
+      </div>
+
+      {specialist.documents && specialist.documents.length > 0 ? (
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {specialist.documents.map((docTitle) => (
+            <figure class="bg-mist border border-hairline rounded-[16px] p-4 flex flex-col justify-between gap-3">
+              <div class="photo-slot aspect-[3/4] w-full">
+                <span>фото</span>
+              </div>
+              <figcaption class="text-[14px] font-medium text-obsidian leading-snug">
+                {docTitle}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div class="bg-mist border border-hairline rounded-[16px] p-6 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-[780px]">
+            <p class="text-[15px] text-obsidian leading-relaxed">
+              Документы об образовании и квалификации специалиста доступны для ознакомления на приёме в клинике. Электронные сканы готовятся к публикации.
+            </p>
+            <p class="text-[14px] text-sage-ink mt-2">
+              {SITE.licenseFull}
+            </p>
+          </div>
+          <a
+            href="/legal"
+            class="self-start md:self-auto inline-flex items-center justify-center h-11 px-5 rounded-[14px] bg-surface border border-hairline hover:border-pine text-obsidian text-[14px] font-medium transition-colors shrink-0"
+          >
+            Сведения о клинике →
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Другие специалисты -->
+  <section class="bg-fog border-t border-hairline py-14 md:py-16" aria-labelledby="other-specialists-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <h2 id="other-specialists-heading" class="type-h2 text-obsidian">
+          Другие специалисты
+        </h2>
+        <a
+          href="/team"
+          class="text-[14px] font-medium text-pine hover:text-obsidian transition-colors"
+        >
+          Посмотреть всех →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {otherSpecialists.map((doc) => (
+          <DoctorCard specialist={doc} useFullName={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock sourcePage={`/team/${specialist.slug}`} />
+</BaseLayout>

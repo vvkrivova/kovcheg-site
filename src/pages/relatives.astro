@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+
+const actionSteps = [
+  {
+    title: 'Понять',
+    text: 'Что с ним происходит. Когда за поведением видишь болезнь, становится меньше обиды и меньше ошибок.',
+  },
+  {
+    title: 'Изменить',
+    text: 'То, как вы с ним говорите. От спокойного разговора в трезвый момент зависит, будет он защищаться или услышит вас.',
+  },
+  {
+    title: 'Увидеть',
+    text: 'Что в вашем поведении невольно помогает ему пить дальше. Чаще всего это то, что семья делает из любви и заботы.',
+  },
+  {
+    title: 'Подготовиться',
+    text: 'К моменту, когда он сам скажет «надо что-то делать». Такое окно бывает коротким, и важно заранее знать, куда обратиться.',
+  },
+  {
+    title: 'Позаботиться',
+    text: 'О себе. Жить рядом с зависимостью тяжело, и опора нужна не только ему.',
+  },
+];
+
+const familyServices = [
+  {
+    title: 'Семейная терапия',
+    text: 'Поддержка близких на этапе реабилитации. Занятия помогают зависимому и его окружению.',
+    price: '7 000 ₽ · 1–2 часа',
+    subject: 'Семейная терапия',
+  },
+  {
+    title: 'Участие семьи в реабилитации',
+    text: 'К участию в реабилитации привлекаются члены семьи пациента и другие значимые для него люди (2 раза в неделю).',
+    price: 'В рамках курса реабилитации',
+    subject: 'Участие семьи в реабилитации',
+  },
+  {
+    title: 'Группа для близких',
+    text: 'Реабилитация при созависимости, амбулаторно, занятие 2 часа.',
+    price: '1 500 ₽ · 2 часа',
+    subject: 'Группа для близких',
+  },
+  {
+    title: 'Подготовка к разговору о лечении',
+    text: 'Психологическое вмешательство (интервенция): специалист готовит семью к разговору с близким о лечении.',
+    price: '7 000 ₽ · 1–2 часа',
+    subject: 'Подготовка семьи к разговору о лечении (интервенция)',
+  },
+];
+
+const relativesFaq = [
+  {
+    question: 'Можно прийти, если он не хочет лечиться?',
+    answer:
+      'Да. Консультация для близких проходит без него. Начать можно с бесплатного разговора по телефону: 15 минут, и психолог подскажет, с чего начать, даже если он пока не готов.',
+  },
+  {
+    question: 'На какой день запоя лучше обращаться за помощью?',
+    answer:
+      'Обратиться можно в любой день, но чем раньше вы это сделаете, тем меньше пострадает здоровье близкого. Большая ошибка — ждать, пока алкоголик сам перестанет пить. Самостоятельный отказ от алкоголя сопряжён с высокими рисками инфарктов, инсультов, желудочных кровотечений и прочих опасных осложнений. Выводя человека из запоя, специалисты не просто «приводят его в чувство», а зачастую спасают ему жизнь.',
+  },
+  {
+    question: 'Что делать, если он уже кодировался и сорвался?',
+    answer:
+      'Срыв после кодировки — частая ситуация, с ней к нам приходят регулярно. Запрет держит, только пока действует, а причина зависимости остаётся. Мы не кодируем, а работаем с причиной: начните с бесплатного разговора по телефону, чтобы разобрать ситуацию и подобрать формат лечения.',
+  },
+];
+---
+
+<BaseLayout
+  title="Помощь близким"
+  description="Близкий пьёт и не хочет лечиться? Консультации без пациента, семейная терапия, группа для близких и подготовка к разговору о лечении в МРЦ «Ковчег» в Самаре."
+>
+  <PageHero
+    title="Близкий пьёт и не хочет лечиться?"
+    subtitle="Отказ лечиться часто бывает частью болезни. Ждать, пока он «дозреет» сам, можно годами."
+  />
+
+  <!-- Что можно сделать уже сейчас (вертикальная линия 5 шагов + карточка действий и памятки) -->
+  <section class="bg-surface py-14 md:py-18" aria-labelledby="relatives-steps-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-7">
+          <h2 id="relatives-steps-heading" class="type-h2 text-obsidian">
+            Что можно сделать уже сейчас
+          </h2>
+
+          <ol class="relative mt-7 list-none m-0 p-0 before:content-[''] before:absolute before:left-[17px] before:top-[18px] before:bottom-[24px] before:w-px before:bg-hairline">
+            {actionSteps.map((step, index) => (
+              <li class="relative pl-[54px] pb-7 last:pb-0">
+                <span class="absolute left-0 top-0 w-9 h-9 rounded-full bg-fog border border-hairline flex items-center justify-center text-[12px] font-semibold text-pine tabular-nums">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 class="pt-1 text-[19px] font-medium text-obsidian leading-snug">
+                  {step.title}
+                </h3>
+                <p class="mt-1.5 text-[15px] text-sage-ink leading-relaxed">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <aside class="lg:col-span-5 lg:sticky lg:top-24 rounded-[22px] bg-fog border border-hairline p-7 md:p-8">
+          <h3 class="text-[20px] font-medium text-obsidian leading-snug">
+            Сохранить шаги или обсудить ситуацию
+          </h3>
+          <p class="mt-2.5 text-[14px] text-sage-ink leading-relaxed">
+            Можно скопировать список в заметки или отправить себе в мессенджер, чтобы вернуться в спокойный момент.
+          </p>
+
+          <div class="mt-5 flex flex-col gap-2.5">
+            <button
+              type="button"
+              id="copy-relatives-steps"
+              class="inline-flex items-center justify-center gap-2 w-full min-h-[48px] px-5 rounded-[14px] bg-surface border border-hairline hover:border-pine hover:bg-mist text-obsidian text-[14px] font-medium transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="5" y="5" width="9" height="9" rx="2" />
+                <path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2" />
+              </svg>
+              <span data-copy-label>Скопировать 5 шагов</span>
+            </button>
+
+            <button
+              type="button"
+              data-open-callback
+              data-callback-subject="Консультация для близких (без пациента)"
+              data-callback-source="relatives-toolkit"
+              data-callback-audience="relative"
+              class="inline-flex items-center justify-center w-full min-h-[48px] px-5 rounded-[14px] bg-obsidian hover:bg-obsidian-hover text-surface text-[14px] font-medium transition-colors cursor-pointer"
+            >
+              Записаться без него
+            </button>
+          </div>
+
+          <hr class="my-6 border-hairline" />
+
+          <p class="text-[16px] font-medium text-obsidian leading-snug">
+            Памятка «Что семья делает из любви, а это помогает ему пить дальше»
+          </p>
+          <p class="mt-2 text-[14px] text-sage-ink leading-relaxed">
+            Короткий текст от врачей «Ковчега» — пришлём в Telegram бесплатно, ни к чему не обязывает.
+          </p>
+          <div class="mt-4">
+            <button
+              type="button"
+              data-open-memo
+              data-memo-subject="Памятка для близких в Telegram"
+              data-memo-source="relatives-memo"
+              class="inline-flex items-center justify-center w-full min-h-[48px] px-5 rounded-[14px] bg-mint hover:bg-mint-hover text-obsidian text-[14px] font-medium transition-colors cursor-pointer"
+            >
+              Получить памятку
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Помощь близким в «Ковчеге» (контрастный тёмный блок в ритме курса на Главной) -->
+  <section class="bg-obsidian text-surface py-14 md:py-18" aria-labelledby="family-services-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <h2 id="family-services-heading" class="type-h2 text-surface">
+        Помощь близким в «Ковчеге»
+      </h2>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+        {familyServices.map((srv) => (
+          <article class="rounded-[18px] bg-surface/[0.06] border border-surface/15 p-7 md:p-8 flex flex-col justify-between gap-7">
+            <div>
+              <h3 class="text-[20px] font-medium text-surface leading-snug">{srv.title}</h3>
+              <p class="text-[15px] text-sage mt-2.5 leading-relaxed">{srv.text}</p>
+            </div>
+
+            <footer class="pt-5 border-t border-surface/15 flex flex-wrap items-baseline justify-between gap-4">
+              <span class="text-[16px] font-medium text-mint tabular-nums">{srv.price}</span>
+              <button
+                type="button"
+                data-open-callback
+                data-callback-subject={srv.subject}
+                data-callback-source="relatives-services"
+                data-callback-audience="relative"
+                class="text-[14px] font-medium text-surface hover:text-mint transition-colors cursor-pointer"
+              >
+                Записаться →
+              </button>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Вопросы и ответы -->
+  <section class="bg-surface py-14 md:py-18" aria-labelledby="relatives-faq-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div class="lg:col-span-4">
+        <h2 id="relatives-faq-heading" class="type-h2 text-obsidian">
+          Вопросы и ответы
+        </h2>
+        <a
+          href="/faq"
+          class="inline-block mt-4 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+        >
+          Все вопросы →
+        </a>
+      </div>
+
+      <div class="lg:col-span-8">
+        <FaqAccordion items={relativesFaq} />
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock sourcePage="/relatives" />
+</BaseLayout>
+
+<script>
+  const copyBtn = document.getElementById('copy-relatives-steps');
+  if (copyBtn) {
+    const labelEl = copyBtn.querySelector<HTMLElement>('[data-copy-label]');
+    const initial = labelEl?.textContent?.trim() || 'Скопировать 5 шагов';
+    let timer: number | undefined;
+
+    const stepsText = [
+      'Памятка МРЦ «Ковчег» (Самара) — 5 шагов, если близкий пьёт и не хочет лечиться:',
+      '1. Понять, что с ним происходит.\nКогда за поведением видишь болезнь, становится меньше обиды и меньше ошибок.',
+      '2. Изменить то, как вы с ним говорите.\nОт спокойного разговора в трезвый момент зависит, будет он защищаться или услышит вас.',
+      '3. Увидеть, что в вашем поведении невольно помогает ему пить дальше.\nЧаще всего это то, что семья делает из любви и заботы.',
+      '4. Подготовиться к моменту, когда он сам скажет «надо что-то делать».\nТакое окно бывает коротким, и важно заранее знать, куда обратиться.',
+      '5. Позаботиться о себе.\nЖить рядом с зависимостью тяжело, и опора нужна не только ему.',
+      'Круглосуточная линия: +7 (917) 818-87-02 (15 минут с психологом бесплатно, анонимно).',
+    ].join('\n\n');
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(stepsText);
+      } catch {
+        // Clipboard permission unavailable — still keep UI predictable
+      }
+      copyBtn.classList.add('!bg-pine', '!border-pine', '!text-surface');
+      if (labelEl) labelEl.textContent = '5 шагов скопированы';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copyBtn.classList.remove('!bg-pine', '!border-pine', '!text-surface');
+        if (labelEl) labelEl.textContent = initial;
+      }, 2000);
+    });
+  }
+</script>

@@ -1,0 +1,190 @@
+---
+import { PRICE_CATEGORIES, PRICE_ITEMS, type PriceCategoryId } from '../data/prices';
+
+interface Props {
+  surface?: 'fog' | 'surface';
+  defaultCategory?: PriceCategoryId;
+}
+
+const {
+  surface = 'surface',
+  defaultCategory = 'all',
+} = Astro.props;
+
+const shortTabLabel: Partial<Record<PriceCategoryId, string>> = {
+  consultations: 'Консультации и группы',
+};
+---
+
+<section
+  id="prices"
+  class:list={[
+    'py-14 md:py-18',
+    surface === 'fog' ? 'bg-fog border-t border-hairline' : 'bg-surface',
+  ]}
+  style={`--tablist-fade: ${surface === 'fog' ? 'var(--color-fog)' : 'var(--color-surface)'};`}
+>
+  <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <h2 class="type-h2 text-obsidian">Полный прейскурант</h2>
+
+      <!-- Single-row scrollable category filter tabs -->
+      <div class="price-tablist-wrap max-w-full">
+        <div
+          role="tablist"
+          aria-label="Категории услуг прейскуранта"
+          class="price-tablist flex items-center gap-2 overflow-x-auto pb-1"
+        >
+          {PRICE_CATEGORIES.map((cat) => {
+            const isSelected = cat.id === defaultCategory;
+            return (
+              <button
+                type="button"
+                role="tab"
+                id={`price-tab-${cat.id}`}
+                data-price-tab={cat.id}
+                aria-selected={isSelected ? 'true' : 'false'}
+                tabindex={isSelected ? 0 : -1}
+                class="price-tab-btn shrink-0 h-[42px] px-4 rounded-[12px] text-[14px] font-medium border transition-colors cursor-pointer whitespace-nowrap"
+              >
+                {shortTabLabel[cat.id] ?? cat.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive semantic table with fixed colgroup (0px shift across tabs, uniform white rows) -->
+    <div
+      role="region"
+      aria-labelledby="price-table-caption"
+      tabindex="0"
+      class="price-table-region bg-surface border border-hairline rounded-[18px] overflow-hidden"
+    >
+      <table class="price-table-responsive w-full border-collapse text-left">
+        <caption id="price-table-caption" class="sr-only">
+          Прейскурант медицинских услуг МРЦ «Ковчег»
+        </caption>
+        <colgroup>
+          <col style="width:56%" />
+          <col style="width:22%" />
+          <col style="width:22%" />
+        </colgroup>
+        <thead>
+          <tr class="bg-mist border-b border-hairline text-[12.5px] font-medium text-sage-ink">
+            <th scope="col" class="py-3.5 px-6">
+              Услуга и состав
+            </th>
+            <th scope="col" class="py-3.5 px-6">
+              Срок
+            </th>
+            <th scope="col" class="py-3.5 px-6 text-right">
+              Стоимость
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline/70">
+          {PRICE_ITEMS.map((item) => {
+            const initiallyHidden = defaultCategory !== 'all' && item.category !== defaultCategory;
+            const hasDuration = item.duration && item.duration !== '—';
+            const displayPrice = item.isFree ? 'Бесплатно' : item.price;
+            return (
+              <tr
+                data-price-row={item.category}
+                hidden={initiallyHidden}
+                class="bg-surface hover:bg-mist/80 transition-colors"
+              >
+                <th scope="row" class="py-4 px-6 font-normal align-top">
+                  <div class="text-[15px] font-medium text-obsidian leading-snug">
+                    {item.name}
+                  </div>
+                  {item.includes !== '—' && (
+                    <div class="text-[13.5px] text-sage-ink mt-1 leading-relaxed">
+                      {item.includes}
+                    </div>
+                  )}
+                </th>
+                <td
+                  data-label={hasDuration ? 'Срок' : undefined}
+                  class:list={[
+                    'py-4 px-6 text-[14px] text-sage-ink align-top tabular-nums whitespace-nowrap',
+                    !hasDuration && 'max-sm:hidden',
+                  ]}
+                >
+                  {hasDuration ? item.duration : ''}
+                </td>
+                <td
+                  data-label="Стоимость"
+                  class:list={[
+                    'py-4 px-6 text-[15px] font-semibold text-right align-top tabular-nums whitespace-nowrap',
+                    item.isFree ? 'text-pine' : 'text-obsidian',
+                  ]}
+                >
+                  {displayPrice}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .price-tab-btn[aria-selected="true"] {
+    background-color: var(--color-pine);
+    border-color: var(--color-pine);
+    color: var(--color-surface);
+  }
+  .price-tab-btn[aria-selected="false"] {
+    background-color: var(--color-surface);
+    border-color: var(--color-hairline);
+    color: var(--color-obsidian);
+  }
+  .price-tab-btn[aria-selected="false"]:hover {
+    border-color: var(--color-pine);
+    background-color: var(--color-mist);
+  }
+</style>
+
+<script>
+  const tabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-price-tab]'));
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('[data-price-row]'));
+  const tbody = document.querySelector<HTMLTableSectionElement>('#prices tbody');
+
+  const activateTab = (targetBtn: HTMLButtonElement) => {
+    const category = targetBtn.dataset.priceTab || 'all';
+
+    tabBtns.forEach((btn) => {
+      const selected = btn === targetBtn;
+      btn.setAttribute('aria-selected', String(selected));
+      btn.tabIndex = selected ? 0 : -1;
+    });
+
+    rows.forEach((row) => {
+      const matches = category === 'all' || row.dataset.priceRow === category;
+      row.hidden = !matches;
+    });
+
+    if (tbody) {
+      tbody.classList.remove('kovcheg-fade-in');
+      void tbody.offsetWidth;
+      tbody.classList.add('kovcheg-fade-in');
+    }
+  };
+
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activateTab(btn));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        const next = tabBtns[(idx + dir + tabBtns.length) % tabBtns.length];
+        activateTab(next);
+        next.focus();
+      }
+    });
+  });
+</script>
