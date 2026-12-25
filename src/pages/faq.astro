@@ -79,25 +79,20 @@ const faqGroups = [
   >
     <div
       slot="bottom"
-      class="price-tablist-wrap max-w-full"
-      style="--tablist-fade: var(--color-fog);"
+      role="group"
+      aria-label="Фильтр по разделам вопросов"
+      class="flex flex-wrap items-center gap-2"
     >
-      <div
-        role="group"
-        aria-label="Фильтр по разделам вопросов"
-        class="price-tablist flex items-center gap-2 overflow-x-auto pb-1"
-      >
-        {faqGroups.map((group, idx) => (
-          <button
-            type="button"
-            data-faq-filter={group.id}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-            class="faq-filter-btn shrink-0 h-[42px] px-4 rounded-[12px] text-[14px] font-medium border transition-colors cursor-pointer whitespace-nowrap"
-          >
-            {group.label}
-          </button>
-        ))}
-      </div>
+      {faqGroups.map((group, idx) => (
+        <button
+          type="button"
+          data-faq-filter={group.id}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class="faq-filter-btn h-[38px] sm:h-[42px] px-3.5 sm:px-4 rounded-[12px] text-[13.5px] sm:text-[14px] font-medium border transition-colors cursor-pointer whitespace-nowrap"
+        >
+          {group.label}
+        </button>
+      ))}
     </div>
   </PageHero>
 

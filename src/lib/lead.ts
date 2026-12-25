@@ -26,6 +26,64 @@ export const CHANNEL_HINTS: Record<ContactChannel, string> = {
   whatsapp: 'Напишем в WhatsApp с +7 (917) 818-87-02 — отвечает специалист клиники.',
 };
 
+export interface LeadConfirmationCopy {
+  line1: string;
+  line2: string;
+  meta: string;
+}
+
+export function formatLeadConfirmation(opts: {
+  channel?: ContactChannel;
+  safeWindow?: SafeWindow;
+  isMemo?: boolean;
+  clinicPhone?: string;
+}): LeadConfirmationCopy {
+  const clinicPhone = opts.clinicPhone || '+7 (917) 818-87-02';
+  const ch: ContactChannel = opts.channel || 'call';
+  const sw: SafeWindow = opts.safeWindow || 'now';
+  const windowWhen = sw === 'morning' ? 'после 9:00' : sw === 'text-only' ? 'только текстом' : 'в ближайшее время';
+  const windowShort = sw === 'morning' ? 'после 9:00' : sw === 'text-only' ? 'только текст' : 'сейчас';
+
+  if (opts.isMemo) {
+    return {
+      line1: 'Отправим памятку в Telegram',
+      line2: 'без звонка — в ближайшее время',
+      meta: 'памятка для близких',
+    };
+  }
+
+  const chShort =
+    ch === 'telegram' ? 'Telegram' : ch === 'whatsapp' ? 'WhatsApp' : sw === 'text-only' ? 'сообщение' : 'звонок';
+  const meta = `${chShort}, ${windowShort}`;
+
+  if (ch === 'telegram') {
+    return {
+      line1: 'Напишем в Telegram — без звонка',
+      line2: sw === 'morning' ? 'после 9:00' : sw === 'text-only' ? 'только текстом' : 'в ближайшее время',
+      meta,
+    };
+  }
+  if (ch === 'whatsapp') {
+    return {
+      line1: `Напишем в WhatsApp ${windowWhen} с\u00A0номера`,
+      line2: clinicPhone,
+      meta,
+    };
+  }
+  if (sw === 'text-only') {
+    return {
+      line1: 'Напишем текстом без звонка с\u00A0номера',
+      line2: clinicPhone,
+      meta,
+    };
+  }
+  return {
+    line1: `Перезвоним ${windowWhen} с\u00A0номера`,
+    line2: clinicPhone,
+    meta,
+  };
+}
+
 /**
  * Isolated lead submission hook.
  * Replace the body with a real POST to CRM / Telegram bot / email endpoint

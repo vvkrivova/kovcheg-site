@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import FaqAccordion from '../components/FaqAccordion.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 
 const relapseSteps = [
@@ -47,19 +46,6 @@ const afterDischargePrices = [
     isFree: true,
   },
 ];
-
-const relapseFaq = [
-  {
-    question: 'Вы кодируете?',
-    answer:
-      'Нет. Мы работаем с причиной зависимости. Если человек уже кодировался и сорвался, это частая история — с ней к нам и приходят.',
-  },
-  {
-    question: 'Сколько длится лечение?',
-    answer:
-      'Стационар 14 дней. Если нужен вывод из запоя, до этого ещё от 1 до 10 дней. После выписки человек ходит в группу с врачом психиатром-наркологом столько, сколько ему нужно.',
-  },
-];
 ---
 
 <BaseLayout
@@ -73,27 +59,27 @@ const relapseFaq = [
   />
 
   <!-- Видео из подкаста + объяснение -->
-  <section class="bg-surface py-14 md:py-18">
+  <section class="bg-surface py-11 md:py-18">
     <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <figure class="lg:col-span-5 space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <figure class="lg:col-span-5 space-y-2.5 md:space-y-3">
           <div class="photo-slot aspect-video w-full rounded-[18px]">
             <span>видео</span>
           </div>
-          <figcaption class="text-[14px] text-sage-ink leading-relaxed">
+          <figcaption class="text-[13.5px] md:text-[14px] text-sage-ink leading-relaxed">
             Александр Голомазов, главный врач «Ковчега», о том, почему запрет держит только до поры.
           </figcaption>
         </figure>
 
-        <div class="lg:col-span-7 space-y-4">
+        <div class="lg:col-span-7 space-y-3.5 md:space-y-4">
           <h2 class="type-h2 text-obsidian">С этим к нам приходят чаще всего</h2>
-          <p class="text-[16px] text-sage-ink leading-relaxed">
+          <p class="text-[15px] md:text-[16px] text-sage-ink leading-relaxed">
             Запрет держит, пока действует. Когда заканчивается срок кодировки или силы, уходит и то, что удерживало. Причина, по которой человек пил, при этом остаётся.
           </p>
-          <p class="text-[16px] text-sage-ink leading-relaxed">
+          <p class="text-[15px] md:text-[16px] text-sage-ink leading-relaxed">
             Поэтому в «Ковчеге» нет кодировки. Здесь мы помогаем человеку учиться жить так, чтобы не было желания выпить, и разбираемся, что раньше заменял ему алкоголь.
           </p>
-          <p class="text-[18px] font-medium text-obsidian pt-2 pl-5 border-l-2 border-pine">
+          <p class="text-[17px] md:text-[18px] font-medium text-obsidian pt-1.5 md:pt-2 pl-4 md:pl-5 border-l-2 border-pine">
             Срыв — это повод разобраться, что именно не сработало.
           </p>
         </div>
@@ -101,16 +87,19 @@ const relapseFaq = [
     </div>
   </section>
 
-  <!-- С чего начать после срыва (тёмная контрастная секция) -->
-  <section class="bg-obsidian text-surface py-14 md:py-18" aria-labelledby="relapse-steps-heading">
+  <!-- С чего начать после срыва (тёмная контрастная секция, центрированная свайп-карусель на мобильном) -->
+  <section class="bg-obsidian text-surface py-12 md:py-18" aria-labelledby="relapse-steps-heading">
     <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-      <h2 id="relapse-steps-heading" class="type-h2 text-surface mb-8">
+      <h2 id="relapse-steps-heading" class="type-h2 text-surface mb-6 md:mb-8">
         С чего начать после срыва
       </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div
+        id="relapse-steps-track"
+        class="relapse-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-3 md:gap-5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible items-stretch"
+      >
         {relapseSteps.map((step) => (
-          <article class="card-interactive group rounded-[20px] bg-surface/[0.06] hover:bg-surface/[0.11] border border-surface/15 hover:border-mint/50 transition-colors p-6 md:p-8 flex flex-col justify-between gap-7">
+          <article class="shrink-0 w-[82%] sm:w-[64%] md:w-auto snap-center first:snap-start last:snap-end card-interactive group rounded-[20px] bg-surface/[0.06] hover:bg-surface/[0.11] border border-surface/15 hover:border-mint/50 transition-colors p-6 md:p-8 flex flex-col justify-between gap-6 md:gap-7">
             <div>
               <span class="text-[14px] font-medium text-mint tabular-nums">{step.num}</span>
               <h3 class="type-h3 text-surface mt-2.5">
@@ -118,7 +107,7 @@ const relapseFaq = [
                   {step.title}
                 </a>
               </h3>
-              <p class="text-[14px] text-sage mt-2.5 leading-relaxed">{step.text}</p>
+              <p class="text-[14px] text-fog mt-2.5 leading-relaxed">{step.text}</p>
             </div>
             <div class="pt-4 border-t border-surface/15">
               <span class="text-[15px] font-medium text-mint tabular-nums" aria-hidden="true">
@@ -128,19 +117,38 @@ const relapseFaq = [
           </article>
         ))}
       </div>
+
+      <div
+        id="relapse-steps-dots"
+        class="flex md:hidden items-center justify-center gap-0 mt-3"
+        aria-label="Навигация по шагам после срыва"
+      >
+        {relapseSteps.map((step, i) => (
+          <button
+            type="button"
+            data-relapse-step-dot={i}
+            aria-label={`${step.num} ${step.title}`}
+            aria-current={i === 0 ? 'true' : undefined}
+            class:list={[
+              'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
+              i === 0 ? 'w-6 bg-mint' : 'w-2 bg-surface/25',
+            ]}
+          />
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- Группа после выписки -->
-  <section class="bg-surface py-14 md:py-18" aria-labelledby="after-discharge-heading">
+  <section class="bg-surface py-12 md:py-18" aria-labelledby="after-discharge-heading">
     <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <div class="lg:col-span-5 space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+        <div class="lg:col-span-5 space-y-3.5 md:space-y-4">
           <h2 id="after-discharge-heading" class="type-h2 text-obsidian">Группа после выписки</h2>
-          <p class="text-[15px] text-sage-ink leading-relaxed">
+          <p class="text-[14.5px] md:text-[15px] text-sage-ink leading-relaxed">
             Человек возвращается домой и продолжает ходить в группу, которую ведёт врач психиатр-нарколог. Здесь заранее разбирают ситуации, в которых тянет выпить: на работе, в праздники, после ссоры.
           </p>
-          <p class="text-[16px] font-medium text-obsidian leading-relaxed">
+          <p class="text-[15.5px] md:text-[16px] font-medium text-obsidian leading-relaxed">
             Срыв чаще случается в обычной жизни, поэтому главная работа начинается после выписки.
           </p>
           <a
@@ -151,11 +159,11 @@ const relapseFaq = [
           </a>
         </div>
 
-        <div class="lg:col-span-7 bg-mist border border-hairline rounded-[18px] overflow-hidden">
+        <div class="lg:col-span-7 bg-fog/55 border border-hairline rounded-[18px] overflow-hidden">
           <ul class="divide-y divide-hairline">
             {afterDischargePrices.map((row) => (
-              <li class="px-6 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
-                <span class="text-[15px] text-obsidian leading-snug">{row.name}</span>
+              <li class="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-6">
+                <span class="text-[14.5px] sm:text-[15px] text-obsidian leading-snug">{row.name}</span>
                 <span
                   class:list={[
                     'text-[16px] font-medium tabular-nums whitespace-nowrap',
@@ -172,27 +180,25 @@ const relapseFaq = [
     </div>
   </section>
 
-  <!-- Вопросы (2 колонки, в ритме /faq и /relatives) -->
-  <section class="bg-fog border-t border-hairline py-14 md:py-18" aria-labelledby="relapse-faq-heading">
-    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-4">
-        <h2 id="relapse-faq-heading" class="type-h2 text-obsidian">Вопросы и ответы</h2>
-        <p class="text-[15px] text-sage-ink mt-3 leading-relaxed">
-          Коротко о подходе к лечению без кодировок и сроках восстановления.
-        </p>
-        <a
-          href="/faq"
-          class="inline-block mt-4 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
-        >
-          Все вопросы →
-        </a>
-      </div>
-
-      <div class="lg:col-span-8">
-        <FaqAccordion items={relapseFaq} />
-      </div>
-    </div>
-  </section>
-
   <ContactBlock sourcePage="/relapse" />
 </BaseLayout>
+
+<style>
+  .relapse-track {
+    scrollbar-width: none;
+  }
+  .relapse-track::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  import { initMobileCarousel } from '../lib/carousel';
+
+  initMobileCarousel({
+    trackId: 'relapse-steps-track',
+    dotSelector: '[data-relapse-step-dot]',
+    activeClass: 'bg-mint',
+    inactiveClass: 'bg-surface/25',
+  });
+</script>

@@ -21,34 +21,29 @@ const groupedSpecialists = SPECIALIST_GROUPS.map((group) => ({
   >
     <div
       slot="bottom"
-      class="price-tablist-wrap max-w-full"
-      style="--tablist-fade: var(--color-fog);"
+      role="group"
+      aria-label="Фильтр по категориям специалистов"
+      class="flex flex-wrap items-center gap-2"
     >
-      <div
-        role="group"
-        aria-label="Фильтр по категориям специалистов"
-        class="price-tablist flex items-center gap-2 overflow-x-auto pb-1"
+      <button
+        type="button"
+        data-team-filter="all"
+        aria-pressed="true"
+        class="team-filter-btn h-[38px] md:h-[42px] px-3.5 md:px-4 rounded-[12px] text-[13.5px] md:text-[14px] font-medium border transition-colors cursor-pointer whitespace-nowrap"
       >
+        Все
+      </button>
+
+      {groupedSpecialists.map((group) => (
         <button
           type="button"
-          data-team-filter="all"
-          aria-pressed="true"
-          class="team-filter-btn shrink-0 h-[42px] px-4 rounded-[12px] text-[14px] font-medium border transition-colors cursor-pointer whitespace-nowrap"
+          data-team-filter={group.id}
+          aria-pressed="false"
+          class="team-filter-btn h-[38px] md:h-[42px] px-3.5 md:px-4 rounded-[12px] text-[13.5px] md:text-[14px] font-medium border transition-colors cursor-pointer whitespace-nowrap"
         >
-          Все
+          {group.title}
         </button>
-
-        {groupedSpecialists.map((group) => (
-          <button
-            type="button"
-            data-team-filter={group.id}
-            aria-pressed="false"
-            class="team-filter-btn shrink-0 h-[42px] px-4 rounded-[12px] text-[14px] font-medium border transition-colors cursor-pointer whitespace-nowrap"
-          >
-            {group.title}
-          </button>
-        ))}
-      </div>
+      ))}
     </div>
   </PageHero>
 
@@ -59,10 +54,10 @@ const groupedSpecialists = SPECIALIST_GROUPS.map((group) => ({
         id={group.anchor}
         data-team-group={group.id}
         aria-labelledby={`group-heading-${group.anchor}`}
-        class="team-group-section py-14 md:py-18 scroll-mt-24"
+        class="team-group-section py-10 md:py-18 scroll-mt-24"
       >
         <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-          <h2 id={`group-heading-${group.anchor}`} class="type-h2 text-obsidian mb-8">
+          <h2 id={`group-heading-${group.anchor}`} class="type-h2 text-obsidian mb-5 md:mb-8">
             {group.title}
           </h2>
 
@@ -73,12 +68,13 @@ const groupedSpecialists = SPECIALIST_GROUPS.map((group) => ({
                 useFullName={true}
                 showDocumentsLink={true}
                 horizontal={true}
+                compactMobileRow={true}
               />
             </div>
           ) : (
             <div
               class:list={[
-                'grid grid-cols-1 gap-6',
+                'grid grid-cols-1 gap-3.5 md:gap-6',
                 group.members.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3',
               ]}
             >
@@ -87,6 +83,7 @@ const groupedSpecialists = SPECIALIST_GROUPS.map((group) => ({
                   specialist={specialist}
                   useFullName={true}
                   showDocumentsLink={true}
+                  compactMobileRow={true}
                 />
               ))}
             </div>

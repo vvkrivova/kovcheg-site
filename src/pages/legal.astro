@@ -9,11 +9,39 @@ interface AuthorityItem {
   phones: { label: string; display: string; href: string }[];
 }
 
+interface LegalScan {
+  src: string;
+  title: string;
+  caption: string;
+  alt: string;
+}
+
 const sectionAnchors = [
   { href: '#registration', label: 'Регистрация и лицензия' },
   { href: '#schedule', label: 'Режим работы и приём' },
   { href: '#authorities', label: 'Контролирующие органы' },
   { href: '#documents', label: 'ЖНВЛП и документы' },
+];
+
+const legalScans: LegalScan[] = [
+  {
+    src: '/images/legal/license-extract.jpg',
+    title: 'Выписка из реестра лицензий Росздравнадзора',
+    caption: 'Выписка из реестра лицензий',
+    alt: 'Выписка из реестра лицензий Росздравнадзора № Л041-01184-63/00301377 от 02.10.2015 для ООО МРЦ «Ковчег»',
+  },
+  {
+    src: '/images/legal/cert-inn.jpg',
+    title: 'Свидетельство о постановке на налоговый учёт (ИНН)',
+    caption: 'Свидетельство ИНН',
+    alt: 'Свидетельство о постановке на учёт в налоговом органе ООО МРЦ «Ковчег», ИНН 6318302420',
+  },
+  {
+    src: '/images/legal/cert-ogrn.jpg',
+    title: 'Свидетельство о внесении записи в ЕГРЮЛ (ОГРН)',
+    caption: 'Свидетельство ОГРН',
+    alt: 'Свидетельство о внесении записи в ЕГРЮЛ ООО МРЦ «Ковчег», ОГРН 1026301528483',
+  },
 ];
 
 const authorities: AuthorityItem[] = [
@@ -75,115 +103,83 @@ const authorities: AuthorityItem[] = [
   },
 ];
 
+const medicationPdfHref = '/docs/perechen-lekarstvennyh-sredstv.pdf';
+
 const medicationDocs = [
   {
     title: 'ЖНВЛП',
-    note: 'Перечень жизненно необходимых и важнейших лекарственных препаратов для медицинского применения (распоряжение Правительства РФ от 12.10.2019 №\u00A02406-р). Файл PDF готовится к размещению.',
+    note: 'Перечень жизненно необходимых и важнейших лекарственных препаратов для медицинского применения — Приложение №\u00A01 к распоряжению Правительства РФ от 12.10.2019 №\u00A02406-р (в редакции от 15.01.2025 №\u00A010-р).',
   },
   {
     title: 'Лекарства для льготников',
-    note: 'Перечень лекарственных препаратов, отпускаемых населению в соответствии с перечнем групп населения и категорий заболеваний. Файл PDF готовится к размещению.',
+    note: 'Перечень лекарственных препаратов, предназначенных для обеспечения отдельных категорий граждан и групп заболеваний — Приложение №\u00A03 к распоряжению Правительства РФ от 12.10.2019 №\u00A02406-р.',
   },
   {
     title: 'Назначение по врачебной комиссии',
-    note: 'Перечень лекарственных препаратов, назначаемых по решению врачебных комиссий медицинских организаций. Файл PDF готовится к размещению.',
-  },
-];
-
-const legalDocs = [
-  {
-    id: undefined,
-    title: 'Правила предоставления платных медицинских услуг',
-    note: 'Порядок и условия предоставления платных медицинских услуг в ООО МРЦ «Ковчег» в соответствии с Постановлением Правительства РФ. Полный документ доступен на стойке регистратуры; PDF-версия готовится к публикации.',
-  },
-  {
-    id: 'privacy',
-    title: 'Политика обработки персональных данных',
-    note: 'ООО МРЦ «Ковчег» обрабатывает персональные данные пациентов и обратившихся лиц в соответствии с Федеральным законом №\u00A0152-ФЗ «О персональных данных» и соблюдает врачебную тайну. Данные из форм обратной связи используются исключительно для связи по обращению и не передаются третьим лицам. PDF-версия документа готовится к публикации.',
-    openByDefault: true,
-  },
-  {
-    id: undefined,
-    title: 'Запрет на обработку персональных данных',
-    note: 'Порядок отзыва согласия и подачи заявления о прекращении обработки персональных данных. Обращения принимаются по адресу клиники или на mrc.kovcheg.samara@yandex.ru.',
-  },
-  {
-    id: undefined,
-    title: 'Права и обязанности пациентов',
-    note: 'Права и обязанности граждан в сфере охраны здоровья в соответствии с Федеральным законом №\u00A0323-ФЗ. Полная памятка доступна в регистратуре клиники; PDF-версия готовится к публикации.',
-  },
-  {
-    id: undefined,
-    title: 'ОМС',
-    note: 'ООО МРЦ «Ковчег» является частной медицинской организацией и оказывает услуги на платной основе. Информация о возможности получения медицинской помощи в рамках программы государственных гарантий бесплатного оказания гражданам медицинской помощи доступна в регистратуре; PDF-версия готовится к публикации.',
+    note: 'Сведения о перечне лекарственных препаратов для медицинского применения и минимальном ассортименте (Приложения №\u00A02 и №\u00A04 к распоряжению Правительства РФ от 12.10.2019 №\u00A02406-р).',
   },
 ];
 ---
 
 <BaseLayout
   title="Сведения о медицинской организации"
-  description="Официальные сведения ООО МРЦ «Ковчег» в Самаре: ИНН 6318302420, ОГРН 1026301528483, лицензия № ЛО-63-01-003363, режим работы, контролирующие органы, ЖНВЛП и документы."
+  description="Официальные сведения ООО МРЦ «Ковчег» в Самаре: ИНН 6318302420, ОГРН 1026301528483, лицензия № ЛО-63-01-003363 (Л041-01184-63/00301377), режим работы, контролирующие органы, ЖНВЛП и документы."
 >
   <PageHero
     title="Сведения о медицинской организации"
     subtitle="Общество с ограниченной ответственностью Медицинский реабилитационный центр «Ковчег»."
   >
-    <div
+    <nav
       slot="bottom"
-      class="price-tablist-wrap max-w-full"
-      style="--tablist-fade: var(--color-fog);"
+      aria-label="Разделы сведений"
+      class="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2"
     >
-      <nav
-        aria-label="Разделы сведений"
-        class="price-tablist flex items-center gap-2 overflow-x-auto pb-1"
-      >
-        {sectionAnchors.map((item) => (
-          <a
-            href={item.href}
-            class="shrink-0 inline-flex items-center h-[42px] px-4 rounded-[12px] bg-surface border border-hairline hover:border-pine hover:bg-mist text-[14px] font-medium text-obsidian transition-colors whitespace-nowrap"
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
-    </div>
+      {sectionAnchors.map((item) => (
+        <a
+          href={item.href}
+          class="inline-flex items-center justify-center text-center min-h-[40px] sm:h-[42px] px-2.5 sm:px-4 py-1.5 sm:py-0 rounded-[12px] bg-surface border border-hairline hover:border-pine hover:bg-fog/60 text-[12px] sm:text-[14px] leading-tight font-medium text-obsidian transition-colors sm:whitespace-nowrap"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
   </PageHero>
 
   <!-- 1. Регистрация и лицензия -->
   <section
     id="registration"
     aria-labelledby="registration-heading"
-    class="bg-surface py-14 md:py-18 scroll-mt-24"
+    class="bg-surface py-12 md:py-18 scroll-mt-24"
   >
-    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      <div class="lg:col-span-7 space-y-6">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-start">
+      <div class="lg:col-span-6 space-y-5 md:space-y-6">
         <h2 id="registration-heading" class="type-h2 text-obsidian">
           Регистрация и лицензия
         </h2>
 
-        <dl class="divide-y divide-hairline border-y border-hairline text-[15px]">
-          <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
+        <dl class="divide-y divide-hairline border-y border-hairline text-[14.5px] md:text-[15px]">
+          <div class="py-3.5 md:py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
             <dt class="sm:col-span-4 text-sage-ink font-medium">Адрес</dt>
             <dd class="sm:col-span-8 text-obsidian">
               443045, г. Самара, переулок Ветлужский, д. 3
             </dd>
           </div>
-          <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
+          <div class="py-3.5 md:py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
             <dt class="sm:col-span-4 text-sage-ink font-medium">Регистрация</dt>
             <dd class="sm:col-span-8 text-obsidian leading-relaxed">
-              Зарегистрирован 22.05.2000 г. Министерством РФ по налогам и сборам по Советскому р-ну г. Самары (серия 63 № 001120800)
+              Зарегистрирован 22.05.2000 г. Министерством РФ по налогам и сборам по Советскому р-ну г. Самары (серия 63 №&nbsp;001120800)
             </dd>
           </div>
-          <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
+          <div class="py-3.5 md:py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
             <dt class="sm:col-span-4 text-sage-ink font-medium">ИНН / ОГРН</dt>
             <dd class="sm:col-span-8 text-obsidian font-medium tabular-nums">
               ИНН {SITE.inn} · ОГРН {SITE.ogrn}
             </dd>
           </div>
-          <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
+          <div class="py-3.5 md:py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
             <dt class="sm:col-span-4 text-sage-ink font-medium">Лицензия</dt>
             <dd class="sm:col-span-8 text-obsidian leading-relaxed">
-              Лицензия № {SITE.licenseNumber} от 02.10.2015 г. на оказание медицинских услуг по психиатрии-наркологии, выданная Министерством здравоохранения Самарской области (ул. Революционная, 44, тел.{' '}
+              Лицензия №&nbsp;{SITE.licenseNumber} (рег. номер в реестре Росздравнадзора Л041-01184-63/00301377) от 02.10.2015 г. на оказание медицинских услуг по психиатрии-наркологии, выданная Министерством здравоохранения Самарской области (ул. Революционная, 44, тел.{' '}
               <a href="tel:+78463342702" class="text-pine hover:text-obsidian underline underline-offset-4 tabular-nums whitespace-nowrap">
                 +7 (846) 334-27-02
               </a>
@@ -193,18 +189,58 @@ const legalDocs = [
         </dl>
       </div>
 
-      <!-- 2 слота под сканы лицензии -->
-      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {['Лист 1', 'Лист 2'].map((sheet) => (
-          <figure class="space-y-2.5">
-            <div class="photo-slot aspect-[3/4] w-full rounded-[16px]">
-              <span>фото</span>
-            </div>
-            <figcaption class="text-[14px] text-sage-ink">
-              Лицензия, {sheet.toLowerCase()}
-            </figcaption>
-          </figure>
-        ))}
+      <!-- Реальные сканы документов: свайп-карусель на мобильном + 3 колонки на десктопе + просмотр крупно -->
+      <div class="lg:col-span-6" data-legal-gallery>
+        <p class="text-[13.5px] text-sage-ink mb-3.5">
+          Официальные документы. Нажмите на лист, чтобы открыть крупно.
+        </p>
+
+        <div
+          id="legal-scans-track"
+          class="legal-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-3 md:gap-4 md:mx-0 md:px-0 md:pb-0 md:overflow-visible"
+        >
+          {legalScans.map((doc, idx) => (
+            <figure class="shrink-0 w-[68%] sm:w-[44%] md:w-auto snap-center first:snap-start last:snap-end space-y-2">
+              <button
+                type="button"
+                data-legal-open
+                data-legal-index={idx}
+                data-legal-title={doc.title}
+                class="group relative block w-full aspect-[3/4] overflow-hidden rounded-[14px] border border-hairline hover:border-pine bg-fog/55 transition-colors cursor-pointer text-left"
+              >
+                <img
+                  src={doc.src}
+                  alt={doc.alt}
+                  loading="eager"
+                  decoding="async"
+                  class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-200"
+                />
+              </button>
+              <figcaption class="text-[13px] md:text-[13.5px] text-sage-ink leading-snug">
+                {doc.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div
+          id="legal-scans-dots"
+          class="flex md:hidden items-center justify-center gap-0 mt-2.5"
+          aria-label="Навигация по документам"
+        >
+          {legalScans.map((doc, i) => (
+            <button
+              type="button"
+              data-scan-dot={i}
+              aria-label={doc.caption}
+              aria-current={i === 0 ? 'true' : undefined}
+              class:list={[
+                'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
+                i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/25',
+              ]}
+            />
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -213,36 +249,39 @@ const legalDocs = [
   <section
     id="schedule"
     aria-labelledby="schedule-heading"
-    class="bg-obsidian text-surface py-14 md:py-18 scroll-mt-24"
+    class="bg-obsidian text-surface py-12 md:py-18 scroll-mt-24"
   >
     <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-      <h2 id="schedule-heading" class="type-h2 text-surface mb-8">
+      <h2 id="schedule-heading" class="type-h2 text-surface mb-6 md:mb-8">
         Режим работы и приём специалистов
       </h2>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <article class="lg:col-span-4 rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-between gap-6">
+      <div
+        id="legal-schedule-track"
+        class="legal-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 md:scroll-px-10 -mx-5 md:-mx-10 px-5 md:px-10 pb-1 lg:grid lg:grid-cols-12 lg:gap-5 lg:mx-0 lg:px-0 lg:pb-0 lg:overflow-visible items-stretch"
+      >
+        <article class="shrink-0 w-[84%] sm:w-[66%] lg:w-auto lg:col-span-4 snap-center first:snap-start last:snap-end rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-between gap-6">
           <div>
             <h3 class="text-[19px] font-medium text-surface">Режим работы МРЦ «Ковчег»</h3>
             <p class="text-[15px] text-surface mt-3.5 leading-relaxed">
               Ежедневно — <span class="tabular-nums font-medium text-mint">с 9:00 до 22:00</span>
             </p>
-            <p class="text-[14px] text-sage mt-1.5">
+            <p class="text-[14px] text-fog mt-1.5">
               Без выходных · приём по предварительному звонку
             </p>
           </div>
-          <p class="text-[14px] text-sage pt-4 border-t border-surface/15">
+          <p class="text-[14px] text-fog pt-4 border-t border-surface/15">
             Телефон круглосуточно:{' '}
-            <a href={SITE.phoneHref} class="text-surface font-medium underline underline-offset-4 tabular-nums hover:text-mint transition-colors">
+            <a href={SITE.phoneHref} class="text-surface font-medium underline underline-offset-4 tabular-nums hover:text-mint transition-colors whitespace-nowrap">
               {SITE.phoneDisplay}
             </a>
           </p>
         </article>
 
-        <article class="lg:col-span-5 rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-between gap-6">
+        <article class="shrink-0 w-[84%] sm:w-[66%] lg:w-auto lg:col-span-5 snap-center first:snap-start last:snap-end rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-between gap-6">
           <div>
             <h3 class="text-[19px] font-medium text-surface">Приём ведут</h3>
-            <ul class="mt-3.5 space-y-3.5 text-[14px] text-sage leading-relaxed">
+            <ul class="mt-3.5 space-y-3.5 text-[14px] text-fog leading-relaxed">
               <li>
                 <span class="font-medium tabular-nums text-mint">с 9:00 до 15:00</span> —{' '}
                 <a href="/team/berezhnaya" class="text-surface font-medium underline underline-offset-4 hover:text-mint transition-colors">
@@ -262,20 +301,39 @@ const legalDocs = [
           </a>
         </article>
 
-        <article class="lg:col-span-3 rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-between gap-6">
+        <article class="shrink-0 w-[84%] sm:w-[66%] lg:w-auto lg:col-span-3 snap-center first:snap-start last:snap-end rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-between gap-6">
           <div>
             <h3 class="text-[19px] font-medium text-surface">Прейскурант</h3>
-            <p class="text-[14px] text-sage mt-3 leading-relaxed">
+            <p class="text-[14px] text-fog mt-3 leading-relaxed">
               Действует с {SITE.preiskurantDate}. Утверждён директором {SITE.shortLegalName} Макеевым А. В.
             </p>
           </div>
           <a
             href="/prices"
-            class="inline-flex items-center justify-center h-11 px-5 rounded-[12px] bg-mint hover:bg-mint-hover text-obsidian text-[14px] font-medium transition-colors"
+            class="inline-flex items-center justify-center h-11 px-5 rounded-[12px] bg-mint hover:bg-mint/90 text-obsidian text-[14px] font-medium transition-colors"
           >
             Открыть прейскурант →
           </a>
         </article>
+      </div>
+
+      <div
+        id="legal-schedule-dots"
+        class="flex lg:hidden items-center justify-center gap-0 mt-3"
+        aria-label="Навигация по режиму работы"
+      >
+        {['Режим работы', 'Приём ведут', 'Прейскурант'].map((label, i) => (
+          <button
+            type="button"
+            data-schedule-dot={i}
+            aria-label={label}
+            aria-current={i === 0 ? 'true' : undefined}
+            class:list={[
+              'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
+              i === 0 ? 'w-6 bg-mint' : 'w-2 bg-surface/25',
+            ]}
+          />
+        ))}
       </div>
     </div>
   </section>
@@ -284,39 +342,49 @@ const legalDocs = [
   <section
     id="authorities"
     aria-labelledby="authorities-heading"
-    class="bg-surface py-14 md:py-18 scroll-mt-24"
+    class="bg-surface py-12 md:py-18 scroll-mt-24"
   >
     <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-      <h2 id="authorities-heading" class="type-h2 text-obsidian mb-8">
+      <h2 id="authorities-heading" class="type-h2 text-obsidian mb-6 md:mb-8">
         Телефоны вышестоящих и контролирующих органов
       </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
         {authorities.map((item) => (
-          <article class="bg-mist border border-hairline rounded-[18px] p-6 md:p-7 flex flex-col justify-between gap-5">
+          <article class="bg-fog/55 border border-hairline rounded-[18px] p-5 sm:p-6 md:p-7 flex flex-col justify-between gap-4 sm:gap-5">
             <div>
-              <h3 class="text-[18px] font-medium text-obsidian leading-snug">
+              <h3 class="text-[17px] sm:text-[18px] font-medium text-obsidian leading-snug">
                 {item.name}
               </h3>
-              <div class="mt-2.5 space-y-1.5 text-[14px] text-sage-ink leading-relaxed">
+              <div class="mt-2 space-y-1.5 text-[14px] text-sage-ink leading-relaxed">
                 {item.details.map((line) => (
                   <p>{line}</p>
                 ))}
               </div>
             </div>
 
-            <ul class="pt-4 border-t border-hairline space-y-1.5 text-[14px]">
-              {item.phones.map((ph) => (
-                <li class="flex flex-wrap items-baseline justify-between gap-2">
-                  <span class="text-sage-ink">{ph.label}:</span>
-                  <a
-                    href={ph.href}
-                    class="font-medium text-obsidian hover:text-pine tabular-nums whitespace-nowrap transition-colors"
-                  >
-                    {ph.display}
-                  </a>
-                </li>
-              ))}
+            <ul class="pt-3.5 sm:pt-4 border-t border-hairline space-y-2.5 sm:space-y-1.5 text-[14px]">
+              {item.phones.map((ph, phIdx) => {
+                const sameLabelAsPrev = phIdx > 0 && item.phones[phIdx - 1]?.label === ph.label;
+                return (
+                  <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3">
+                    <span
+                      class:list={[
+                        'text-[13px] sm:text-[14px] text-sage-ink leading-snug',
+                        sameLabelAsPrev && 'hidden sm:inline',
+                      ]}
+                    >
+                      {ph.label}
+                    </span>
+                    <a
+                      href={ph.href}
+                      class="font-medium text-[15px] sm:text-[14px] text-obsidian hover:text-pine tabular-nums whitespace-nowrap transition-colors"
+                    >
+                      {ph.display}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </article>
         ))}
@@ -328,69 +396,381 @@ const legalDocs = [
   <section
     id="documents"
     aria-labelledby="documents-heading"
-    class="bg-fog border-t border-hairline py-14 md:py-18 scroll-mt-24"
+    class="bg-fog border-t border-hairline py-12 md:py-18 scroll-mt-24"
   >
-    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-14">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-12 md:space-y-14">
       <!-- Лекарственное обеспечение -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
         <div class="lg:col-span-4">
           <h2 class="type-h2 text-obsidian">Лекарственное обеспечение</h2>
-          <p class="text-[15px] text-sage-ink mt-3 leading-relaxed">
-            Перечень жизненно необходимых и важнейших лекарственных препаратов (ЖНВЛП) по распоряжению Правительства РФ от 12.10.2019 №&nbsp;2406-р.
+          <p class="text-[14.5px] md:text-[15px] text-sage-ink mt-3 leading-relaxed">
+            Перечень жизненно необходимых и важнейших лекарственных препаратов (ЖНВЛП) по распоряжению Правительства РФ от 12.10.2019 №&nbsp;2406-р (в ред. от 15.01.2025 №&nbsp;10-р).
           </p>
         </div>
 
         <div class="lg:col-span-8 border-t border-hairline">
           {medicationDocs.map((doc) => (
             <details class="legal-doc-item group border-b border-hairline">
-              <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none text-[16px] font-medium text-obsidian hover:text-pine transition-colors">
+              <summary class="flex items-center justify-between gap-4 py-4.5 md:py-5 cursor-pointer list-none text-[15.5px] md:text-[16px] font-medium text-obsidian hover:text-pine transition-colors">
                 <span>{doc.title}</span>
                 <span class="w-7 h-7 rounded-full border border-hairline flex items-center justify-center text-pine shrink-0 text-[18px] leading-none font-normal transition-transform group-open:rotate-45 group-open:bg-surface" aria-hidden="true">
                   +
                 </span>
               </summary>
-              <p class="pb-5 pr-8 text-[14px] text-sage-ink leading-relaxed max-w-[740px]">{doc.note}</p>
+              <div class="legal-doc-body pb-5 pr-2 sm:pr-8 space-y-3 text-[14px] text-sage-ink leading-relaxed max-w-[740px]">
+                <p>{doc.note}</p>
+                <a
+                  href={medicationPdfHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 h-10 px-4 rounded-[10px] bg-surface border border-hairline hover:border-pine text-[13.5px] font-medium text-pine hover:text-obsidian transition-colors"
+                >
+                  <span>Открыть перечень (PDF, 2,1 МБ)</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </details>
           ))}
         </div>
       </div>
 
       <!-- Правовые документы -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-10 border-t border-hairline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start pt-10 border-t border-hairline">
         <div class="lg:col-span-4">
           <h2 id="documents-heading" class="type-h2 text-obsidian">Документы</h2>
-          <p class="text-[15px] text-sage-ink mt-3 leading-relaxed">
+          <p class="text-[14.5px] md:text-[15px] text-sage-ink mt-3 leading-relaxed">
             Порядок предоставления платных услуг, политика обработки персональных данных, права пациентов и сведения об ОМС.
           </p>
         </div>
 
         <div class="lg:col-span-8 border-t border-hairline">
-          {legalDocs.map((doc) => (
-            <details
-              id={doc.id}
-              open={doc.openByDefault}
-              class="legal-doc-item group border-b border-hairline scroll-mt-28"
-            >
-              <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none text-[16px] font-medium text-obsidian hover:text-pine transition-colors">
-                <span>{doc.title}</span>
-                <span class="w-7 h-7 rounded-full border border-hairline flex items-center justify-center text-pine shrink-0 text-[18px] leading-none font-normal transition-transform group-open:rotate-45 group-open:bg-surface" aria-hidden="true">
-                  +
-                </span>
-              </summary>
-              <p class="pb-5 pr-8 text-[14px] text-sage-ink leading-relaxed max-w-[740px]">{doc.note}</p>
-            </details>
-          ))}
+          <details class="legal-doc-item group border-b border-hairline">
+            <summary class="flex items-center justify-between gap-4 py-4.5 md:py-5 cursor-pointer list-none text-[15.5px] md:text-[16px] font-medium text-obsidian hover:text-pine transition-colors">
+              <span>Правила предоставления платных медицинских услуг</span>
+              <span class="w-7 h-7 rounded-full border border-hairline flex items-center justify-center text-pine shrink-0 text-[18px] leading-none font-normal transition-transform group-open:rotate-45 group-open:bg-surface" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <div class="legal-doc-body pb-5 pr-2 sm:pr-8 text-[14px] text-sage-ink leading-relaxed max-w-[740px]">
+              <p>
+                Порядок и условия предоставления платных медицинских услуг в {SITE.shortLegalName} соответствуют Постановлению Правительства РФ от 11.05.2023 №&nbsp;736. Полный текст правил и форма договора доступны для ознакомления на информационном стенде и в регистратуре клиники по адресу: {SITE.fullAddress}.
+              </p>
+            </div>
+          </details>
+
+          <details
+            id="privacy"
+            class="legal-doc-item group border-b border-hairline scroll-mt-28"
+          >
+            <summary class="flex items-center justify-between gap-4 py-4.5 md:py-5 cursor-pointer list-none text-[15.5px] md:text-[16px] font-medium text-obsidian hover:text-pine transition-colors">
+              <span>Политика обработки персональных данных</span>
+              <span class="w-7 h-7 rounded-full border border-hairline flex items-center justify-center text-pine shrink-0 text-[18px] leading-none font-normal transition-transform group-open:rotate-45 group-open:bg-surface" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <div class="legal-doc-body pb-5 pr-2 sm:pr-8 space-y-4 text-[14px] text-sage-ink leading-relaxed max-w-[740px]">
+              <p>
+                Настоящая Политика конфиденциальности определяет порядок обработки и защиты персональных данных посетителей сайта и пациентов ООО Медицинский реабилитационный центр «Ковчег» (ИНН {SITE.inn}, адрес: 443045, Самарская область, г. Самара, пер. Ветлужский, д. 3) в соответствии с Федеральным законом №&nbsp;152-ФЗ «О персональных данных».
+              </p>
+
+              <div class="space-y-1.5">
+                <p class="font-medium text-obsidian">Какие данные мы собираем</p>
+                <p>
+                  При использовании сайта и обращении за медицинской помощью могут обрабатываться: фамилия, имя, отчество; контактный телефон; адрес электронной почты; текст обращения; IP-адрес, данные о браузере и файлы cookie. При оказании медицинских услуг также обрабатываются сведения о состоянии здоровья и иные данные, необходимые для лечения.
+                </p>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="font-medium text-obsidian">Для чего используются данные</p>
+                <p>
+                  Запись на приём и консультации, обратная связь по обращениям, информирование о дате и времени приёма, оказание медицинских услуг и улучшение работы сайта.
+                </p>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="font-medium text-obsidian">Защита данных и врачебная тайна</p>
+                <p>
+                  Мы принимаем необходимые организационные и технические меры для защиты персональных данных от несанкционированного доступа, изменения, раскрытия или уничтожения. Сведения, составляющие врачебную тайну, охраняются в соответствии с законодательством РФ. Данные не передаются третьим лицам, за исключением случаев согласия субъекта, необходимости оказания медицинской помощи или прямого требования закона.
+                </p>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="font-medium text-obsidian">Файлы cookie и ваши права</p>
+                <p>
+                  Сайт использует файлы cookie для работы сервисов и анализа посещаемости (их можно отключить в настройках браузера). Вы вправе получить информацию об обработке своих данных, потребовать их уточнения, блокирования или удаления, а также отозвать согласие, направив письменное заявление по адресу клиники или на{' '}
+                  <a href={`mailto:${SITE.email}`} class="text-pine hover:text-obsidian underline underline-offset-4">
+                    {SITE.email}
+                  </a>.
+                </p>
+              </div>
+
+              <p class="text-[13px] text-sage-ink">
+                Заполняя формы на сайте, вы подтверждаете согласие на обработку персональных данных в соответствии с настоящей Политикой. Дата публикации: 04 июня 2026 г.
+              </p>
+            </div>
+          </details>
+
+          <details class="legal-doc-item group border-b border-hairline">
+            <summary class="flex items-center justify-between gap-4 py-4.5 md:py-5 cursor-pointer list-none text-[15.5px] md:text-[16px] font-medium text-obsidian hover:text-pine transition-colors">
+              <span>Запрет на обработку персональных данных</span>
+              <span class="w-7 h-7 rounded-full border border-hairline flex items-center justify-center text-pine shrink-0 text-[18px] leading-none font-normal transition-transform group-open:rotate-45 group-open:bg-surface" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <div class="legal-doc-body pb-5 pr-2 sm:pr-8 space-y-2.5 text-[14px] text-sage-ink leading-relaxed max-w-[740px]">
+              <p>
+                Персональные данные опубликованы на сайте при наличии правовых оснований в соответствии с ч. 1 ст. 6 и ст. 10.1 Федерального закона №&nbsp;152-ФЗ. Субъектами установлены запреты на обработку неограниченным кругом лиц опубликованных персональных данных.
+              </p>
+              <p>
+                Заявления об отзыве согласия или прекращении обработки персональных данных принимаются по адресу клиники или на{' '}
+                <a href={`mailto:${SITE.email}`} class="text-pine hover:text-obsidian underline underline-offset-4">
+                  {SITE.email}
+                </a>.
+              </p>
+            </div>
+          </details>
+
+          <details class="legal-doc-item group border-b border-hairline">
+            <summary class="flex items-center justify-between gap-4 py-4.5 md:py-5 cursor-pointer list-none text-[15.5px] md:text-[16px] font-medium text-obsidian hover:text-pine transition-colors">
+              <span>Права и обязанности пациентов</span>
+              <span class="w-7 h-7 rounded-full border border-hairline flex items-center justify-center text-pine shrink-0 text-[18px] leading-none font-normal transition-transform group-open:rotate-45 group-open:bg-surface" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <div class="legal-doc-body pb-5 pr-2 sm:pr-8 text-[14px] text-sage-ink leading-relaxed max-w-[740px]">
+              <p>
+                Права и обязанности граждан в сфере охраны здоровья регулируются Федеральным законом от 21.11.2011 №&nbsp;323-ФЗ «Об основах охраны здоровья граждан в Российской Федерации». Полная памятка размещена на информационном стенде в регистратуре клиники.
+              </p>
+            </div>
+          </details>
+
+          <details class="legal-doc-item group border-b border-hairline">
+            <summary class="flex items-center justify-between gap-4 py-4.5 md:py-5 cursor-pointer list-none text-[15.5px] md:text-[16px] font-medium text-obsidian hover:text-pine transition-colors">
+              <span>ОМС</span>
+              <span class="w-7 h-7 rounded-full border border-hairline flex items-center justify-center text-pine shrink-0 text-[18px] leading-none font-normal transition-transform group-open:rotate-45 group-open:bg-surface" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <div class="legal-doc-body pb-5 pr-2 sm:pr-8 space-y-2.5 text-[14px] text-sage-ink leading-relaxed max-w-[740px]">
+              <p>
+                <span class="font-medium text-obsidian">{SITE.shortLegalName} не участвует</span> в реализации территориальной программы обязательного медицинского страхования (ОМС) и оказывает медицинские услуги на платной основе.
+              </p>
+              <p>
+                Бесплатную медицинскую наркологическую помощь по Программе государственных гарантий можно получить в ГБУЗ «Самарский областной наркологический диспансер» по адресам:
+              </p>
+              <ul class="space-y-1.5 pl-4 list-disc">
+                <li>
+                  г. Самара, ул. Победы, 90 — тел.{' '}
+                  <a href="tel:+78469957948" class="text-pine hover:text-obsidian font-medium underline underline-offset-4 tabular-nums whitespace-nowrap">
+                    +7 (846) 995-79-48
+                  </a>
+                </li>
+                <li>
+                  г. Самара, ул. Партизанская, 130 — тел.{' '}
+                  <a href="tel:+78462660539" class="text-pine hover:text-obsidian font-medium underline underline-offset-4 tabular-nums whitespace-nowrap">
+                    +7 (846) 266-05-39
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </details>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Lightbox для просмотра и перелистывания официальных сканов -->
+  <dialog
+    id="legal-lightbox"
+    class="kovcheg-dialog !max-w-[min(860px,calc(100vw-1.5rem))]"
+    aria-labelledby="legal-lightbox-title"
+    {...({ closedby: 'any' } as Record<string, string>)}
+  >
+    <div class="flex flex-col max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))]">
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-hairline bg-surface shrink-0">
+        <h3 id="legal-lightbox-title" class="text-[15px] sm:text-[16px] font-medium text-obsidian truncate">
+          Документ
+        </h3>
+        <button
+          type="button"
+          id="legal-lightbox-close"
+          aria-label="Закрыть просмотр"
+          class="w-9 h-9 rounded-[10px] border border-hairline hover:bg-fog inline-flex items-center justify-center text-obsidian shrink-0 cursor-pointer transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="legal-lightbox-body" class="overflow-y-auto p-3 sm:p-5 bg-fog/55 flex-1">
+        <img
+          id="legal-lightbox-img"
+          alt=""
+          class="w-full h-auto rounded-[10px] border border-hairline bg-surface block"
+        />
+      </div>
+
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-t border-hairline bg-surface shrink-0">
+        <button
+          type="button"
+          id="legal-prev"
+          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+        >
+          ← Назад
+        </button>
+
+        <span id="legal-counter" class="text-[13px] font-medium text-sage-ink tabular-nums">
+          1 / 3
+        </span>
+
+        <button
+          type="button"
+          id="legal-next"
+          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+        >
+          Дальше →
+        </button>
+      </div>
+    </div>
+  </dialog>
 </BaseLayout>
 
 <style>
   .legal-doc-item summary::-webkit-details-marker {
     display: none;
   }
-  .legal-doc-item[open] > p {
+  .legal-doc-item[open] > .legal-doc-body {
     animation: kovchegSoftFade 160ms ease-out;
   }
+  .legal-track {
+    scrollbar-width: none;
+  }
+  .legal-track::-webkit-scrollbar {
+    display: none;
+  }
 </style>
+
+<script>
+  import { initMobileCarousel } from '../lib/carousel';
+
+  initMobileCarousel({
+    trackId: 'legal-scans-track',
+    dotSelector: '[data-scan-dot]',
+    activeClass: 'bg-pine',
+    inactiveClass: 'bg-obsidian/25',
+  });
+
+  initMobileCarousel({
+    trackId: 'legal-schedule-track',
+    dotSelector: '[data-schedule-dot]',
+    activeClass: 'bg-mint',
+    inactiveClass: 'bg-surface/25',
+  });
+
+  const lightbox = document.getElementById('legal-lightbox') as HTMLDialogElement | null;
+  const lbBody = document.getElementById('legal-lightbox-body');
+  const lbImg = document.getElementById('legal-lightbox-img') as HTMLImageElement | null;
+  const lbTitle = document.getElementById('legal-lightbox-title');
+  const lbClose = document.getElementById('legal-lightbox-close');
+  const lbPrev = document.getElementById('legal-prev') as HTMLButtonElement | null;
+  const lbNext = document.getElementById('legal-next') as HTMLButtonElement | null;
+  const lbCounter = document.getElementById('legal-counter');
+
+  let activeItems: Array<{ src: string; title: string }> = [];
+  let activeIndex = 0;
+
+  const renderPage = (idx: number) => {
+    if (!lbImg || !activeItems.length) return;
+    activeIndex = Math.max(0, Math.min(activeItems.length - 1, idx));
+    const item = activeItems[activeIndex];
+    lbImg.src = item.src;
+    lbImg.alt = item.title;
+    lbImg.classList.remove('kovcheg-fade-in');
+    void lbImg.offsetWidth;
+    lbImg.classList.add('kovcheg-fade-in');
+    if (lbTitle) lbTitle.textContent = item.title;
+    if (lbCounter) lbCounter.textContent = `${activeIndex + 1} / ${activeItems.length}`;
+    if (lbPrev) lbPrev.disabled = activeIndex === 0;
+    if (lbNext) lbNext.disabled = activeIndex === activeItems.length - 1;
+    if (lbBody) lbBody.scrollTop = 0;
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-legal-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!lightbox || !lbImg) return;
+      const gallery = btn.closest<HTMLElement>('[data-legal-gallery]');
+      const btns = gallery
+        ? Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-legal-open]'))
+        : [btn];
+      activeItems = btns.map((b) => ({
+        src: b.querySelector('img')?.getAttribute('src') || '',
+        title: b.dataset.legalTitle || 'Документ',
+      }));
+      const startIdx = Math.max(0, btns.indexOf(btn));
+      renderPage(startIdx);
+      lightbox.showModal();
+    });
+  });
+
+  lbPrev?.addEventListener('click', () => renderPage(activeIndex - 1));
+  lbNext?.addEventListener('click', () => renderPage(activeIndex + 1));
+  lbClose?.addEventListener('click', () => lightbox?.close());
+
+  lightbox?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      renderPage(activeIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      renderPage(activeIndex + 1);
+    }
+  });
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  lbBody?.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+  lbBody?.addEventListener(
+    'touchend',
+    (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && activeIndex < activeItems.length - 1) {
+          renderPage(activeIndex + 1);
+        } else if (dx > 0 && activeIndex > 0) {
+          renderPage(activeIndex - 1);
+        }
+      }
+    },
+    { passive: true }
+  );
+
+  if (lightbox && !('closedBy' in HTMLDialogElement.prototype)) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target !== lightbox) return;
+      const r = lightbox.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        lightbox.close();
+      }
+    });
+  }
+
+  const openHashDoc = () => {
+    if (window.location.hash === '#privacy') {
+      const el = document.getElementById('privacy') as HTMLDetailsElement | null;
+      if (el) el.open = true;
+    }
+  };
+  openHashDoc();
+  window.addEventListener('hashchange', openHashDoc);
+</script>

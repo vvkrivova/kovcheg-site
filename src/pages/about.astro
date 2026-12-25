@@ -25,90 +25,109 @@ const methods = [
 const patientLetters = [
   {
     title: 'Письмо отцу',
-    pages: ['Страница 1', 'Страница 2'],
+    pages: [
+      { label: 'Страница 1', src: '/images/letters/pismo-otcu-1.jpg', alt: 'Письмо отцу — страница 1' },
+      { label: 'Страница 2', src: '/images/letters/pismo-otcu-2.jpg', alt: 'Письмо отцу — страница 2' },
+    ],
   },
   {
     title: 'Письмо в детство',
-    pages: ['Страница 1', 'Страница 2'],
+    pages: [
+      { label: 'Страница 1', src: '/images/letters/pismo-v-detstvo-1.jpg', alt: 'Письмо в детство — страница 1' },
+      { label: 'Страница 2', src: '/images/letters/pismo-v-detstvo-2.jpg', alt: 'Письмо в детство — страница 2' },
+    ],
   },
 ];
 ---
 
 <BaseLayout
   title="О центре"
-  description="Клиника лечения зависимостей в Самаре МРЦ «Ковчег». Основан 3 июня 1992 года, более 20 000 пациентов, программа «12 шагов» и круглосуточное медицинское наблюдение."
+  description="Клиника лечения зависимостей в Самаре МРЦ «Ковчег». Основан 3 июня 1992 года, более 20 000 пациентов и круглосуточное медицинское наблюдение."
 >
   <PageHero
     title="Клиника лечения зависимостей в Самаре МРЦ «Ковчег»"
-    subtitle="Более 30 лет мы помогаем людям справиться с зависимостями и начать счастливую жизнь."
+    subtitle="Более 30 лет помогаем людям справиться с зависимостями и начать трезвую жизнь."
   />
 
-  <!-- Факты + фото здания + география -->
-  <section class="bg-surface py-14 md:py-18">
-    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-12">
-      <!-- Чистая строка фактов без рамок-коробок -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-10 border-b border-hairline">
+  <!-- Факты + специализация с портретом главврача + география -->
+  <section class="bg-surface py-12 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-10 md:space-y-12">
+      <!-- Строка фактов (компактная 2+1 на мобильном, 3 в ряд на десктопе) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-5 md:gap-8 pb-8 md:pb-10 border-b border-hairline">
         <div>
           <div class="type-kpi text-obsidian">3 июня 1992</div>
-          <p class="text-[14px] text-sage-ink mt-1.5">основан центр в Самаре</p>
+          <p class="text-[13.5px] md:text-[14px] text-sage-ink mt-1.5">основан центр в Самаре</p>
         </div>
         <div>
           <div class="type-kpi text-obsidian">20 000+</div>
-          <p class="text-[14px] text-sage-ink mt-1.5">пациентов прошли лечение за 30+ лет</p>
+          <p class="text-[13.5px] md:text-[14px] text-sage-ink mt-1.5">пациентов за 30+ лет</p>
         </div>
-        <div>
+        <div class="col-span-2 sm:col-span-1 pt-4 sm:pt-0 border-t sm:border-t-0 border-hairline/70">
           <a href="/reviews" class="group inline-block">
             <div class="type-kpi text-obsidian group-hover:text-pine transition-colors">{SITE.yandexRating}</div>
-            <p class="text-[14px] text-sage-ink mt-1.5 group-hover:text-obsidian transition-colors">
+            <p class="text-[13.5px] md:text-[14px] text-sage-ink mt-1.5 group-hover:text-obsidian transition-colors">
               рейтинг на Яндекс Картах →
             </p>
           </a>
         </div>
       </div>
 
-      <!-- Фото клиники + бирюзовая карточка географии и документов -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        <div class="lg:col-span-7 flex flex-col justify-between gap-4">
-          <div class="photo-slot aspect-[16/10] w-full rounded-[20px]">
-            <span>фото</span>
+      <!-- Специализация и главврач + бирюзовая карточка географии -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <div class="lg:col-span-7 rounded-[22px] bg-fog/55 border border-hairline p-5 md:p-7 flex flex-col justify-center">
+          <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-5 md:gap-6 items-center">
+            <a
+              href="/team/golomazov"
+              class="block w-full aspect-[4/3] sm:aspect-[3/4] overflow-hidden rounded-[16px] border border-hairline bg-surface hover:border-pine transition-colors"
+            >
+              <img
+                src="/images/doctors/golomazov.jpg"
+                alt="Голомазов Александр Владимирович — главный врач МРЦ «Ковчег»"
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-cover object-[50%_12%]"
+              />
+            </a>
+
+            <div class="space-y-3">
+              <h2 class="text-[21px] md:text-[23px] leading-[1.2] font-medium tracking-[-0.02em] text-obsidian">
+                Специализация с 1992 года
+              </h2>
+              <p class="text-[15px] text-sage-ink leading-relaxed">
+                Специализацией центра является лечение алкоголизма и созависимости (с 1992 года), а также медицинская реабилитация при наркомании.
+              </p>
+              <p class="text-[15px] text-sage-ink leading-relaxed">
+                Клиника работает под руководством главного врача{' '}
+                <a href="/team/golomazov" class="text-obsidian font-medium underline underline-offset-4 decoration-hairline hover:text-pine hover:decoration-pine transition-colors">
+                  Александра Владимировича Голомазова
+                </a>{' '}
+                (стаж 47 лет).
+              </p>
+            </div>
           </div>
-          <p class="text-[14px] text-sage-ink leading-relaxed">
-            Лицензия № {SITE.licenseNumber} от 02.10.2015 г., выдана Министерством здравоохранения Самарской области.
-          </p>
         </div>
 
-        <div class="lg:col-span-5 polar-hero text-surface rounded-[22px] p-7 md:p-9 flex flex-col justify-between gap-8">
+        <div class="lg:col-span-5 polar-hero text-surface rounded-[22px] p-6 md:p-9 flex flex-col justify-center">
           <div>
-            <h2 class="text-[24px] leading-[1.2] font-medium tracking-[-0.02em] text-surface">
+            <h2 class="text-[22px] md:text-[24px] leading-[1.2] font-medium tracking-[-0.02em] text-surface">
               К нам едут из разных городов
             </h2>
-            <p class="text-[15px] text-[#EFF8FB] mt-3 leading-relaxed">
-              Принимаем пациентов со всей России, из Казахстана и других стран. Первичную консультацию можно провести онлайн, а реабилитацию — очно в Самаре.
+            <p class="text-[14.5px] md:text-[15px] text-surface/95 mt-3 leading-relaxed">
+              Среди выздоравливающих пациентов «Ковчега» — жители Самары, Тольятти, Отрадного, Сызрани, Москвы, Санкт-Петербурга, Сургута, Норильска, Нефтеюганска, Воркуты, Якутска, Нижнего Новгорода, Томска, Уфы, Ульяновска, Саратова, Оренбурга, Магнитогорска и других городов России.
             </p>
-          </div>
-
-          <div class="pt-6 border-t border-surface/20 space-y-4">
-            <p class="text-[14px] text-sage leading-relaxed">
-              Официальные лицензии, график приёма, контролирующие органы и полный штат открыты на сайте.
+            <p class="text-[14.5px] md:text-[15px] text-surface/95 mt-3 leading-relaxed">
+              Также принимаем пациентов из Казахстана, Германии, Японии и США. Первичную консультацию можно провести онлайн, а реабилитацию — очно в Самаре.
             </p>
-            <div class="flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium">
-              <a href="/legal" class="text-mint hover:text-surface underline underline-offset-4 transition-colors">
-                Сведения и лицензия →
-              </a>
-              <a href="/team" class="text-surface hover:text-mint underline underline-offset-4 transition-colors">
-                Врачи клиники →
-              </a>
-            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Наши методы (контрастная тёмная секция в ритме Главной и Цен) -->
-  <section class="bg-obsidian text-surface py-14 md:py-18" aria-labelledby="about-methods-heading">
+  <!-- Наши методы (свайп-карусель на мобильном, 4 колонки на десктопе) -->
+  <section class="bg-obsidian text-surface py-12 md:py-18 overflow-x-clip" aria-labelledby="about-methods-heading">
     <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6 md:mb-8">
         <h2 id="about-methods-heading" class="type-h2 text-surface">Наши методы</h2>
         <a
           href="/prices"
@@ -118,63 +137,80 @@ const patientLetters = [
         </a>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div
+        id="about-methods-track"
+        class="about-methods-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible items-stretch"
+      >
         {methods.map((item) => (
-          <article class="rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-start">
+          <article class="shrink-0 w-[80%] sm:w-[64%] md:w-auto snap-center first:snap-start last:snap-end rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-start">
             <h3 class="text-[19px] font-medium text-surface leading-snug">{item.title}</h3>
-            <p class="text-[14px] text-sage mt-2.5 leading-relaxed">{item.text}</p>
+            <p class="text-[14px] text-fog mt-2.5 leading-relaxed">{item.text}</p>
           </article>
+        ))}
+      </div>
+
+      <div
+        id="about-methods-dots"
+        class="flex md:hidden items-center justify-center gap-0 mt-3"
+        aria-label="Навигация по методам центра"
+      >
+        {methods.map((item, i) => (
+          <button
+            type="button"
+            data-method-dot={i}
+            aria-label={item.title}
+            aria-current={i === 0 ? 'true' : undefined}
+            class:list={[
+              'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
+              i === 0 ? 'w-6 bg-mint' : 'w-2 bg-surface/25',
+            ]}
+          />
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Программа «12 шагов» -->
-  <section class="bg-surface py-14 md:py-18" aria-labelledby="twelve-steps-heading">
-    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-5">
-        <h2 id="twelve-steps-heading" class="type-h2 text-obsidian">
-          Программа «12 шагов»
-        </h2>
-        <a
-          href="/rehab"
-          class="inline-block mt-4 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
-        >
-          14-дневная программа реабилитации →
-        </a>
-      </div>
-
-      <div class="lg:col-span-7 space-y-4">
-        <p class="text-[16px] text-sage-ink leading-relaxed">
-          «12 шагов» появились в 1935 году в США вместе с сообществом Анонимных Алкоголиков. Сегодня по этой программе работают группы взаимопомощи по всему миру.
-        </p>
-        <p class="text-[16px] text-obsidian leading-relaxed">
-          В «Ковчеге» по программе «12 шагов» проводится реабилитация при алкоголизме и созависимости. Она дополняет работу врачей и психологов.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Творчество наших пациентов -->
-  <section class="bg-fog border-t border-hairline py-14 md:py-18" aria-labelledby="patient-creativity-heading">
+  <!-- Творчество наших пациентов (реальные сканы писем, 2 колонки + просмотр крупно) -->
+  <section class="bg-fog py-12 md:py-18" aria-labelledby="patient-creativity-heading">
     <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-      <h2 id="patient-creativity-heading" class="type-h2 text-obsidian mb-8">
-        Творчество наших пациентов
-      </h2>
+      <div class="mb-7 md:mb-8">
+        <h2 id="patient-creativity-heading" class="type-h2 text-obsidian">
+          Творчество наших пациентов
+        </h2>
+        <p class="mt-2 text-[14.5px] md:text-[15px] text-sage-ink">
+          Письма, которые пациенты пишут во время реабилитации. Нажмите на страницу, чтобы открыть и прочитать крупно.
+        </p>
+      </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6">
         {patientLetters.map((letter) => (
-          <article class="bg-surface border border-hairline rounded-[20px] p-6 md:p-7">
-            <h3 class="type-h3 text-obsidian pb-4 border-b border-hairline">{letter.title}</h3>
+          <article data-letter-group={letter.title} class="bg-surface border border-hairline rounded-[20px] p-5 md:p-7">
+            <h3 class="text-[19px] md:text-[21px] font-medium tracking-[-0.015em] text-obsidian pb-3.5 md:pb-4 border-b border-hairline">
+              {letter.title}
+            </h3>
 
-            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {letter.pages.map((pageLabel) => (
-                <figure class="space-y-2.5">
-                  <div class="photo-slot aspect-[3/4] w-full rounded-[14px]">
-                    <span>фото</span>
-                  </div>
-                  <figcaption class="text-[14px] text-sage-ink">
-                    {pageLabel}
+            <div class="mt-4 md:mt-5 grid grid-cols-2 gap-3 md:gap-4">
+              {letter.pages.map((page, pageIdx) => (
+                <figure class="space-y-2">
+                  <button
+                    type="button"
+                    data-letter-open
+                    data-letter-index={pageIdx}
+                    data-letter-src={page.src}
+                    data-letter-label={page.label}
+                    data-letter-title={`${letter.title} — ${page.label}`}
+                    class="group relative block w-full aspect-[3/4] overflow-hidden rounded-[12px] md:rounded-[14px] border border-hairline hover:border-pine bg-fog/55 transition-colors cursor-pointer text-left"
+                  >
+                    <img
+                      src={page.src}
+                      alt={page.alt}
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-200"
+                    />
+                  </button>
+                  <figcaption class="text-[13px] md:text-[14px] text-sage-ink">
+                    {page.label}
                   </figcaption>
                 </figure>
               ))}
@@ -184,4 +220,178 @@ const patientLetters = [
       </div>
     </div>
   </section>
+
+  <!-- Lightbox dialog to read and flip through all pages of a letter -->
+  <dialog
+    id="letter-lightbox"
+    class="kovcheg-dialog !max-w-[min(860px,calc(100vw-1.5rem))]"
+    aria-labelledby="letter-lightbox-title"
+    {...({ closedby: 'any' } as Record<string, string>)}
+  >
+    <div class="flex flex-col max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))]">
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-hairline bg-surface shrink-0">
+        <h3 id="letter-lightbox-title" class="text-[15px] sm:text-[16px] font-medium text-obsidian truncate">
+          Письмо пациента
+        </h3>
+        <button
+          type="button"
+          id="letter-lightbox-close"
+          aria-label="Закрыть просмотр"
+          class="w-9 h-9 rounded-[10px] border border-hairline hover:bg-fog inline-flex items-center justify-center text-obsidian shrink-0 cursor-pointer transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="letter-lightbox-body" class="overflow-y-auto p-3 sm:p-5 bg-fog/55 flex-1">
+        <img
+          id="letter-lightbox-img"
+          alt=""
+          class="w-full h-auto rounded-[10px] border border-hairline bg-surface block"
+        />
+      </div>
+
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-t border-hairline bg-surface shrink-0">
+        <button
+          type="button"
+          id="letter-prev"
+          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+        >
+          ← Назад
+        </button>
+
+        <span id="letter-counter" class="text-[13px] font-medium text-sage-ink tabular-nums">
+          1 / 2
+        </span>
+
+        <button
+          type="button"
+          id="letter-next"
+          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+        >
+          Дальше →
+        </button>
+      </div>
+    </div>
+  </dialog>
 </BaseLayout>
+
+<style>
+  .about-methods-track {
+    scrollbar-width: none;
+  }
+  .about-methods-track::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  import { initMobileCarousel } from '../lib/carousel';
+
+  initMobileCarousel({
+    trackId: 'about-methods-track',
+    dotSelector: '[data-method-dot]',
+    activeClass: 'bg-mint',
+    inactiveClass: 'bg-surface/25',
+  });
+
+  const lightbox = document.getElementById('letter-lightbox') as HTMLDialogElement | null;
+  const lbBody = document.getElementById('letter-lightbox-body');
+  const lbImg = document.getElementById('letter-lightbox-img') as HTMLImageElement | null;
+  const lbTitle = document.getElementById('letter-lightbox-title');
+  const lbClose = document.getElementById('letter-lightbox-close');
+  const lbPrev = document.getElementById('letter-prev') as HTMLButtonElement | null;
+  const lbNext = document.getElementById('letter-next') as HTMLButtonElement | null;
+  const lbCounter = document.getElementById('letter-counter');
+
+  let activeGroupItems: Array<{ src: string; title: string }> = [];
+  let activeIndex = 0;
+
+  const renderLightboxPage = (idx: number) => {
+    if (!lbImg || !activeGroupItems.length) return;
+    activeIndex = Math.max(0, Math.min(activeGroupItems.length - 1, idx));
+    const item = activeGroupItems[activeIndex];
+    lbImg.src = item.src;
+    lbImg.alt = item.title;
+    lbImg.classList.remove('kovcheg-fade-in');
+    void lbImg.offsetWidth;
+    lbImg.classList.add('kovcheg-fade-in');
+    if (lbTitle) lbTitle.textContent = item.title;
+    if (lbCounter) lbCounter.textContent = `${activeIndex + 1} / ${activeGroupItems.length}`;
+    if (lbPrev) lbPrev.disabled = activeIndex === 0;
+    if (lbNext) lbNext.disabled = activeIndex === activeGroupItems.length - 1;
+    if (lbBody) lbBody.scrollTop = 0;
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-letter-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!lightbox || !lbImg) return;
+      const groupEl = btn.closest<HTMLElement>('[data-letter-group]');
+      const groupBtns = groupEl
+        ? Array.from(groupEl.querySelectorAll<HTMLButtonElement>('[data-letter-open]'))
+        : [btn];
+      activeGroupItems = groupBtns.map((b) => ({
+        src: b.querySelector('img')?.getAttribute('src') || b.dataset.letterSrc || '',
+        title: b.dataset.letterTitle || 'Письмо пациента',
+      }));
+      const startIdx = Math.max(0, groupBtns.indexOf(btn));
+      renderLightboxPage(startIdx);
+      lightbox.showModal();
+    });
+  });
+
+  lbPrev?.addEventListener('click', () => renderLightboxPage(activeIndex - 1));
+  lbNext?.addEventListener('click', () => renderLightboxPage(activeIndex + 1));
+  lbClose?.addEventListener('click', () => lightbox?.close());
+
+  lightbox?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      renderLightboxPage(activeIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      renderLightboxPage(activeIndex + 1);
+    }
+  });
+
+  // Touch swipe left/right inside lightbox to flip pages naturally on mobile
+  let touchStartX = 0;
+  let touchStartY = 0;
+  lbBody?.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+  lbBody?.addEventListener(
+    'touchend',
+    (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && activeIndex < activeGroupItems.length - 1) {
+          renderLightboxPage(activeIndex + 1);
+        } else if (dx > 0 && activeIndex > 0) {
+          renderLightboxPage(activeIndex - 1);
+        }
+      }
+    },
+    { passive: true }
+  );
+
+  if (lightbox && !('closedBy' in HTMLDialogElement.prototype)) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target !== lightbox) return;
+      const r = lightbox.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        lightbox.close();
+      }
+    });
+  }
+</script>

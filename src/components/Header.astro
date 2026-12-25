@@ -30,8 +30,8 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
 
 {isHeroOverlay ? (
   <>
-    <header id="hero-header" class="absolute inset-x-0 top-3 z-30 px-2 md:px-4 text-white">
-      <div class="max-w-[1288px] mx-auto px-3 md:px-6 h-[64px] rounded-[20px] ring-1 ring-transparent flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
+    <header id="hero-header" class="absolute inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] z-[48] px-3 lg:px-4 text-white">
+      <div class="max-w-[1288px] mx-auto px-4 sm:px-6 h-[64px] rounded-[20px] ring-1 ring-transparent flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
         <a
           href="/"
           class="justify-self-start inline-flex items-center gap-2.5 text-white hover:opacity-85 transition-opacity shrink-0"
@@ -50,7 +50,7 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
                   <button
                     type="button"
                     class:list={[
-                      'nav-dropdown-trigger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] text-[14px] font-medium transition-colors cursor-pointer',
+                      'nav-dropdown-trigger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] text-[14px] font-medium whitespace-nowrap transition-colors cursor-pointer',
                       item.isCurrent ? 'bg-white/15 text-white' : 'text-white/95 hover:bg-white/10',
                     ]}
                     aria-expanded="false"
@@ -75,7 +75,7 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
                             'flex items-baseline justify-between gap-4 px-3.5 py-2.5 rounded-[10px] text-[14px] transition-colors',
                             sub.href === normalizedPath
                               ? 'bg-fog text-obsidian font-medium'
-                              : 'text-obsidian hover:bg-mist hover:text-pine',
+                              : 'text-obsidian hover:bg-fog/60 hover:text-pine',
                           ]}
                         >
                           <span>{sub.label}</span>
@@ -95,7 +95,7 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
                 href={item.href}
                 aria-current={item.isCurrent ? 'page' : undefined}
                 class:list={[
-                  'px-3.5 py-2 rounded-[12px] text-[14px] font-medium transition-colors',
+                  'px-3.5 py-2 rounded-[12px] text-[14px] font-medium whitespace-nowrap transition-colors',
                   item.isCurrent ? 'bg-white/15 text-white' : 'text-white/95 hover:bg-white/10',
                 ]}
               >
@@ -111,7 +111,7 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
             data-open-callback
             data-callback-subject="Бесплатная консультация — 15 минут"
             data-callback-source="header"
-            class="hidden lg:inline-flex items-center justify-center h-10 px-5 rounded-[14px] bg-obsidian hover:bg-obsidian-hover text-white text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+            class="hidden lg:inline-flex items-center justify-center h-10 px-5 rounded-[14px] bg-obsidian hover:bg-midnight text-white text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap"
           >
             Оставить заявку
           </button>
@@ -119,14 +119,17 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
           <button
             type="button"
             data-mobile-menu-toggle
-            class="lg:hidden inline-flex items-center gap-2 h-10 px-4 rounded-[12px] bg-obsidian text-white hover:bg-obsidian-hover text-[14px] font-medium transition-colors cursor-pointer"
+            class="lg:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-[12px] text-white hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Открыть меню"
             aria-expanded="false"
             aria-controls="mobile-nav-drawer"
           >
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round" />
+            <svg class="w-6 h-6 menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 8.5h16M4 15.5h16" stroke-linecap="round" />
             </svg>
-            <span>Меню</span>
+            <svg class="w-6 h-6 menu-icon-close hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+            </svg>
           </button>
         </div>
       </div>
@@ -136,9 +139,9 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
       id="floating-header"
       data-visible="false"
       inert
-      class="fixed inset-x-0 top-3 z-40 px-2 md:px-4 pointer-events-none transition-[opacity,transform] duration-300 ease-out"
+      class="fixed inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] z-[49] px-3 lg:px-4 pointer-events-none transition-[opacity,transform] duration-300 ease-out"
     >
-      <div class="pointer-events-auto max-w-[1288px] mx-auto px-3 md:px-6 h-[64px] rounded-[20px] bg-[#135D6F]/95 backdrop-blur-md ring-1 ring-fog/20 shadow-[0_14px_38px_-14px_rgba(7,30,49,0.45)] text-white flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
+      <div class="pointer-events-auto max-w-[1288px] mx-auto px-4 sm:px-6 h-[64px] rounded-[20px] bg-pine/95 backdrop-blur-md ring-1 ring-fog/20 shadow-[0_14px_38px_-14px_rgba(7,30,49,0.45)] text-white flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
         <a
           href="/"
           class="justify-self-start inline-flex items-center gap-2.5 text-white hover:opacity-85 transition-opacity shrink-0"
@@ -157,7 +160,7 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
                   <button
                     type="button"
                     class:list={[
-                      'nav-dropdown-trigger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] text-[14px] font-medium transition-colors cursor-pointer',
+                      'nav-dropdown-trigger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] text-[14px] font-medium whitespace-nowrap transition-colors cursor-pointer',
                       item.isCurrent ? 'bg-white/15 text-white' : 'text-white/95 hover:bg-white/10',
                     ]}
                     aria-expanded="false"
@@ -182,7 +185,7 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
                             'flex items-baseline justify-between gap-4 px-3.5 py-2.5 rounded-[10px] text-[14px] transition-colors',
                             sub.href === normalizedPath
                               ? 'bg-fog text-obsidian font-medium'
-                              : 'text-obsidian hover:bg-mist hover:text-pine',
+                              : 'text-obsidian hover:bg-fog/60 hover:text-pine',
                           ]}
                         >
                           <span>{sub.label}</span>
@@ -202,7 +205,7 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
                 href={item.href}
                 aria-current={item.isCurrent ? 'page' : undefined}
                 class:list={[
-                  'px-3.5 py-2 rounded-[12px] text-[14px] font-medium transition-colors',
+                  'px-3.5 py-2 rounded-[12px] text-[14px] font-medium whitespace-nowrap transition-colors',
                   item.isCurrent ? 'bg-white/15 text-white' : 'text-white/95 hover:bg-white/10',
                 ]}
               >
@@ -218,7 +221,7 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
             data-open-callback
             data-callback-subject="Бесплатная консультация — 15 минут"
             data-callback-source="floating-header"
-            class="hidden lg:inline-flex items-center justify-center h-10 px-5 rounded-[14px] bg-mint hover:bg-mint-hover text-obsidian text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+            class="hidden lg:inline-flex items-center justify-center h-10 px-5 rounded-[14px] bg-mint hover:bg-mint/90 text-obsidian text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap"
           >
             Оставить заявку
           </button>
@@ -226,22 +229,25 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
           <button
             type="button"
             data-mobile-menu-toggle
-            class="lg:hidden inline-flex items-center gap-2 h-10 px-4 rounded-[12px] bg-obsidian text-white hover:bg-obsidian-hover text-[14px] font-medium transition-colors cursor-pointer"
+            class="lg:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-[12px] text-white hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Открыть меню"
             aria-expanded="false"
             aria-controls="mobile-nav-drawer"
           >
-            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round" />
+            <svg class="w-6 h-6 menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 8.5h16M4 15.5h16" stroke-linecap="round" />
             </svg>
-            <span>Меню</span>
+            <svg class="w-6 h-6 menu-icon-close hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+            </svg>
           </button>
         </div>
       </div>
     </div>
   </>
 ) : (
-  <header class="fixed inset-x-0 top-3 z-40 px-2 md:px-4 pointer-events-none">
-    <div class="pointer-events-auto max-w-[1288px] mx-auto px-3 md:px-6 h-[64px] rounded-[20px] bg-surface/95 backdrop-blur-md ring-1 ring-hairline shadow-[0_10px_28px_-14px_rgba(24,48,68,0.18)] text-obsidian flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
+  <header class="fixed inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] z-[48] px-3 lg:px-4 pointer-events-none">
+    <div class="pointer-events-auto max-w-[1288px] mx-auto px-4 sm:px-6 h-[64px] rounded-[20px] bg-surface/95 backdrop-blur-md ring-1 ring-hairline shadow-[0_10px_28px_-14px_rgba(24,48,68,0.18)] text-obsidian flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
       <a
         href="/"
         class="justify-self-start inline-flex items-center gap-2.5 text-obsidian hover:opacity-85 transition-opacity shrink-0"
@@ -260,8 +266,8 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
                 <button
                   type="button"
                   class:list={[
-                    'nav-dropdown-trigger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] text-[14px] font-medium transition-colors cursor-pointer',
-                    item.isCurrent ? 'text-obsidian bg-fog' : 'text-obsidian/90 hover:text-pine hover:bg-mist',
+                    'nav-dropdown-trigger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] text-[14px] font-medium whitespace-nowrap transition-colors cursor-pointer',
+                    item.isCurrent ? 'text-obsidian bg-fog' : 'text-obsidian/90 hover:text-pine hover:bg-fog/60',
                   ]}
                   aria-expanded="false"
                   aria-controls={menuId}
@@ -285,7 +291,7 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
                           'flex items-baseline justify-between gap-4 px-3.5 py-2.5 rounded-[10px] text-[14px] transition-colors',
                           sub.href === normalizedPath
                             ? 'bg-fog text-obsidian font-medium'
-                            : 'text-obsidian hover:bg-mist hover:text-pine',
+                            : 'text-obsidian hover:bg-fog/60 hover:text-pine',
                         ]}
                       >
                         <span>{sub.label}</span>
@@ -305,8 +311,8 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
               href={item.href}
               aria-current={item.isCurrent ? 'page' : undefined}
               class:list={[
-                'px-3.5 py-2 rounded-[12px] text-[14px] font-medium transition-colors',
-                item.isCurrent ? 'text-pine bg-fog' : 'text-obsidian/90 hover:text-pine hover:bg-mist',
+                'px-3.5 py-2 rounded-[12px] text-[14px] font-medium whitespace-nowrap transition-colors',
+                item.isCurrent ? 'text-pine bg-fog' : 'text-obsidian/90 hover:text-pine hover:bg-fog/60',
               ]}
             >
               {item.label}
@@ -321,7 +327,7 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
           data-open-callback
           data-callback-subject="Бесплатная консультация — 15 минут"
           data-callback-source="header-inner"
-          class="hidden lg:inline-flex items-center justify-center h-10 px-5 rounded-[14px] bg-pine hover:bg-pine-hover text-white text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+          class="hidden lg:inline-flex items-center justify-center h-10 px-5 rounded-[14px] bg-pine hover:bg-obsidian text-white text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap"
         >
           Оставить заявку
         </button>
@@ -329,83 +335,158 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
         <button
           type="button"
           data-mobile-menu-toggle
-          class="lg:hidden inline-flex items-center gap-2 h-10 px-4 rounded-[12px] bg-fog text-obsidian hover:bg-hairline/40 text-[14px] font-medium transition-colors cursor-pointer"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-[12px] text-obsidian hover:bg-fog transition-colors cursor-pointer"
+          aria-label="Открыть меню"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
         >
-          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round" />
+          <svg class="w-6 h-6 menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 8.5h16M4 15.5h16" stroke-linecap="round" />
           </svg>
-          <span>Меню</span>
+          <svg class="w-6 h-6 menu-icon-close hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+          </svg>
         </button>
       </div>
     </div>
   </header>
 )}
 
-<!-- Unified Mobile Navigation Drawer -->
+<!-- Mobile Navigation Backdrop -->
+<div
+  id="mobile-nav-backdrop"
+  data-open="false"
+  data-lenis-prevent
+  class="lg:hidden fixed inset-0 z-50 bg-midnight/45 backdrop-blur-[2px] transition-opacity duration-250 ease-out"
+  aria-hidden="true"
+></div>
+
+<!-- Expanding Island Mobile Navigation Drawer (drops down from the header island, matching each page's island color) -->
 <div
   id="mobile-nav-drawer"
-  hidden
+  data-open="false"
+  inert
   data-lenis-prevent
-  class="lg:hidden fixed inset-x-4 top-[82px] z-50 rounded-[20px] border border-hairline bg-surface text-obsidian shadow-[0_24px_60px_-16px_rgba(15,33,48,0.35)] max-h-[calc(100dvh-110px)] overflow-y-auto"
+  class:list={[
+    'lg:hidden fixed top-[calc(0.75rem+env(safe-area-inset-top))] inset-x-3 z-[51] max-h-[calc(100svh-1.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] flex flex-col rounded-[20px] backdrop-blur-md overflow-hidden transition-[opacity,transform] duration-250 ease-out origin-top',
+    isHeroOverlay
+      ? 'bg-pine/97 ring-1 ring-fog/20 shadow-[0_24px_60px_-14px_rgba(7,30,49,0.55)] text-white'
+      : 'bg-surface/98 ring-1 ring-hairline shadow-[0_24px_60px_-14px_rgba(15,33,48,0.28)] text-obsidian',
+  ]}
 >
-  <nav class="px-5 py-5 flex flex-col gap-1" aria-label="Мобильная навигация">
-    {MAIN_NAV.map((item) =>
+  <div class="h-[64px] px-4 sm:px-6 flex items-center justify-end shrink-0">
+    <button
+      type="button"
+      data-mobile-menu-close
+      class:list={[
+        'inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-[12px] transition-colors cursor-pointer',
+        isHeroOverlay ? 'text-white hover:bg-white/10' : 'text-obsidian hover:bg-fog',
+      ]}
+      aria-label="Закрыть меню"
+    >
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-5 sm:px-6 pb-2 flex flex-col" aria-label="Мобильная навигация">
+    {navWithState.map((item) =>
       item.children ? (
-        <div class="border-b border-hairline/70 py-2">
-          <div class="text-[12px] font-medium uppercase tracking-[0.06em] text-pine px-2 py-1">
-            {item.label}
-          </div>
-          <ul class="flex flex-col">
+        <details
+          class:list={[
+            'mobile-nav-group group border-b last:border-b-0',
+            isHeroOverlay ? 'border-white/12' : 'border-hairline/60',
+          ]}
+        >
+          <summary
+            class:list={[
+              'flex items-center justify-between gap-3 py-3.5 text-[18px] leading-[1.2] font-medium tracking-[-0.02em] cursor-pointer list-none select-none',
+              isHeroOverlay ? 'text-white' : 'text-obsidian',
+            ]}
+          >
+            <span class:list={[item.isCurrent && (isHeroOverlay ? 'text-mint' : 'text-pine')]}>{item.label}</span>
+            <svg
+              class:list={[
+                'w-4 h-4 transition-transform duration-150 group-open:rotate-180 shrink-0',
+                isHeroOverlay ? 'text-mint' : 'text-pine',
+              ]}
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <ul
+            class:list={[
+              'flex flex-col gap-0.5 rounded-[14px] px-3.5 py-2 mb-3',
+              isHeroOverlay ? 'bg-white/10' : 'bg-fog',
+            ]}
+          >
             {item.children.map((sub) => (
               <li>
                 <a
                   href={sub.href}
-                  class="flex items-baseline justify-between gap-3 px-2 py-2.5 text-[16px] text-obsidian hover:bg-mist rounded-[10px]"
+                  aria-current={sub.href === normalizedPath ? 'page' : undefined}
+                  class:list={[
+                    'block py-2 px-1 text-[14.5px] leading-snug transition-colors',
+                    sub.href === normalizedPath
+                      ? isHeroOverlay
+                        ? 'text-mint font-medium'
+                        : 'text-pine font-medium'
+                      : isHeroOverlay
+                        ? 'text-fog hover:text-white'
+                        : 'text-obsidian hover:text-pine',
+                  ]}
                 >
-                  <span>{sub.label}</span>
-                  {sub.note && (
-                    <span class="text-[12px] text-sage-ink tabular-nums whitespace-nowrap">{sub.note}</span>
-                  )}
+                  {sub.label}
                 </a>
               </li>
             ))}
           </ul>
-        </div>
+        </details>
       ) : (
         <a
           href={item.href}
           aria-current={item.href === normalizedPath ? 'page' : undefined}
           class:list={[
-            'px-2 py-3 text-[16px] font-medium border-b border-hairline/70',
-            item.href === normalizedPath ? 'text-pine' : 'text-obsidian',
+            'flex items-center justify-between gap-3 py-3.5 text-[18px] leading-[1.2] font-medium tracking-[-0.02em] border-b last:border-b-0 transition-colors',
+            isHeroOverlay ? 'border-white/12' : 'border-hairline/60',
+            item.href === normalizedPath
+              ? isHeroOverlay
+                ? 'text-mint'
+                : 'text-pine'
+              : isHeroOverlay
+                ? 'text-white hover:text-mint'
+                : 'text-obsidian hover:text-pine',
           ]}
         >
-          {item.label}
+          <span>{item.label}</span>
+          <span class:list={['text-[15px] font-normal', isHeroOverlay ? 'text-mint' : 'text-pine']} aria-hidden="true">→</span>
         </a>
       )
     )}
-
-    <div class="pt-4 flex flex-col gap-3">
-      <div>
-        <a href={SITE.phoneHref} class="text-[18px] font-semibold text-obsidian tabular-nums">
-          {SITE.phoneDisplay}
-        </a>
-        <p class="text-[12px] text-sage-ink">{SITE.phoneCaption}</p>
-      </div>
-
-      <button
-        type="button"
-        data-open-callback
-        data-callback-subject="Бесплатная консультация — 15 минут"
-        data-callback-source="mobile-menu"
-        class="w-full h-12 rounded-[14px] bg-pine hover:bg-pine-hover text-surface text-[15px] font-medium transition-colors cursor-pointer"
-      >
-        Оставить заявку
-      </button>
-    </div>
   </nav>
+
+  <div class="px-5 sm:px-6 pt-3 pb-5 shrink-0">
+    <button
+      type="button"
+      data-open-callback
+      data-callback-subject="Бесплатная консультация — 15 минут"
+      data-callback-source="mobile-menu"
+      class:list={[
+        'w-full h-[50px] rounded-[14px] text-[15px] font-medium transition-colors cursor-pointer',
+        isHeroOverlay
+          ? 'bg-mint hover:bg-mint/90 text-obsidian'
+          : 'bg-pine hover:bg-obsidian text-surface',
+      ]}
+    >
+      Оставить заявку
+    </button>
+  </div>
 </div>
 
 <style>
@@ -416,6 +497,30 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
   #floating-header[data-visible="true"] {
     opacity: 1;
     transform: translateY(0);
+  }
+  #mobile-nav-backdrop[data-open="false"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #mobile-nav-backdrop[data-open="true"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #mobile-nav-drawer[data-open="false"] {
+    opacity: 0;
+    transform: translateY(-10px) scaleY(0.95);
+    pointer-events: none;
+  }
+  #mobile-nav-drawer[data-open="true"] {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+    pointer-events: auto;
+  }
+  .mobile-nav-group summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-nav-group[open] > ul {
+    animation: kovchegSoftFade 160ms ease-out;
   }
 </style>
 
@@ -463,30 +568,49 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
   });
 
   const mobileToggles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mobile-menu-toggle]'));
+  const mobileCloseBtn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-close]');
   const mobileDrawer = document.getElementById('mobile-nav-drawer');
+  const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
 
   const setDrawerOpen = (open: boolean) => {
     if (!mobileDrawer) return;
-    mobileDrawer.hidden = !open;
-    mobileToggles.forEach((b) => b.setAttribute('aria-expanded', String(open)));
+    mobileDrawer.dataset.open = String(open);
+    if (mobileBackdrop) mobileBackdrop.dataset.open = String(open);
+    if (open) mobileDrawer.removeAttribute('inert');
+    else mobileDrawer.setAttribute('inert', '');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    mobileToggles.forEach((b) => {
+      b.setAttribute('aria-expanded', String(open));
+      b.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    });
     window.dispatchEvent(new CustomEvent('kovcheg:ui-overlay'));
   };
 
   mobileToggles.forEach((btn) => {
     btn.addEventListener('click', () => {
       if (!mobileDrawer) return;
-      setDrawerOpen(Boolean(mobileDrawer.hidden));
+      setDrawerOpen(mobileDrawer.dataset.open !== 'true');
     });
   });
 
-  mobileDrawer?.querySelectorAll('a, button').forEach((el) => {
+  mobileCloseBtn?.addEventListener('click', () => setDrawerOpen(false));
+  mobileBackdrop?.addEventListener('click', () => setDrawerOpen(false));
+
+  mobileDrawer?.querySelectorAll('a, button:not([data-mobile-menu-close])').forEach((el) => {
     el.addEventListener('click', () => setDrawerOpen(false));
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeAllDropdowns();
-      if (mobileDrawer && !mobileDrawer.hidden) setDrawerOpen(false);
+      if (mobileDrawer && mobileDrawer.dataset.open === 'true') setDrawerOpen(false);
+    }
+  });
+
+  const desktopMedia = window.matchMedia('(min-width: 1024px)');
+  desktopMedia.addEventListener('change', (e) => {
+    if (e.matches && mobileDrawer?.dataset.open === 'true') {
+      setDrawerOpen(false);
     }
   });
 
@@ -495,15 +619,19 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
   const homeHero = document.getElementById('home-hero');
 
   if (floatingHeader && homeHero) {
+    let prevShow: boolean | null = null;
     const syncFloatingHeader = () => {
       const threshold = Math.max(homeHero.offsetHeight - 90, 260);
       const show = window.scrollY >= threshold;
+      if (prevShow !== null && show !== prevShow) {
+        closeAllDropdowns();
+      }
+      prevShow = show;
       floatingHeader.dataset.visible = String(show);
       if (show) {
         floatingHeader.removeAttribute('inert');
       } else {
         floatingHeader.setAttribute('inert', '');
-        closeAllDropdowns();
       }
     };
 

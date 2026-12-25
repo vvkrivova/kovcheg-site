@@ -1,4 +1,5 @@
 ---
+import LeadSuccessView from './LeadSuccessView.astro';
 import { SITE } from '../data/site';
 
 interface Props {
@@ -11,9 +12,9 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
 
 <section id="contact-form" class="obsidian-atmosphere text-surface py-14 md:py-18 scroll-mt-20">
   <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-    <div class:list={['grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12', formOnly ? 'lg:items-center' : 'lg:items-stretch']}>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 lg:items-center">
       <!-- Left info column -->
-      <div class:list={['lg:col-span-5', formOnly ? 'space-y-6' : 'flex flex-col justify-between gap-6']}>
+      <div class="lg:col-span-5 space-y-6">
         <div class="space-y-6">
           <div class="space-y-3">
             <h2 class="type-h2 text-surface">Расскажите о своей ситуации</h2>
@@ -32,7 +33,7 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
             </ul>
           ) : (
             <>
-              <div>
+              <div class="hidden lg:block">
                 <a
                   href={SITE.phoneHref}
                   class="inline-block text-[28px] font-medium text-surface tabular-nums tracking-[-0.02em] hover:text-mint transition-colors"
@@ -41,7 +42,7 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
                 </a>
               </div>
 
-              <div class="pt-5 border-t border-surface/25 text-[14px] text-fog space-y-2 leading-relaxed">
+              <div class="hidden lg:block pt-5 border-t border-surface/25 text-[14px] text-fog space-y-2 leading-relaxed">
                 <p class="text-surface font-medium">{SITE.address}</p>
                 <p>
                   Телефон: <span class="text-surface font-medium">круглосуточно</span> · Клиника:{' '}
@@ -57,30 +58,10 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
             </>
           )}
         </div>
-
-        {!formOnly && (
-          <a
-            href={SITE.yandexMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group rounded-[14px] border border-surface/30 hover:border-mint bg-obsidian/35 hover:bg-obsidian/55 p-4 h-[116px] flex flex-col justify-between transition-colors"
-          >
-            <span class="flex items-center justify-between gap-3 text-[12px] text-fog">
-              <span class="tabular-nums">Яндекс Карты · {SITE.yandexRating}</span>
-              <span class="text-[13px] font-medium text-mint group-hover:text-surface transition-colors">
-                Открыть маршрут ↗
-              </span>
-            </span>
-            <span class="flex items-baseline justify-between gap-3 text-[14px]">
-              <span class="text-surface font-medium">{SITE.address}</span>
-              <span class="text-[12px] text-fog shrink-0">м. Спортивная</span>
-            </span>
-          </a>
-        )}
       </div>
 
-      <!-- Right callback form card (phone-first + safe window + 0px feedback slot) -->
-      <div class="lg:col-span-7 bg-surface text-obsidian rounded-[22px] p-6 md:p-8 border border-hairline">
+      <!-- Right callback form card (phone-first + safe window + in-place confirmation) -->
+      <div data-lead-card class="lg:col-span-7 bg-surface text-obsidian rounded-[22px] p-6 md:p-8 border border-hairline">
         <form class="kovcheg-lead-form space-y-4" data-source-page={sourcePage} novalidate>
           <div>
             <label for="contact-phone" class="block text-[14px] font-medium text-obsidian mb-1.5">
@@ -96,28 +77,28 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
               enterkeyhint="send"
               required
               placeholder="+7 (917) 000-00-00"
-              class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[15px] text-obsidian tabular-nums placeholder:text-sage-ink/70 focus:border-pine"
+              class="w-full h-12 px-4 rounded-[12px] bg-fog/55 border border-hairline text-[16px] md:text-[15px] text-obsidian tabular-nums placeholder:text-sage-ink/70 focus:border-pine"
             />
             <div class="phone-feedback-slot">
               <p class="text-[12px] text-sage-ink leading-relaxed" data-channel-hint>
                 Позвоним с {SITE.phoneDisplay} — отвечает специалист клиники, не колл-центр.
               </p>
-              <p class="text-[12px] font-medium text-[#9B2C2C] leading-relaxed" data-phone-err role="alert" hidden></p>
+              <p class="text-[12px] font-medium text-error leading-relaxed" data-phone-err role="alert" hidden></p>
             </div>
           </div>
 
           <fieldset>
             <legend class="text-[13px] font-medium text-sage-ink mb-2">Как удобнее связаться</legend>
             <div class="grid grid-cols-3 gap-2">
-              <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+              <label class="flex items-center justify-center h-11 px-1.5 sm:px-2 rounded-[12px] border border-hairline bg-fog/55 text-[13px] sm:text-[14px] font-medium text-obsidian whitespace-nowrap cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
                 <input type="radio" name="channel" value="call" checked class="sr-only" />
                 <span>Позвонить</span>
               </label>
-              <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+              <label class="flex items-center justify-center h-11 px-1.5 sm:px-2 rounded-[12px] border border-hairline bg-fog/55 text-[13px] sm:text-[14px] font-medium text-obsidian whitespace-nowrap cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
                 <input type="radio" name="channel" value="telegram" class="sr-only" />
                 <span>Telegram</span>
               </label>
-              <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+              <label class="flex items-center justify-center h-11 px-1.5 sm:px-2 rounded-[12px] border border-hairline bg-fog/55 text-[13px] sm:text-[14px] font-medium text-obsidian whitespace-nowrap cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
                 <input type="radio" name="channel" value="whatsapp" class="sr-only" />
                 <span>WhatsApp</span>
               </label>
@@ -127,15 +108,15 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
           <fieldset>
             <legend class="text-[13px] font-medium text-sage-ink mb-2">Когда безопасно ответить</legend>
             <div class="grid grid-cols-3 gap-2">
-              <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[13px] sm:text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+              <label class="flex items-center justify-center h-11 px-1.5 sm:px-2 rounded-[12px] border border-hairline bg-fog/55 text-[12.5px] sm:text-[14px] font-medium text-obsidian whitespace-nowrap cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
                 <input type="radio" name="safeWindow" value="now" checked class="sr-only" />
                 <span>Сейчас</span>
               </label>
-              <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[13px] sm:text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+              <label class="flex items-center justify-center h-11 px-1.5 sm:px-2 rounded-[12px] border border-hairline bg-fog/55 text-[12.5px] sm:text-[14px] font-medium text-obsidian whitespace-nowrap cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
                 <input type="radio" name="safeWindow" value="morning" class="sr-only" />
                 <span>После 9:00</span>
               </label>
-              <label class="flex items-center justify-center h-11 px-2 rounded-[12px] border border-hairline bg-mist text-[13px] sm:text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+              <label class="flex items-center justify-center h-11 px-1.5 sm:px-2 rounded-[12px] border border-hairline bg-fog/55 text-[12.5px] sm:text-[14px] font-medium text-obsidian whitespace-nowrap cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
                 <input type="radio" name="safeWindow" value="text-only" class="sr-only" />
                 <span>Только текст</span>
               </label>
@@ -146,11 +127,11 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
             <fieldset>
               <legend class="text-[13px] font-medium text-sage-ink mb-2">Кто обращается</legend>
               <div class="grid grid-cols-2 gap-2">
-                <label class="flex items-center justify-center h-12 px-3 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+                <label class="flex items-center justify-center h-12 px-3 rounded-[12px] border border-hairline bg-fog/55 text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
                   <input type="radio" name="audience" value="relative" checked class="sr-only" />
                   <span>О близком</span>
                 </label>
-                <label class="flex items-center justify-center h-12 px-3 rounded-[12px] border border-hairline bg-mist text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
+                <label class="flex items-center justify-center h-12 px-3 rounded-[12px] border border-hairline bg-fog/55 text-[14px] font-medium text-obsidian cursor-pointer transition-colors has-[:checked]:bg-pine has-[:checked]:border-pine has-[:checked]:text-surface">
                   <input type="radio" name="audience" value="self" class="sr-only" />
                   <span>О себе</span>
                 </label>
@@ -167,7 +148,7 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
                 type="text"
                 autocomplete="name"
                 placeholder="Имя или оставьте пустым"
-                class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[14px] text-obsidian placeholder:text-sage-ink/70 focus:border-pine"
+                class="w-full h-12 px-4 rounded-[12px] bg-fog/55 border border-hairline text-[16px] md:text-[14px] text-obsidian placeholder:text-sage-ink/70 focus:border-pine"
               />
             </div>
           </div>
@@ -188,7 +169,7 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
               </a>
             </p>
             <div class="consent-feedback-slot">
-              <p class="text-[12px] font-medium text-[#9B2C2C]" data-consent-err role="alert" hidden></p>
+              <p class="text-[12px] font-medium text-error" data-consent-err role="alert" hidden></p>
             </div>
           </div>
 
@@ -196,26 +177,52 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
 
           <button
             type="submit"
-            class="inline-flex items-center justify-center h-12 px-7 rounded-[14px] bg-obsidian hover:bg-obsidian-hover text-surface text-[15px] font-medium transition-colors cursor-pointer"
+            class="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[15px] font-medium transition-colors cursor-pointer"
           >
             Оставить заявку
           </button>
         </form>
+
+        <LeadSuccessView class="py-1 sm:py-2" />
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  import { submitLead, CHANNEL_HINTS, type ContactChannel, type SafeWindow } from '../lib/lead';
+  import {
+    submitLead,
+    formatLeadConfirmation,
+    CHANNEL_HINTS,
+    type ContactChannel,
+    type SafeWindow,
+  } from '../lib/lead';
 
   document.querySelectorAll<HTMLFormElement>('.kovcheg-lead-form').forEach((form) => {
+    const card = form.closest<HTMLElement>('[data-lead-card]');
+    const successBox = card?.querySelector<HTMLElement>('[data-inline-success]');
+    const successLine1 = successBox?.querySelector<HTMLElement>('[data-success-line1]');
+    const successLine2 = successBox?.querySelector<HTMLElement>('[data-success-line2]');
+    const successPhone = successBox?.querySelector<HTMLElement>('[data-success-phone]');
+    const successMeta = successBox?.querySelector<HTMLElement>('[data-success-meta]');
+    const successCloseBtn = successBox?.querySelector<HTMLButtonElement>('[data-success-close]');
+    const successEditBtn = successBox?.querySelector<HTMLButtonElement>('[data-success-edit]');
+
     const statusBox = form.querySelector<HTMLElement>('.lead-status');
     const phoneInput = form.querySelector<HTMLInputElement>('input[name="phone"]');
+    const nameInput = form.querySelector<HTMLInputElement>('input[name="name"]');
     const consentInput = form.querySelector<HTMLInputElement>('input[name="consent"]');
     const phoneHint = form.querySelector<HTMLElement>('[data-channel-hint]');
     const phoneErr = form.querySelector<HTMLElement>('[data-phone-err]');
     const consentErr = form.querySelector<HTMLElement>('[data-consent-err]');
+
+    let lastSubmission: {
+      phone: string;
+      channel: ContactChannel;
+      safeWindow: SafeWindow;
+      audience: 'relative' | 'self';
+      name: string;
+    } | null = null;
 
     const syncHint = (animate = false) => {
       if (!phoneHint) return;
@@ -246,6 +253,44 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
       }
     });
 
+    successCloseBtn?.addEventListener('click', () => {
+      if (!successBox) return;
+      lastSubmission = null;
+      successBox.hidden = true;
+      successBox.style.minHeight = '';
+      form.hidden = false;
+      form.classList.remove('kovcheg-fade-in');
+      void form.offsetWidth;
+      form.classList.add('kovcheg-fade-in');
+    });
+
+    successEditBtn?.addEventListener('click', () => {
+      if (!successBox) return;
+      successBox.hidden = true;
+      successBox.style.minHeight = '';
+      form.hidden = false;
+      form.classList.remove('kovcheg-fade-in');
+      void form.offsetWidth;
+      form.classList.add('kovcheg-fade-in');
+
+      if (lastSubmission) {
+        if (phoneInput) phoneInput.value = lastSubmission.phone;
+        if (nameInput) nameInput.value = lastSubmission.name;
+        const chRadio = form.querySelector<HTMLInputElement>(`input[name="channel"][value="${lastSubmission.channel}"]`);
+        if (chRadio) chRadio.checked = true;
+        const swRadio = form.querySelector<HTMLInputElement>(`input[name="safeWindow"][value="${lastSubmission.safeWindow}"]`);
+        if (swRadio) swRadio.checked = true;
+        const audRadio = form.querySelector<HTMLInputElement>(`input[name="audience"][value="${lastSubmission.audience}"]`);
+        if (audRadio) audRadio.checked = true;
+        if (consentInput) consentInput.checked = true;
+        syncHint();
+      }
+      if (phoneInput) {
+        phoneInput.focus();
+        phoneInput.select();
+      }
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (phoneErr) phoneErr.hidden = true;
@@ -254,13 +299,15 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
 
       const fd = new FormData(form);
       const submittedPhone = String(fd.get('phone') || '').trim();
+      const submittedName = String(fd.get('name') || '').trim();
       const channel = (fd.get('channel') as ContactChannel) || 'call';
       const safeWindow = (fd.get('safeWindow') as SafeWindow) || 'now';
+      const audience = (fd.get('audience') as 'relative' | 'self') || 'relative';
       const res = await submitLead({
-        audience: (fd.get('audience') as 'relative' | 'self') || 'relative',
+        audience,
         channel,
         safeWindow,
-        name: String(fd.get('name') || '').trim(),
+        name: submittedName,
         phone: submittedPhone,
         subject: form.dataset.subject || 'Заявка с контактного блока',
         sourcePage: form.dataset.sourcePage || window.location.pathname,
@@ -287,18 +334,32 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
       }
 
       if (statusBox) statusBox.classList.add('hidden');
+      lastSubmission = {
+        phone: submittedPhone,
+        channel,
+        safeWindow,
+        audience,
+        name: submittedName,
+      };
       form.reset();
       syncHint();
-      window.dispatchEvent(
-        new CustomEvent('kovcheg:lead-submitted', {
-          detail: {
-            phone: submittedPhone,
-            channel,
-            safeWindow,
-            returnPhoneEl: phoneInput,
-          },
-        })
-      );
+
+      if (successBox) {
+        const formHeight = form.offsetHeight;
+        const copy = formatLeadConfirmation({ channel, safeWindow });
+        if (successLine1) successLine1.textContent = copy.line1;
+        if (successLine2) successLine2.textContent = copy.line2;
+        if (successPhone) successPhone.textContent = submittedPhone;
+        if (successMeta) successMeta.textContent = copy.meta;
+
+        successBox.style.minHeight = formHeight > 0 ? `${formHeight}px` : '';
+        form.hidden = true;
+        successBox.hidden = false;
+        successBox.classList.remove('kovcheg-fade-in');
+        void successBox.offsetWidth;
+        successBox.classList.add('kovcheg-fade-in');
+        successBox.focus({ preventScroll: true });
+      }
     });
   });
 </script>

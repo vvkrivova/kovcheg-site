@@ -19,8 +19,7 @@ export function formatRuPhone(raw: string): string {
 
   let out = '+7';
   if (rest.length > 0) out += ' (' + rest.slice(0, 3);
-  if (rest.length >= 3) out += ')';
-  if (rest.length > 3) out += ' ' + rest.slice(3, 6);
+  if (rest.length > 3) out += ') ' + rest.slice(3, 6);
   if (rest.length > 6) out += '-' + rest.slice(6, 8);
   if (rest.length > 8) out += '-' + rest.slice(8, 10);
   return out;

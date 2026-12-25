@@ -8,7 +8,7 @@ interface Props {
 const { title, subtitle, subtitleNoWrap = false } = Astro.props;
 ---
 
-<section class="bg-fog border-b border-hairline pt-[96px] pb-9 md:pt-[112px] md:pb-11">
+<section class="bg-fog border-b border-hairline pt-[calc(96px+env(safe-area-inset-top))] pb-9 md:pt-[112px] md:pb-11">
   <div class="max-w-[1320px] mx-auto px-5 md:px-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       <div class:list={[Astro.slots.has('aside') ? 'lg:col-span-8' : 'lg:col-span-10']}>

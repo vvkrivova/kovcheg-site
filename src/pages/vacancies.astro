@@ -67,14 +67,14 @@ const reserveRoles = [
           <h2 class="text-[24px] md:text-[28px] leading-[1.18] font-medium tracking-[-0.02em] text-surface">
             Хотите работать в «Ковчеге»?
           </h2>
-          <p class="mt-2.5 text-[15px] text-[#EFF8FB] leading-relaxed max-w-[620px]">
+          <p class="mt-2.5 text-[15px] text-surface/95 leading-relaxed max-w-[620px]">
             Отправьте резюме и пару слов о вашем опыте на электронную почту центра — мы рассмотрим его и свяжемся при открытии вакансии.
           </p>
 
           <div class="mt-5 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${SITE.email}?subject=Резюме%20в%20МРЦ%20Ковчег`}
-              class="text-[18px] md:text-[20px] font-medium text-mint hover:text-surface underline underline-offset-4 transition-colors break-words"
+              class="text-[18px] md:text-[20px] font-medium text-surface hover:text-mint underline underline-offset-4 transition-colors break-words"
             >
               {SITE.email.split('@')[0]}<wbr />@{SITE.email.split('@')[1]}
             </a>
@@ -82,7 +82,7 @@ const reserveRoles = [
               type="button"
               id="copy-vacancies-email"
               data-copy-email={SITE.email}
-              class="inline-flex items-center justify-center h-9 px-3.5 rounded-[10px] bg-surface/12 hover:bg-surface/20 border border-surface/25 text-[13px] font-medium text-surface transition-colors cursor-pointer"
+              class="inline-flex items-center justify-center h-9 px-3.5 rounded-[10px] bg-obsidian/35 hover:bg-obsidian/50 border border-surface/25 text-[13px] font-medium text-surface transition-colors cursor-pointer"
             >
               Скопировать
             </button>
@@ -92,7 +92,7 @@ const reserveRoles = [
         <div class="lg:col-span-4 lg:flex lg:justify-end">
           <a
             href={`mailto:${SITE.email}?subject=Резюме%20в%20МРЦ%20Ковчег`}
-            class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-[14px] bg-mint hover:bg-mint-hover text-obsidian text-[15px] font-medium transition-colors"
+            class="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 rounded-[14px] bg-mint hover:bg-mint/90 text-obsidian text-[15px] font-medium transition-colors"
           >
             Написать на почту
           </a>
@@ -103,6 +103,8 @@ const reserveRoles = [
 </BaseLayout>
 
 <script>
+  import { copyToClipboard } from '../lib/clipboard';
+
   const btn = document.getElementById('copy-vacancies-email');
   if (btn) {
     const initial = btn.textContent?.trim() || 'Скопировать';
@@ -110,12 +112,8 @@ const reserveRoles = [
     let timer: number | undefined;
     btn.addEventListener('click', async () => {
       if (!email) return;
-      try {
-        await navigator.clipboard.writeText(email);
-      } catch {
-        // Clipboard permission unavailable
-      }
-      btn.textContent = 'Скопировано';
+      const copied = await copyToClipboard(email);
+      btn.textContent = copied ? 'Скопировано' : 'Не удалось скопировать';
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         btn.textContent = initial;

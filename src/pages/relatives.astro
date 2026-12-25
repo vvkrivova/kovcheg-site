@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import FaqAccordion from '../components/FaqAccordion.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 
 const actionSteps = [
@@ -53,24 +52,6 @@ const familyServices = [
     subject: 'Подготовка семьи к разговору о лечении (интервенция)',
   },
 ];
-
-const relativesFaq = [
-  {
-    question: 'Можно прийти, если он не хочет лечиться?',
-    answer:
-      'Да. Консультация для близких проходит без него. Начать можно с бесплатного разговора по телефону: 15 минут, и психолог подскажет, с чего начать, даже если он пока не готов.',
-  },
-  {
-    question: 'На какой день запоя лучше обращаться за помощью?',
-    answer:
-      'Обратиться можно в любой день, но чем раньше вы это сделаете, тем меньше пострадает здоровье близкого. Большая ошибка — ждать, пока алкоголик сам перестанет пить. Самостоятельный отказ от алкоголя сопряжён с высокими рисками инфарктов, инсультов, желудочных кровотечений и прочих опасных осложнений. Выводя человека из запоя, специалисты не просто «приводят его в чувство», а зачастую спасают ему жизнь.',
-  },
-  {
-    question: 'Что делать, если он уже кодировался и сорвался?',
-    answer:
-      'Срыв после кодировки — частая ситуация, с ней к нам приходят регулярно. Запрет держит, только пока действует, а причина зависимости остаётся. Мы не кодируем, а работаем с причиной: начните с бесплатного разговора по телефону, чтобы разобрать ситуацию и подобрать формат лечения.',
-  },
-];
 ---
 
 <BaseLayout
@@ -118,7 +99,7 @@ const relativesFaq = [
             <button
               type="button"
               id="copy-relatives-steps"
-              class="inline-flex items-center justify-center gap-2 w-full min-h-[48px] px-5 rounded-[14px] bg-surface border border-hairline hover:border-pine hover:bg-mist text-obsidian text-[14px] font-medium transition-colors cursor-pointer"
+              class="inline-flex items-center justify-center gap-2 w-full min-h-[48px] px-5 rounded-[14px] bg-surface border border-hairline hover:border-pine hover:bg-fog/60 text-obsidian text-[14px] font-medium transition-colors cursor-pointer"
             >
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <rect x="5" y="5" width="9" height="9" rx="2" />
@@ -133,7 +114,7 @@ const relativesFaq = [
               data-callback-subject="Консультация для близких (без пациента)"
               data-callback-source="relatives-toolkit"
               data-callback-audience="relative"
-              class="inline-flex items-center justify-center w-full min-h-[48px] px-5 rounded-[14px] bg-obsidian hover:bg-obsidian-hover text-surface text-[14px] font-medium transition-colors cursor-pointer"
+              class="inline-flex items-center justify-center w-full min-h-[48px] px-5 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[14px] font-medium transition-colors cursor-pointer"
             >
               Записаться без него
             </button>
@@ -153,7 +134,7 @@ const relativesFaq = [
               data-open-memo
               data-memo-subject="Памятка для близких в Telegram"
               data-memo-source="relatives-memo"
-              class="inline-flex items-center justify-center w-full min-h-[48px] px-5 rounded-[14px] bg-mint hover:bg-mint-hover text-obsidian text-[14px] font-medium transition-colors cursor-pointer"
+              class="inline-flex items-center justify-center w-full min-h-[48px] px-5 rounded-[14px] bg-mint hover:bg-mint/90 text-obsidian text-[14px] font-medium transition-colors cursor-pointer"
             >
               Получить памятку
             </button>
@@ -163,30 +144,33 @@ const relativesFaq = [
     </div>
   </section>
 
-  <!-- Помощь близким в «Ковчеге» (контрастный тёмный блок в ритме курса на Главной) -->
-  <section class="bg-obsidian text-surface py-14 md:py-18" aria-labelledby="family-services-heading">
+  <!-- Помощь близким в «Ковчеге» (контрастный тёмный блок: свайп-карусель на мобильном, сетка 2×2 на десктопе) -->
+  <section class="bg-obsidian text-surface py-14 md:py-18 overflow-x-clip" aria-labelledby="family-services-heading">
     <div class="max-w-[1320px] mx-auto px-5 md:px-10">
       <h2 id="family-services-heading" class="type-h2 text-surface">
         Помощь близким в «Ковчеге»
       </h2>
 
-      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div
+        id="family-services-track"
+        class="family-services-track mt-7 md:mt-8 flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-2 md:gap-5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible items-stretch"
+      >
         {familyServices.map((srv) => (
-          <article class="rounded-[18px] bg-surface/[0.06] border border-surface/15 p-7 md:p-8 flex flex-col justify-between gap-7">
+          <article class="shrink-0 w-[82%] sm:w-[66%] md:w-auto snap-center first:snap-start last:snap-end rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-8 flex flex-col justify-between gap-6 md:gap-7">
             <div>
-              <h3 class="text-[20px] font-medium text-surface leading-snug">{srv.title}</h3>
-              <p class="text-[15px] text-sage mt-2.5 leading-relaxed">{srv.text}</p>
+              <h3 class="text-[19px] md:text-[20px] font-medium text-surface leading-snug">{srv.title}</h3>
+              <p class="text-[14.5px] md:text-[15px] text-fog mt-2.5 leading-relaxed">{srv.text}</p>
             </div>
 
             <footer class="pt-5 border-t border-surface/15 flex flex-wrap items-baseline justify-between gap-4">
-              <span class="text-[16px] font-medium text-mint tabular-nums">{srv.price}</span>
+              <span class="text-[15.5px] md:text-[16px] font-medium text-mint tabular-nums">{srv.price}</span>
               <button
                 type="button"
                 data-open-callback
                 data-callback-subject={srv.subject}
                 data-callback-source="relatives-services"
                 data-callback-audience="relative"
-                class="text-[14px] font-medium text-surface hover:text-mint transition-colors cursor-pointer"
+                class="inline-flex items-center min-h-[38px] py-1.5 -my-1.5 text-[14px] font-medium text-surface hover:text-mint transition-colors cursor-pointer"
               >
                 Записаться →
               </button>
@@ -194,26 +178,24 @@ const relativesFaq = [
           </article>
         ))}
       </div>
-    </div>
-  </section>
 
-  <!-- Вопросы и ответы -->
-  <section class="bg-surface py-14 md:py-18" aria-labelledby="relatives-faq-heading">
-    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-      <div class="lg:col-span-4">
-        <h2 id="relatives-faq-heading" class="type-h2 text-obsidian">
-          Вопросы и ответы
-        </h2>
-        <a
-          href="/faq"
-          class="inline-block mt-4 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
-        >
-          Все вопросы →
-        </a>
-      </div>
-
-      <div class="lg:col-span-8">
-        <FaqAccordion items={relativesFaq} />
+      <div
+        id="family-services-dots"
+        class="flex md:hidden items-center justify-center gap-0 mt-3"
+        aria-label="Навигация по карточкам помощи близким"
+      >
+        {familyServices.map((srv, i) => (
+          <button
+            type="button"
+            data-family-dot={i}
+            aria-label={srv.title}
+            aria-current={i === 0 ? 'true' : undefined}
+            class:list={[
+              'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
+              i === 0 ? 'w-6 bg-mint' : 'w-2 bg-surface/25',
+            ]}
+          />
+        ))}
       </div>
     </div>
   </section>
@@ -221,7 +203,19 @@ const relativesFaq = [
   <ContactBlock sourcePage="/relatives" />
 </BaseLayout>
 
+<style>
+  .family-services-track {
+    scrollbar-width: none;
+  }
+  .family-services-track::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
 <script>
+  import { copyToClipboard } from '../lib/clipboard';
+  import { initMobileCarousel } from '../lib/carousel';
+
   const copyBtn = document.getElementById('copy-relatives-steps');
   if (copyBtn) {
     const labelEl = copyBtn.querySelector<HTMLElement>('[data-copy-label]');
@@ -239,13 +233,13 @@ const relativesFaq = [
     ].join('\n\n');
 
     copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(stepsText);
-      } catch {
-        // Clipboard permission unavailable — still keep UI predictable
+      const copied = await copyToClipboard(stepsText);
+      if (copied) {
+        copyBtn.classList.add('!bg-pine', '!border-pine', '!text-surface');
+        if (labelEl) labelEl.textContent = '5 шагов скопированы';
+      } else if (labelEl) {
+        labelEl.textContent = 'Не удалось скопировать';
       }
-      copyBtn.classList.add('!bg-pine', '!border-pine', '!text-surface');
-      if (labelEl) labelEl.textContent = '5 шагов скопированы';
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         copyBtn.classList.remove('!bg-pine', '!border-pine', '!text-surface');
@@ -253,4 +247,11 @@ const relativesFaq = [
       }, 2000);
     });
   }
+
+  initMobileCarousel({
+    trackId: 'family-services-track',
+    dotSelector: '[data-family-dot]',
+    activeClass: 'bg-mint',
+    inactiveClass: 'bg-surface/25',
+  });
 </script>

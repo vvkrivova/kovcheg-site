@@ -1,9 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import FaqAccordion from '../components/FaqAccordion.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import PhotoLightbox from '../components/PhotoLightbox.astro';
 import { SITE } from '../data/site';
+
+const detoxPhotos = [
+  {
+    src: '/images/clinic/medical-check.jpg',
+    title: 'Осмотр и измерение давления на приёме',
+    alt: 'Первичный медицинский осмотр пациента и измерение давления в МРЦ «Ковчег»',
+  },
+  {
+    src: '/images/clinic/procedure-room.jpg',
+    title: 'Процедурный кабинет и медицинский пост',
+    alt: 'Процедурный кабинет МРЦ «Ковчег» с медицинским оборудованием и тонометром',
+  },
+  {
+    src: '/images/clinic/ward-lux.jpg',
+    title: 'Одноместная палата стационара',
+    alt: 'Комфортная одноместная палата стационара МРЦ «Ковчег»',
+  },
+  {
+    src: '/images/clinic/clinic-reception.jpg',
+    title: 'Медицинское отделение и кабинет приёма врача',
+    alt: 'Вход в медицинское отделение и кабинет приёма врача МРЦ «Ковчег»',
+  },
+];
 
 const steps = [
   {
@@ -46,24 +69,6 @@ const signs = [
   'пьёт, но почти не ест;',
   'не может уснуть без алкоголя.',
 ];
-
-const detoxQuestions = [
-  {
-    question: 'Амбулаторно или в стационаре?',
-    answer:
-      'Лечение в обоих случаях одинаковое. В стационаре человек находится под круглосуточным наблюдением, поэтому мы рекомендуем его при риске осложнений или если человек живёт один.',
-  },
-  {
-    question: 'Выезжаете на дом?',
-    answer:
-      'Мы не выезжаем на дом. Дома врач психиатр-нарколог может поставить только одну капельницу, а в центре мы наблюдаем за состоянием человека и при необходимости меняем лечение.',
-  },
-  {
-    question: 'Когда обращаться?',
-    answer:
-      'Лучше обратиться как можно раньше — так меньше вреда для здоровья. Резко прекращать пить самостоятельно опасно: это может привести к инфаркту, инсульту или кровотечению.',
-  },
-];
 ---
 
 <BaseLayout
@@ -77,15 +82,15 @@ const detoxQuestions = [
   />
 
   <!-- На дом не выезжаем + Как проходит + Фото палат -->
-  <section class="bg-surface py-14 md:py-18">
-    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-14">
-      <!-- Бирюзовая карточка безопасности -->
-      <div class="polar-hero text-surface rounded-[22px] p-7 md:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+  <section class="bg-surface py-11 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-10 md:space-y-14">
+      <!-- Карточка безопасности -->
+      <div class="bg-obsidian text-surface rounded-[22px] p-6 md:p-9 grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-6 items-center">
         <div class="lg:col-span-8">
-          <h2 class="text-[22px] md:text-[26px] leading-[1.2] font-medium tracking-[-0.02em] text-surface">
+          <h2 class="text-[21px] md:text-[26px] leading-[1.2] font-medium tracking-[-0.02em] text-surface">
             На дом не выезжаем — помогаем в клинике
           </h2>
-          <p class="mt-2.5 text-[15px] text-[#EFF8FB] leading-relaxed max-w-[680px]">
+          <p class="mt-2.5 text-[14.5px] md:text-[15px] text-fog leading-relaxed max-w-[680px]">
             Дома врач может поставить только одну капельницу. В центре проводим ЭКГ, анализы крови и наблюдаем за состоянием, корректируя лечение до полной стабилизации.
           </p>
         </div>
@@ -93,41 +98,79 @@ const detoxQuestions = [
         <div class="lg:col-span-4 lg:flex lg:justify-end">
           <a
             href={SITE.phoneHref}
-            class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-[14px] bg-mint hover:bg-mint-hover text-obsidian text-[15px] font-medium transition-colors whitespace-nowrap"
+            class="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 rounded-[14px] bg-mint hover:bg-mint/90 text-obsidian text-[15px] font-medium transition-colors whitespace-nowrap"
           >
             Позвонить нам
           </a>
         </div>
       </div>
 
-      <!-- Как проходит -->
+      <!-- Как проходит (центрированная свайп-карусель на мобильном) -->
       <div>
-        <h2 class="type-h2 text-obsidian mb-8">Как проходит</h2>
+        <h2 class="type-h2 text-obsidian mb-6 md:mb-8">Как проходит</h2>
 
-        <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <ol
+          id="detox-steps-track"
+          class="detox-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible items-stretch"
+        >
           {steps.map((st) => (
-            <li class="bg-mist border border-hairline rounded-[18px] p-6 md:p-7 flex flex-col justify-start">
+            <li class="shrink-0 w-[80%] sm:w-[64%] md:w-auto snap-center first:snap-start last:snap-end bg-fog/55 border border-hairline rounded-[18px] p-6 md:p-7 flex flex-col justify-start">
               <span class="text-[14px] font-medium text-pine tabular-nums">{st.num}</span>
               <h3 class="text-[19px] font-medium text-obsidian mt-2.5">{st.title}</h3>
               <p class="text-[14px] text-sage-ink mt-2.5 leading-relaxed">{st.text}</p>
             </li>
           ))}
         </ol>
+
+        <div
+          id="detox-steps-dots"
+          class="flex md:hidden items-center justify-center gap-0 mt-2.5"
+          aria-label="Навигация по этапам вывода из запоя"
+        >
+          {steps.map((st, i) => (
+            <button
+              type="button"
+              data-detox-step-dot={i}
+              aria-label={`${st.num} ${st.title}`}
+              aria-current={i === 0 ? 'true' : undefined}
+              class:list={[
+                'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
+                i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/25',
+              ]}
+            />
+          ))}
+        </div>
       </div>
 
-      <!-- Фото палат -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {[1, 2, 3, 4].map(() => (
-          <div class="photo-slot aspect-[4/3] rounded-[16px]">
-            <span>фото</span>
-          </div>
-        ))}
+      <!-- Фото клиники и палат (2×2 на мобильном, 4 в ряд на десктопе + просмотр крупно) -->
+      <div class="space-y-3" data-photo-gallery>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {detoxPhotos.map((photo) => (
+            <button
+              type="button"
+              data-gallery-open
+              data-gallery-title={photo.title}
+              class="group relative block w-full aspect-[4/3] overflow-hidden rounded-[14px] md:rounded-[16px] border border-hairline hover:border-pine bg-fog/55 transition-colors cursor-pointer"
+            >
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+              />
+            </button>
+          ))}
+        </div>
+        <p class="text-[13.5px] md:text-[14px] text-sage-ink">
+          Медицинское отделение и палаты стационара в Ветлужском переулке, 3. Нажмите на фото, чтобы открыть крупно.
+        </p>
       </div>
     </div>
   </section>
 
   <!-- Стоимость (тёмная контрастная секция) -->
-  <section id="detox-prices" class="bg-obsidian text-surface py-14 md:py-18 scroll-mt-24" aria-labelledby="detox-prices-heading">
+  <section id="detox-prices" class="bg-obsidian text-surface py-12 md:py-18 scroll-mt-24" aria-labelledby="detox-prices-heading">
     <div class="max-w-[1320px] mx-auto px-5 md:px-10">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
         <h2 id="detox-prices-heading" class="type-h2 text-surface">Стоимость</h2>
@@ -154,7 +197,7 @@ const detoxQuestions = [
                     {row.price}
                   </span>
                   {row.note && (
-                    <span class="block text-[12px] text-sage tabular-nums mt-0.5">{row.note}</span>
+                    <span class="block text-[12px] text-fog tabular-nums mt-0.5">{row.note}</span>
                   )}
                 </div>
               </li>
@@ -182,13 +225,13 @@ const detoxQuestions = [
     </div>
   </section>
 
-  <!-- Признаки запоя + Вопросы + Переход на реабилитацию -->
-  <section class="bg-surface py-14 md:py-18">
-    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <article class="lg:col-span-5 bg-mist border border-hairline rounded-[20px] p-7 md:p-8">
+  <!-- Признаки запоя + Переход на реабилитацию -->
+  <section class="bg-surface py-12 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-6 items-stretch">
+        <article class="lg:col-span-6 bg-fog/55 border border-hairline rounded-[20px] p-6 md:p-8">
           <h2 class="type-h3 text-obsidian">Как понять, что это запой:</h2>
-          <ul class="mt-5 space-y-3 text-[15px] text-sage-ink leading-relaxed">
+          <ul class="mt-4 md:mt-5 space-y-2.5 md:space-y-3 text-[14.5px] md:text-[15px] text-sage-ink leading-relaxed">
             {signs.map((s) => (
               <li class="flex items-start gap-2.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-pine mt-2 shrink-0" aria-hidden="true" />
@@ -198,35 +241,46 @@ const detoxQuestions = [
           </ul>
         </article>
 
-        <div class="lg:col-span-7">
-          <FaqAccordion items={detoxQuestions} />
-          <div class="mt-6">
+        <div class="lg:col-span-6 bg-fog border border-hairline rounded-[20px] p-6 md:p-8 flex flex-col justify-between gap-6">
+          <div>
+            <h2 class="type-h3 text-obsidian">Следующий шаг после стабилизации</h2>
+            <p class="text-[14.5px] md:text-[15px] text-sage-ink mt-2.5 leading-relaxed">
+              После вывода из запоя начинается основное лечение — 14-дневная программа реабилитации.
+            </p>
+          </div>
+          <div>
             <a
-              href="/faq"
-              class="inline-flex items-center gap-1.5 text-[15px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+              href="/rehab"
+              class="w-full sm:w-auto inline-flex items-center justify-center h-11 px-6 rounded-[12px] bg-pine hover:bg-obsidian text-surface text-[14px] font-medium transition-colors"
             >
-              Все вопросы →
+              Подробнее о программе →
             </a>
           </div>
         </div>
-      </div>
-
-      <div class="bg-fog border border-hairline rounded-[20px] p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="type-h3 text-obsidian">Следующий шаг после стабилизации</h2>
-          <p class="text-[15px] text-sage-ink mt-1.5">
-            После вывода из запоя начинается основное лечение — 14-дневная программа реабилитации.
-          </p>
-        </div>
-        <a
-          href="/rehab"
-          class="inline-flex items-center justify-center h-11 px-6 rounded-[12px] bg-pine hover:bg-pine-hover text-surface text-[14px] font-medium transition-colors shrink-0"
-        >
-          Подробнее о программе →
-        </a>
       </div>
     </div>
   </section>
 
   <ContactBlock sourcePage="/detox" />
+  <PhotoLightbox id="detox-photo-lightbox" />
 </BaseLayout>
+
+<style>
+  .detox-track {
+    scrollbar-width: none;
+  }
+  .detox-track::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  import { initMobileCarousel } from '../lib/carousel';
+
+  initMobileCarousel({
+    trackId: 'detox-steps-track',
+    dotSelector: '[data-detox-step-dot]',
+    activeClass: 'bg-pine',
+    inactiveClass: 'bg-obsidian/25',
+  });
+</script>

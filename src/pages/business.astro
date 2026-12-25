@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import LeadSuccessView from '../components/LeadSuccessView.astro';
 import { SITE } from '../data/site';
 
 const b2bServices = [
@@ -86,71 +87,139 @@ const b2bPriceTable = [
   />
 
   <!-- Направления и риски -->
-  <section class="bg-surface py-14 md:py-18">
-    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-14">
-      <!-- 3 ключевых формата для компаний -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-        {b2bServices.map((srv) => (
-          <article class="bg-mist border border-hairline rounded-[20px] p-6 md:p-7 flex flex-col justify-between gap-6">
-            <div>
-              <h2 class="text-[19px] font-medium text-obsidian leading-snug">{srv.title}</h2>
-              <p class="text-[14px] text-sage-ink mt-2.5 leading-relaxed">{srv.text}</p>
-            </div>
-            <div class="pt-4 border-t border-hairline text-[18px] font-medium text-pine tabular-nums">
-              {srv.price}
-            </div>
-          </article>
-        ))}
+  <section class="bg-surface py-11 md:py-18">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-10 md:space-y-14">
+      <!-- 3 ключевых формата для компаний (центрированная свайп-карусель на мобильном) -->
+      <div>
+        <div
+          id="b2b-services-track"
+          class="b2b-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-3 md:gap-5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible items-stretch"
+        >
+          {b2bServices.map((srv) => (
+            <article class="shrink-0 w-[82%] sm:w-[64%] md:w-auto snap-center first:snap-start last:snap-end bg-fog/55 border border-hairline rounded-[20px] p-6 md:p-7 flex flex-col justify-between gap-6">
+              <div>
+                <h2 class="text-[19px] font-medium text-obsidian leading-snug">{srv.title}</h2>
+                <p class="text-[14px] text-sage-ink mt-2.5 leading-relaxed">{srv.text}</p>
+              </div>
+              <div class="pt-4 border-t border-hairline text-[18px] font-medium text-pine tabular-nums">
+                {srv.price}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div
+          id="b2b-services-dots"
+          class="flex md:hidden items-center justify-center gap-0 mt-2.5"
+          aria-label="Навигация по услугам для бизнеса"
+        >
+          {b2bServices.map((srv, i) => (
+            <button
+              type="button"
+              data-b2b-srv-dot={i}
+              aria-label={srv.title}
+              aria-current={i === 0 ? 'true' : undefined}
+              class:list={[
+                'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
+                i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/25',
+              ]}
+            />
+          ))}
+        </div>
       </div>
 
-      <!-- Каких проблем можно избежать -->
-      <div class="pt-10 border-t border-hairline">
-        <h2 class="type-h2 text-obsidian mb-8">Каких проблем можно избежать</h2>
+      <!-- Каких проблем можно избежать (центрированная свайп-карусель на мобильном) -->
+      <div class="pt-8 md:pt-10 border-t border-hairline">
+        <h2 class="type-h2 text-obsidian mb-6 md:mb-8">Каких проблем можно избежать</h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div
+          id="b2b-risks-track"
+          class="b2b-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible items-stretch"
+        >
           {avoidedRisks.map((risk) => (
-            <article class="bg-mist border border-hairline rounded-[18px] p-6 md:p-7">
+            <article class="shrink-0 w-[82%] sm:w-[64%] md:w-auto snap-center first:snap-start last:snap-end bg-fog/55 border border-hairline rounded-[18px] p-6 md:p-7">
               <h3 class="text-[18px] font-medium text-obsidian leading-snug">{risk.title}</h3>
               <p class="text-[14px] text-sage-ink mt-2.5 leading-relaxed">{risk.text}</p>
             </article>
           ))}
         </div>
 
-        <p class="mt-8 pl-5 border-l-2 border-pine text-[18px] md:text-[20px] font-medium text-obsidian tracking-[-0.015em]">
+        <div
+          id="b2b-risks-dots"
+          class="flex md:hidden items-center justify-center gap-0 mt-2.5"
+          aria-label="Навигация по рискам"
+        >
+          {avoidedRisks.map((risk, i) => (
+            <button
+              type="button"
+              data-b2b-risk-dot={i}
+              aria-label={risk.title}
+              aria-current={i === 0 ? 'true' : undefined}
+              class:list={[
+                'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
+                i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/25',
+              ]}
+            />
+          ))}
+        </div>
+
+        <p class="mt-7 md:mt-8 pl-4 md:pl-5 border-l-2 border-pine text-[17px] md:text-[20px] font-medium text-obsidian tracking-[-0.015em]">
           До увольнения есть ещё один шаг: сотрудника можно направить к нам.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Как это работает (тёмная контрастная секция) -->
-  <section class="bg-obsidian text-surface py-14 md:py-18" aria-labelledby="b2b-workflow-heading">
+  <!-- Как это работает (тёмная контрастная секция, центрированная свайп-карусель на мобильном) -->
+  <section class="bg-obsidian text-surface py-12 md:py-18" aria-labelledby="b2b-workflow-heading">
     <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div class="flex flex-wrap items-end justify-between gap-3 md:gap-4 mb-6 md:mb-8">
         <h2 id="b2b-workflow-heading" class="type-h2 text-surface">Как это работает</h2>
-        <p class="text-[14px] text-sage">
+        <p class="text-[14px] text-fog">
           Сведения о лечении составляют врачебную тайну.
         </p>
       </div>
 
-      <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <ol
+        id="b2b-workflow-track"
+        class="b2b-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible items-stretch"
+      >
         {workflowSteps.map((st) => (
-          <li class="rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-start">
+          <li class="shrink-0 w-[80%] sm:w-[64%] md:w-auto snap-center first:snap-start last:snap-end rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-start">
             <span class="text-[14px] font-medium text-mint tabular-nums">{st.num}</span>
             <h3 class="text-[19px] font-medium text-surface mt-2.5">{st.title}</h3>
-            <p class="text-[14px] text-sage mt-2.5 leading-relaxed">{st.text}</p>
+            <p class="text-[14px] text-fog mt-2.5 leading-relaxed">{st.text}</p>
           </li>
         ))}
       </ol>
+
+      <div
+        id="b2b-workflow-dots"
+        class="flex md:hidden items-center justify-center gap-0 mt-3"
+        aria-label="Навигация по этапам работы"
+      >
+        {workflowSteps.map((st, i) => (
+          <button
+            type="button"
+            data-b2b-step-dot={i}
+            aria-label={`${st.num} ${st.title}`}
+            aria-current={i === 0 ? 'true' : undefined}
+            class:list={[
+              'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
+              i === 0 ? 'w-6 bg-mint' : 'w-2 bg-surface/25',
+            ]}
+          />
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- Услуги и стоимость -->
-  <section class="bg-surface py-14 md:py-18" aria-labelledby="b2b-prices-heading">
-    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+  <section class="bg-surface py-12 md:py-18" aria-labelledby="b2b-prices-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
       <div class="lg:col-span-4">
         <h2 id="b2b-prices-heading" class="type-h2 text-obsidian">Услуги и стоимость</h2>
-        <p class="text-[15px] text-sage-ink mt-3 leading-relaxed">
+        <p class="text-[14.5px] md:text-[15px] text-sage-ink mt-3 leading-relaxed">
           Для организаций возможны индивидуальные условия и регулярное сопровождение сотрудников.
         </p>
         <a
@@ -161,12 +230,12 @@ const b2bPriceTable = [
         </a>
       </div>
 
-      <div class="lg:col-span-8 bg-mist border border-hairline rounded-[18px] overflow-hidden">
+      <div class="lg:col-span-8 bg-fog/55 border border-hairline rounded-[18px] overflow-hidden">
         <ul class="divide-y divide-hairline">
           {b2bPriceTable.map((row) => (
-            <li class="px-6 py-4 flex items-baseline justify-between gap-6">
-              <span class="text-[16px] text-obsidian">{row.name}</span>
-              <span class="text-[16px] font-medium text-obsidian tabular-nums whitespace-nowrap">
+            <li class="px-5 sm:px-6 py-4 flex items-baseline justify-between gap-4 sm:gap-6">
+              <span class="text-[14.5px] sm:text-[16px] text-obsidian leading-snug">{row.name}</span>
+              <span class="text-[15px] sm:text-[16px] font-medium text-obsidian tabular-nums whitespace-nowrap">
                 {row.price}
               </span>
             </li>
@@ -179,7 +248,7 @@ const b2bPriceTable = [
   <!-- Корпоративный контактный блок -->
   <section id="business-contact" class="obsidian-atmosphere text-surface py-14 md:py-18 scroll-mt-20">
     <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-stretch">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 lg:items-stretch">
         <div class="lg:col-span-5 flex flex-col justify-between gap-8">
           <div class="space-y-5">
             <h2 class="type-h2 text-surface">Обсудим персональные условия для вашей компании</h2>
@@ -189,13 +258,13 @@ const b2bPriceTable = [
 
             <a
               href={SITE.phoneHref}
-              class="inline-block text-[28px] font-medium text-surface tabular-nums tracking-[-0.02em] hover:text-mint transition-colors"
+              class="hidden lg:inline-block text-[28px] font-medium text-surface tabular-nums tracking-[-0.02em] hover:text-mint transition-colors"
             >
               {SITE.phoneDisplay}
             </a>
           </div>
 
-          <div class="pt-5 border-t border-surface/25 text-[14px] text-fog space-y-1.5">
+          <div class="hidden lg:block pt-5 border-t border-surface/25 text-[14px] text-fog space-y-1.5">
             <p class="text-surface font-medium">{SITE.address}</p>
             <p>
               <a href={`mailto:${SITE.email}`} class="text-surface underline underline-offset-4 hover:text-mint transition-colors">
@@ -206,7 +275,7 @@ const b2bPriceTable = [
           </div>
         </div>
 
-        <div class="lg:col-span-7 bg-surface text-obsidian rounded-[22px] p-6 md:p-8 border border-hairline">
+        <div id="b2b-lead-card" class="lg:col-span-7 bg-surface text-obsidian rounded-[22px] p-6 md:p-8 border border-hairline">
           <form id="b2b-lead-form" class="space-y-4" novalidate>
             <div>
               <label for="b2b-company" class="block text-[14px] font-medium text-obsidian mb-1.5">
@@ -218,7 +287,7 @@ const b2bPriceTable = [
                 type="text"
                 autocomplete="organization"
                 placeholder="Название компании"
-                class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[14px] text-obsidian placeholder:text-sage-ink/70"
+                class="w-full h-12 px-4 rounded-[12px] bg-fog/55 border border-hairline text-[16px] md:text-[14px] text-obsidian placeholder:text-sage-ink/70"
               />
             </div>
 
@@ -233,7 +302,7 @@ const b2bPriceTable = [
                   type="text"
                   autocomplete="name"
                   placeholder="Имя и должность"
-                  class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[14px] text-obsidian placeholder:text-sage-ink/70"
+                  class="w-full h-12 px-4 rounded-[12px] bg-fog/55 border border-hairline text-[16px] md:text-[14px] text-obsidian placeholder:text-sage-ink/70"
                 />
               </div>
 
@@ -249,7 +318,7 @@ const b2bPriceTable = [
                   required
                   minlength="10"
                   placeholder="+7 (917) 000-00-00"
-                  class="w-full h-12 px-4 rounded-[12px] bg-mist border border-hairline text-[14px] text-obsidian tabular-nums placeholder:text-sage-ink/70"
+                  class="w-full h-12 px-4 rounded-[12px] bg-fog/55 border border-hairline text-[16px] md:text-[14px] text-obsidian tabular-nums placeholder:text-sage-ink/70"
                 />
               </div>
             </div>
@@ -275,30 +344,120 @@ const b2bPriceTable = [
 
             <button
               type="submit"
-              class="inline-flex items-center justify-center h-12 px-7 rounded-[14px] bg-obsidian hover:bg-pine text-surface text-[15px] font-medium transition-colors cursor-pointer"
+              class="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[15px] font-medium transition-colors cursor-pointer"
             >
               Оставить заявку
             </button>
           </form>
+
+          <LeadSuccessView
+            id="b2b-success-view"
+            defaultMeta="корпоративное обращение"
+            privacyNote="Врачебная тайна (323-ФЗ), конфиденциальный формат работы."
+            class="py-1 sm:py-2"
+          />
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
 
+<style>
+  .b2b-track {
+    scrollbar-width: none;
+  }
+  .b2b-track::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
 <script>
+  import { initMobileCarousel } from '../lib/carousel';
   import { submitLead } from '../lib/lead';
   import { attachPhoneMask } from '../lib/phone';
 
+  initMobileCarousel({
+    trackId: 'b2b-services-track',
+    dotSelector: '[data-b2b-srv-dot]',
+    activeClass: 'bg-pine',
+    inactiveClass: 'bg-obsidian/25',
+  });
+
+  initMobileCarousel({
+    trackId: 'b2b-risks-track',
+    dotSelector: '[data-b2b-risk-dot]',
+    activeClass: 'bg-pine',
+    inactiveClass: 'bg-obsidian/25',
+  });
+
+  initMobileCarousel({
+    trackId: 'b2b-workflow-track',
+    dotSelector: '[data-b2b-step-dot]',
+    activeClass: 'bg-mint',
+    inactiveClass: 'bg-surface/25',
+  });
+
   const form = document.getElementById('b2b-lead-form') as HTMLFormElement | null;
   const statusEl = document.getElementById('b2b-lead-status');
+  const successView = document.getElementById('b2b-success-view');
+  const successPhone = successView?.querySelector<HTMLElement>('[data-success-phone]');
+  const successCloseBtn = successView?.querySelector<HTMLButtonElement>('[data-success-close]');
+  const successEditBtn = successView?.querySelector<HTMLButtonElement>('[data-success-edit]');
+
+  let lastB2bSubmission: { company: string; name: string; phone: string } | null = null;
 
   if (form) {
     attachPhoneMask(form);
   }
 
-  form?.querySelector<HTMLInputElement>('input[name="consent"]')?.addEventListener('change', (e) => {
+  const b2bPhoneInput = form?.querySelector<HTMLInputElement>('input[name="phone"]');
+  const b2bConsentInput = form?.querySelector<HTMLInputElement>('input[name="consent"]');
+
+  b2bPhoneInput?.addEventListener('input', () => {
+    b2bPhoneInput.classList.remove('user-invalid-fallback');
+    b2bPhoneInput.setAttribute('aria-invalid', 'false');
+    statusEl?.classList.add('hidden');
+  });
+
+  b2bConsentInput?.addEventListener('change', (e) => {
     if ((e.target as HTMLInputElement).checked) statusEl?.classList.add('hidden');
+  });
+
+  successCloseBtn?.addEventListener('click', () => {
+    if (!form || !successView) return;
+    lastB2bSubmission = null;
+    successView.hidden = true;
+    successView.style.minHeight = '';
+    form.hidden = false;
+    form.classList.remove('kovcheg-fade-in');
+    void form.offsetWidth;
+    form.classList.add('kovcheg-fade-in');
+  });
+
+  successEditBtn?.addEventListener('click', () => {
+    if (!form || !successView) return;
+    successView.hidden = true;
+    successView.style.minHeight = '';
+    form.hidden = false;
+    form.classList.remove('kovcheg-fade-in');
+    void form.offsetWidth;
+    form.classList.add('kovcheg-fade-in');
+
+    const companyInput = form.querySelector<HTMLInputElement>('input[name="company"]');
+    const nameInput = form.querySelector<HTMLInputElement>('input[name="name"]');
+    const phoneInput = form.querySelector<HTMLInputElement>('input[name="phone"]');
+    const consentInput = form.querySelector<HTMLInputElement>('input[name="consent"]');
+
+    if (lastB2bSubmission) {
+      if (companyInput) companyInput.value = lastB2bSubmission.company;
+      if (nameInput) nameInput.value = lastB2bSubmission.name;
+      if (phoneInput) phoneInput.value = lastB2bSubmission.phone;
+      if (consentInput) consentInput.checked = true;
+    }
+    if (phoneInput) {
+      phoneInput.focus();
+      phoneInput.select();
+    }
   });
 
   form?.addEventListener('submit', async (e) => {
@@ -319,28 +478,37 @@ const b2bPriceTable = [
     });
 
     if (!statusEl) return;
-    statusEl.classList.remove('hidden', 'bg-fog', 'text-obsidian', 'bg-red-50', 'text-red-900', 'border', 'border-pine/30', 'border-red-200');
+    statusEl.classList.remove('hidden', 'bg-fog', 'text-obsidian', 'bg-error/6', 'text-error', 'border', 'border-pine/30', 'border-error/30');
     if (res.ok) {
       phoneInput?.classList.remove('user-invalid-fallback');
       phoneInput?.setAttribute('aria-invalid', 'false');
       statusEl.classList.add('hidden');
+      lastB2bSubmission = { company, name, phone };
       form.reset();
-      window.dispatchEvent(
-        new CustomEvent('kovcheg:lead-submitted', {
-          detail: {
-            phone,
-            channel: 'call',
-            safeWindow: 'now',
-            returnPhoneEl: phoneInput,
-          },
-        })
-      );
+
+      if (successView) {
+        const formHeight = form.offsetHeight;
+        if (successPhone) successPhone.textContent = phone;
+        successView.style.minHeight = formHeight > 0 ? `${formHeight}px` : '';
+        form.hidden = true;
+        successView.hidden = false;
+        successView.classList.remove('kovcheg-fade-in');
+        void successView.offsetWidth;
+        successView.classList.add('kovcheg-fade-in');
+        successView.focus({ preventScroll: true });
+      }
     } else {
-      phoneInput?.classList.add('user-invalid-fallback');
-      phoneInput?.setAttribute('aria-invalid', 'true');
-      statusEl.classList.add('bg-red-50', 'text-red-900', 'border', 'border-red-200');
+      statusEl.classList.add('bg-error/6', 'text-error', 'border', 'border-error/30');
       statusEl.textContent = res.message;
-      phoneInput?.focus();
+      if (res.field === 'consent') {
+        phoneInput?.classList.remove('user-invalid-fallback');
+        phoneInput?.setAttribute('aria-invalid', 'false');
+        b2bConsentInput?.focus();
+      } else {
+        phoneInput?.classList.add('user-invalid-fallback');
+        phoneInput?.setAttribute('aria-invalid', 'true');
+        phoneInput?.focus();
+      }
     }
   });
 </script>

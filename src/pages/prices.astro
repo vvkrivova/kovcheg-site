@@ -40,19 +40,22 @@ const keyFormats = [
     subtitleNoWrap={true}
   />
 
-  <!-- Ключевые форматы лечения -->
-  <section class="bg-obsidian text-surface py-14 md:py-16" aria-labelledby="prices-key-formats-heading">
+  <!-- Ключевые форматы лечения (свайп-карусель на мобильном, 3 колонки на десктопе) -->
+  <section class="bg-obsidian text-surface py-14 md:py-16 overflow-x-clip" aria-labelledby="prices-key-formats-heading">
     <div class="max-w-[1320px] mx-auto px-5 md:px-10">
       <h2 id="prices-key-formats-heading" class="type-h2 text-surface">
         Ключевые форматы лечения
       </h2>
 
-      <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div
+        id="key-formats-track"
+        class="key-formats-track mt-7 flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-3 md:gap-5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible items-stretch"
+      >
         {keyFormats.map((card) => (
-          <article class="rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-between gap-6">
+          <article class="shrink-0 w-[82%] sm:w-[66%] md:w-auto snap-center first:snap-start last:snap-end rounded-[18px] bg-surface/[0.06] border border-surface/15 p-6 md:p-7 flex flex-col justify-between gap-6">
             <div>
               <h3 class="text-[19px] font-medium text-surface leading-snug">{card.title}</h3>
-              <p class="mt-2.5 text-[14px] text-sage leading-relaxed">{card.text}</p>
+              <p class="mt-2.5 text-[14px] text-fog leading-relaxed">{card.text}</p>
             </div>
 
             <footer class="pt-4 border-t border-surface/15 flex flex-wrap items-baseline justify-between gap-3">
@@ -67,6 +70,25 @@ const keyFormats = [
           </article>
         ))}
       </div>
+
+      <div
+        id="key-formats-dots"
+        class="flex md:hidden items-center justify-center gap-0 mt-3"
+        aria-label="Навигация по ключевым форматам лечения"
+      >
+        {keyFormats.map((card, i) => (
+          <button
+            type="button"
+            data-format-dot={i}
+            aria-label={card.title}
+            aria-current={i === 0 ? 'true' : undefined}
+            class:list={[
+              'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
+              i === 0 ? 'w-6 bg-mint' : 'w-2 bg-surface/25',
+            ]}
+          />
+        ))}
+      </div>
     </div>
   </section>
 
@@ -75,3 +97,22 @@ const keyFormats = [
 
   <ContactBlock sourcePage="/prices" />
 </BaseLayout>
+
+<style>
+  .key-formats-track {
+    scrollbar-width: none;
+  }
+  .key-formats-track::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  import { initMobileCarousel } from '../lib/carousel';
+  initMobileCarousel({
+    trackId: 'key-formats-track',
+    dotSelector: '[data-format-dot]',
+    activeClass: 'bg-mint',
+    inactiveClass: 'bg-surface/25',
+  });
+</script>

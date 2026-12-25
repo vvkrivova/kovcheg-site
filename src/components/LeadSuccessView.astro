@@ -1,0 +1,82 @@
+---
+import KovchegLogo from './KovchegLogo.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  id?: string;
+  titleId?: string;
+  defaultLine1?: string;
+  defaultLine2?: string;
+  defaultMeta?: string;
+  privacyNote?: string;
+  class?: string;
+}
+
+const {
+  id,
+  titleId,
+  defaultLine1 = 'Перезвоним в ближайшее время с\u00A0номера',
+  defaultLine2 = SITE.phoneDisplay,
+  defaultMeta = 'звонок, сейчас',
+  privacyNote = 'Врачебная тайна (323-ФЗ), без постановки на учёт.',
+  class: className = '',
+} = Astro.props;
+---
+
+<div
+  id={id}
+  data-inline-success
+  hidden
+  role="status"
+  aria-live="polite"
+  tabindex="-1"
+  class:list={[
+    'bg-surface text-obsidian outline-none [&:not([hidden])]:flex flex-col justify-center',
+    className,
+  ]}
+>
+  <div class="inline-flex items-center gap-2.5 text-obsidian">
+    <KovchegLogo size={26} class="text-pine shrink-0" />
+    <span class="text-[16px] font-semibold tracking-[-0.015em]">{SITE.brand}</span>
+  </div>
+
+  <h3 id={titleId} class="mt-5 text-[25px] sm:text-[26px] leading-[1.16] font-medium tracking-[-0.022em] text-obsidian">
+    Заявка принята
+  </h3>
+
+  <p class="mt-2.5 text-[15px] leading-relaxed text-sage-ink">
+    <span data-success-line1>{defaultLine1}</span>
+    <span data-success-line2 class="block mt-1 text-[19px] sm:text-[20px] font-medium text-pine tabular-nums whitespace-nowrap">
+      {defaultLine2}
+    </span>
+  </p>
+
+  <div class="mt-5 rounded-[14px] bg-fog/55 border border-hairline border-l-[3px] border-l-pine px-4 py-3.5 text-[13.5px] leading-relaxed text-sage-ink">
+    <p>
+      <span data-success-contact-prefix>Номер</span>{' '}
+      <strong data-success-phone class="font-semibold text-obsidian tabular-nums whitespace-nowrap"></strong>{' '}
+      · <span data-success-meta>{defaultMeta}</span>.
+    </p>
+    <p class="mt-1">
+      {privacyNote}
+    </p>
+  </div>
+
+  <div class="mt-6 flex flex-col items-center gap-3">
+    <button
+      type="button"
+      data-success-close
+      class="w-full h-12 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[15px] font-medium transition-colors cursor-pointer"
+    >
+      Понятно, закрыть
+    </button>
+
+    <button
+      type="button"
+      data-success-edit
+      class="text-[13.5px] text-pine hover:text-obsidian underline underline-offset-4 decoration-pine/45 hover:decoration-obsidian transition-colors cursor-pointer py-1"
+    >
+      Изменить номер
+    </button>
+  </div>
+</div>

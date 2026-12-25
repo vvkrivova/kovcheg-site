@@ -19,48 +19,102 @@ const shortTabLabel: Partial<Record<PriceCategoryId, string>> = {
 <section
   id="prices"
   class:list={[
-    'py-14 md:py-18',
+    'py-12 md:py-18',
     surface === 'fog' ? 'bg-fog border-t border-hairline' : 'bg-surface',
   ]}
-  style={`--tablist-fade: ${surface === 'fog' ? 'var(--color-fog)' : 'var(--color-surface)'};`}
 >
   <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-5 md:mb-6">
       <h2 class="type-h2 text-obsidian">Полный прейскурант</h2>
 
-      <!-- Single-row scrollable category filter tabs -->
-      <div class="price-tablist-wrap max-w-full">
-        <div
-          role="tablist"
-          aria-label="Категории услуг прейскуранта"
-          class="price-tablist flex items-center gap-2 overflow-x-auto pb-1"
-        >
-          {PRICE_CATEGORIES.map((cat) => {
-            const isSelected = cat.id === defaultCategory;
-            return (
-              <button
-                type="button"
-                role="tab"
-                id={`price-tab-${cat.id}`}
-                data-price-tab={cat.id}
-                aria-selected={isSelected ? 'true' : 'false'}
-                tabindex={isSelected ? 0 : -1}
-                class="price-tab-btn shrink-0 h-[42px] px-4 rounded-[12px] text-[14px] font-medium border transition-colors cursor-pointer whitespace-nowrap"
-              >
-                {shortTabLabel[cat.id] ?? cat.label}
-              </button>
-            );
-          })}
-        </div>
+      <!-- Wrapped category filter tabs (2 neat rows on mobile, 1 row on desktop) -->
+      <div
+        role="tablist"
+        aria-label="Категории услуг прейскуранта"
+        class="flex flex-wrap items-center gap-1.5 sm:gap-2"
+      >
+        {PRICE_CATEGORIES.map((cat) => {
+          const isSelected = cat.id === defaultCategory;
+          return (
+            <button
+              type="button"
+              role="tab"
+              id={`price-tab-${cat.id}`}
+              data-price-tab={cat.id}
+              aria-selected={isSelected ? 'true' : 'false'}
+              tabindex={isSelected ? 0 : -1}
+              class="price-tab-btn h-[36px] md:h-[42px] px-2.5 sm:px-3.5 md:px-4 rounded-[11px] md:rounded-[12px] text-[12.5px] sm:text-[13.5px] md:text-[14px] font-medium border transition-colors cursor-pointer whitespace-nowrap"
+            >
+              {shortTabLabel[cat.id] ?? cat.label}
+            </button>
+          );
+        })}
       </div>
     </div>
 
-    <!-- Responsive semantic table with fixed colgroup (0px shift across tabs, uniform white rows) -->
+    <!-- Mobile price list (Variant R3: separate airy mist cards, duration eyebrow, price footer) -->
+    <ul
+      id="price-mobile-list"
+      class="md:hidden flex flex-col gap-3"
+    >
+      {PRICE_ITEMS.map((item) => {
+        const initiallyHidden = defaultCategory !== 'all' && item.category !== defaultCategory;
+        const hasDuration = item.duration && item.duration !== '—';
+        const displayPrice = item.isFree ? 'Бесплатно' : item.price;
+        const unitMatch = !item.isFree ? displayPrice.match(/^(.*₽)\s+(за занятие|в сутки)$/) : null;
+        const priceMain = unitMatch ? unitMatch[1] : displayPrice;
+        const priceUnit = unitMatch ? unitMatch[2] : '';
+        return (
+          <li
+            data-price-row={item.category}
+            hidden={initiallyHidden}
+            class:list={[
+              'rounded-[16px] border border-hairline/85 px-4 py-4',
+              surface === 'fog' ? 'bg-surface' : 'bg-fog/55',
+            ]}
+          >
+            {hasDuration && (
+              <p class="text-[12px] font-medium text-pine mb-1 tabular-nums">
+                {item.duration}
+              </p>
+            )}
+
+            <div class="text-[15px] font-medium text-obsidian leading-snug">
+              {item.name}
+            </div>
+
+            {item.includes !== '—' && (
+              <p class="mt-1.5 text-[13px] text-sage-ink leading-relaxed">
+                {item.includes}
+              </p>
+            )}
+
+            <div class="mt-3 pt-2.5 border-t border-hairline/70 flex items-baseline justify-between gap-3">
+              <span
+                class:list={[
+                  'text-[16px] font-semibold tabular-nums leading-snug',
+                  item.isFree ? 'text-pine' : 'text-obsidian',
+                ]}
+              >
+                {priceMain}
+              </span>
+              {priceUnit && (
+                <span class="text-[12.5px] text-sage-ink whitespace-nowrap">
+                  {priceUnit}
+                </span>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+
+    <!-- Desktop semantic table with fixed colgroup (0px shift across tabs, uniform white rows) -->
     <div
       role="region"
       aria-labelledby="price-table-caption"
       tabindex="0"
-      class="price-table-region bg-surface border border-hairline rounded-[18px] overflow-hidden"
+      class="hidden md:block price-table-region bg-surface border border-hairline rounded-[18px] overflow-hidden"
     >
       <table class="price-table-responsive w-full border-collapse text-left">
         <caption id="price-table-caption" class="sr-only">
@@ -72,7 +126,7 @@ const shortTabLabel: Partial<Record<PriceCategoryId, string>> = {
           <col style="width:22%" />
         </colgroup>
         <thead>
-          <tr class="bg-mist border-b border-hairline text-[12.5px] font-medium text-sage-ink">
+          <tr class="bg-fog/60 border-b border-hairline text-[12.5px] font-medium text-sage-ink">
             <th scope="col" class="py-3.5 px-6">
               Услуга и состав
             </th>
@@ -93,7 +147,7 @@ const shortTabLabel: Partial<Record<PriceCategoryId, string>> = {
               <tr
                 data-price-row={item.category}
                 hidden={initiallyHidden}
-                class="bg-surface hover:bg-mist/80 transition-colors"
+                class="bg-surface hover:bg-fog/45 transition-colors"
               >
                 <th scope="row" class="py-4 px-6 font-normal align-top">
                   <div class="text-[15px] font-medium text-obsidian leading-snug">
@@ -105,17 +159,10 @@ const shortTabLabel: Partial<Record<PriceCategoryId, string>> = {
                     </div>
                   )}
                 </th>
-                <td
-                  data-label={hasDuration ? 'Срок' : undefined}
-                  class:list={[
-                    'py-4 px-6 text-[14px] text-sage-ink align-top tabular-nums whitespace-nowrap',
-                    !hasDuration && 'max-sm:hidden',
-                  ]}
-                >
+                <td class="py-4 px-6 text-[14px] text-sage-ink align-top tabular-nums whitespace-nowrap">
                   {hasDuration ? item.duration : ''}
                 </td>
                 <td
-                  data-label="Стоимость"
                   class:list={[
                     'py-4 px-6 text-[15px] font-semibold text-right align-top tabular-nums whitespace-nowrap',
                     item.isFree ? 'text-pine' : 'text-obsidian',
@@ -151,8 +198,9 @@ const shortTabLabel: Partial<Record<PriceCategoryId, string>> = {
 
 <script>
   const tabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-price-tab]'));
-  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('[data-price-row]'));
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-price-row]'));
   const tbody = document.querySelector<HTMLTableSectionElement>('#prices tbody');
+  const mobileList = document.getElementById('price-mobile-list');
 
   const activateTab = (targetBtn: HTMLButtonElement) => {
     const category = targetBtn.dataset.priceTab || 'all';
@@ -168,11 +216,12 @@ const shortTabLabel: Partial<Record<PriceCategoryId, string>> = {
       row.hidden = !matches;
     });
 
-    if (tbody) {
-      tbody.classList.remove('kovcheg-fade-in');
-      void tbody.offsetWidth;
-      tbody.classList.add('kovcheg-fade-in');
-    }
+    [tbody, mobileList].forEach((el) => {
+      if (!el) return;
+      el.classList.remove('kovcheg-fade-in');
+      void el.offsetWidth;
+      el.classList.add('kovcheg-fade-in');
+    });
   };
 
   tabBtns.forEach((btn, idx) => {
