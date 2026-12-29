@@ -31,17 +31,17 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
 {isHeroOverlay ? (
   <>
     <header id="hero-header" class="absolute inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] z-[48] px-3 lg:px-4 text-white">
-      <div class="max-w-[1288px] mx-auto px-4 sm:px-6 h-[64px] rounded-[20px] ring-1 ring-transparent flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
+      <div class="max-w-[1288px] mx-auto px-4 sm:px-6 h-[64px] rounded-[20px] ring-1 ring-transparent flex items-center justify-between gap-4">
         <a
           href="/"
-          class="justify-self-start inline-flex items-center gap-2.5 text-white hover:opacity-85 transition-opacity shrink-0"
+          class="inline-flex items-center gap-2.5 text-white hover:opacity-85 transition-opacity shrink-0"
           aria-label="МРЦ Ковчег — на главную"
         >
           <KovchegLogo size={34} class="shrink-0" />
           <span class="text-[19px] font-semibold tracking-[-0.02em]">{SITE.brand}</span>
         </a>
 
-        <nav class="hidden lg:flex justify-self-center items-center gap-1" aria-label="Основная навигация">
+        <nav class="hidden lg:flex items-center gap-1 shrink-0" aria-label="Основная навигация">
           {navWithState.map((item) => {
             const menuId = `hero-nav-submenu-${item.idx}`;
             if (item.children) {
@@ -105,10 +105,10 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
           })}
         </nav>
 
-        <div class="justify-self-end flex items-center gap-2 xl:gap-4 shrink-0">
+        <div class="flex items-center gap-2 min-[1180px]:gap-4 shrink-0">
           <a
             href={SITE.phoneHref}
-            class="hidden xl:inline-flex items-center text-[14px] font-medium tabular-nums whitespace-nowrap text-white/95 hover:text-mint transition-colors"
+            class="hidden min-[1180px]:inline-flex items-center text-[14px] font-medium tabular-nums whitespace-nowrap text-white/95 hover:text-mint transition-colors"
           >
             {SITE.phoneDisplay}
           </a>
@@ -148,17 +148,17 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
       inert
       class="fixed inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] z-[49] px-3 lg:px-4 pointer-events-none transition-[opacity,transform] duration-300 ease-out"
     >
-      <div class="pointer-events-auto max-w-[1288px] mx-auto px-4 sm:px-6 h-[64px] rounded-[20px] bg-pine/95 backdrop-blur-md ring-1 ring-fog/20 shadow-[0_14px_38px_-14px_rgba(7,30,49,0.45)] text-white flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
+      <div class="pointer-events-auto max-w-[1288px] mx-auto px-4 sm:px-6 h-[64px] rounded-[20px] bg-pine/95 backdrop-blur-md ring-1 ring-fog/20 shadow-[0_14px_38px_-14px_rgba(7,30,49,0.45)] text-white flex items-center justify-between gap-4">
         <a
           href="/"
-          class="justify-self-start inline-flex items-center gap-2.5 text-white hover:opacity-85 transition-opacity shrink-0"
+          class="inline-flex items-center gap-2.5 text-white hover:opacity-85 transition-opacity shrink-0"
           aria-label="МРЦ Ковчег — на главную"
         >
           <KovchegLogo size={34} class="shrink-0" />
           <span class="text-[19px] font-semibold tracking-[-0.02em]">{SITE.brand}</span>
         </a>
 
-        <nav class="hidden lg:flex justify-self-center items-center gap-1" aria-label="Навигация при прокрутке">
+        <nav class="hidden lg:flex items-center gap-1 shrink-0" aria-label="Навигация при прокрутке">
           {navWithState.map((item) => {
             const menuId = `float-nav-submenu-${item.idx}`;
             if (item.children) {
@@ -222,10 +222,10 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
           })}
         </nav>
 
-        <div class="justify-self-end flex items-center gap-2 xl:gap-4 shrink-0">
+        <div class="flex items-center gap-2 min-[1180px]:gap-4 shrink-0">
           <a
             href={SITE.phoneHref}
-            class="hidden xl:inline-flex items-center text-[14px] font-medium tabular-nums whitespace-nowrap text-white hover:text-mint transition-colors"
+            class="hidden min-[1180px]:inline-flex items-center text-[14px] font-medium tabular-nums whitespace-nowrap text-white hover:text-mint transition-colors"
           >
             {SITE.phoneDisplay}
           </a>
@@ -261,17 +261,17 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
   </>
 ) : (
   <header class="fixed inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top))] z-[48] px-3 lg:px-4 pointer-events-none">
-    <div class="pointer-events-auto max-w-[1288px] mx-auto px-4 sm:px-6 h-[64px] rounded-[20px] bg-surface/95 backdrop-blur-md ring-1 ring-hairline shadow-[0_10px_28px_-14px_rgba(24,48,68,0.18)] text-obsidian flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
+    <div class="pointer-events-auto max-w-[1288px] mx-auto px-4 sm:px-6 h-[64px] rounded-[20px] bg-surface/95 backdrop-blur-md ring-1 ring-hairline shadow-[0_10px_28px_-14px_rgba(24,48,68,0.18)] text-obsidian flex items-center justify-between gap-4">
       <a
         href="/"
-        class="justify-self-start inline-flex items-center gap-2.5 text-obsidian hover:opacity-85 transition-opacity shrink-0"
+        class="inline-flex items-center gap-2.5 text-obsidian hover:opacity-85 transition-opacity shrink-0"
         aria-label="МРЦ Ковчег — на главную"
       >
         <KovchegLogo size={34} class="shrink-0" />
         <span class="text-[19px] font-semibold tracking-[-0.02em]">{SITE.brand}</span>
       </a>
 
-      <nav class="hidden lg:flex justify-self-center items-center gap-1" aria-label="Основная навигация">
+      <nav class="hidden lg:flex items-center gap-1 shrink-0" aria-label="Основная навигация">
         {navWithState.map((item) => {
           const menuId = `nav-submenu-${item.idx}`;
           if (item.children) {
@@ -335,10 +335,10 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
         })}
       </nav>
 
-      <div class="justify-self-end flex items-center gap-2 xl:gap-4 shrink-0">
+      <div class="flex items-center gap-2 min-[1180px]:gap-4 shrink-0">
         <a
           href={SITE.phoneHref}
-          class="hidden xl:inline-flex items-center text-[14px] font-medium tabular-nums whitespace-nowrap text-obsidian hover:text-pine transition-colors"
+          class="hidden min-[1180px]:inline-flex items-center text-[14px] font-medium tabular-nums whitespace-nowrap text-obsidian hover:text-pine transition-colors"
         >
           {SITE.phoneDisplay}
         </a>
