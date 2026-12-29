@@ -86,86 +86,110 @@ const b2bPriceTable = [
     subtitle="Анонимно и конфиденциально. Мы не передаём данные о наших пациентах третьим лицам, в том числе в государственные медицинские организации."
   />
 
-  <!-- Направления и риски -->
-  <section class="bg-surface py-11 md:py-18">
-    <div class="max-w-[1320px] mx-auto px-5 md:px-10 space-y-10 md:space-y-14">
-      <!-- 3 ключевых формата для компаний (центрированная свайп-карусель на мобильном) -->
-      <div>
-        <div
-          id="b2b-services-track"
-          class="b2b-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-3 md:gap-5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible items-stretch"
-        >
-          {b2bServices.map((srv) => (
-            <article class="shrink-0 w-[82%] sm:w-[64%] md:w-auto snap-center first:snap-start last:snap-end bg-fog/55 border border-hairline rounded-[20px] p-6 md:p-7 flex flex-col justify-between gap-6">
-              <div>
-                <h2 class="text-[19px] font-medium text-obsidian leading-snug">{srv.title}</h2>
-                <p class="text-[14px] text-sage-ink mt-2.5 leading-relaxed">{srv.text}</p>
-              </div>
-              <div class="pt-4 border-t border-hairline text-[18px] font-medium text-pine tabular-nums">
-                {srv.price}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div
-          id="b2b-services-dots"
-          class="flex md:hidden items-center justify-center gap-0 mt-2.5"
-          aria-label="Навигация по услугам для бизнеса"
-        >
-          {b2bServices.map((srv, i) => (
-            <button
-              type="button"
-              data-b2b-srv-dot={i}
-              aria-label={srv.title}
-              aria-current={i === 0 ? 'true' : undefined}
-              class:list={[
-                'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
-                i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/25',
-              ]}
-            />
-          ))}
-        </div>
+  <!-- 3 ключевых формата для компаний (центрированная свайп-карусель на мобильном) -->
+  <section class="bg-surface py-11 md:py-16">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <div
+        id="b2b-services-track"
+        class="b2b-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-3 md:gap-5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible items-stretch"
+      >
+        {b2bServices.map((srv) => (
+          <article class="shrink-0 w-[84%] sm:w-[66%] md:w-auto snap-center first:snap-start last:snap-end bg-obsidian text-surface rounded-[20px] p-6 md:p-7 flex flex-col justify-between gap-6">
+            <div>
+              <h2 class="text-[19px] font-medium text-surface leading-snug">{srv.title}</h2>
+              <p class="text-[14px] text-fog mt-2.5 leading-relaxed">{srv.text}</p>
+            </div>
+            <div class="pt-4 border-t border-surface/15 flex items-baseline justify-between gap-3">
+              <span class="text-[18px] font-medium text-mint tabular-nums">{srv.price}</span>
+              <a
+                href="#business-contact"
+                class="text-[13.5px] font-medium text-surface hover:text-mint underline underline-offset-4 transition-colors whitespace-nowrap"
+              >
+                Обсудить →
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
 
-      <!-- Каких проблем можно избежать (центрированная свайп-карусель на мобильном) -->
-      <div class="pt-8 md:pt-10 border-t border-hairline">
-        <h2 class="type-h2 text-obsidian mb-6 md:mb-8">Каких проблем можно избежать</h2>
+      <div
+        id="b2b-services-dots"
+        class="flex md:hidden items-center justify-center gap-0 mt-2.5"
+        aria-label="Навигация по услугам для бизнеса"
+      >
+        {b2bServices.map((srv, i) => (
+          <button
+            type="button"
+            data-b2b-srv-dot={i}
+            aria-label={srv.title}
+            aria-current={i === 0 ? 'true' : undefined}
+            class:list={[
+              'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
+              i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/25',
+            ]}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
 
-        <div
-          id="b2b-risks-track"
-          class="b2b-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible items-stretch"
-        >
-          {avoidedRisks.map((risk) => (
-            <article class="shrink-0 w-[82%] sm:w-[64%] md:w-auto snap-center first:snap-start last:snap-end bg-fog/55 border border-hairline rounded-[18px] p-6 md:p-7">
-              <h3 class="text-[18px] font-medium text-obsidian leading-snug">{risk.title}</h3>
-              <p class="text-[14px] text-sage-ink mt-2.5 leading-relaxed">{risk.text}</p>
-            </article>
-          ))}
+  <!-- Каких проблем можно избежать (голубая секция, белые карточки 01–06 + бирюзовая плашка вывода) -->
+  <section class="bg-fog border-t border-hairline py-11 md:py-18" aria-labelledby="b2b-risks-heading">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <h2 id="b2b-risks-heading" class="type-h2 text-obsidian mb-6 md:mb-8">Каких проблем можно избежать</h2>
+
+      <div
+        id="b2b-risks-track"
+        class="b2b-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible items-stretch"
+      >
+        {avoidedRisks.map((risk, idx) => (
+          <article class="shrink-0 w-[82%] sm:w-[64%] md:w-auto snap-center first:snap-start last:snap-end bg-surface border border-hairline rounded-[18px] p-6 md:p-7">
+            <span class="block text-[13px] font-medium text-pine tabular-nums mb-2">
+              {String(idx + 1).padStart(2, '0')}
+            </span>
+            <h3 class="text-[18px] font-medium text-obsidian leading-snug">{risk.title}</h3>
+            <p class="text-[14px] text-sage-ink mt-2.5 leading-relaxed">{risk.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <div
+        id="b2b-risks-dots"
+        class="flex md:hidden items-center justify-center gap-0 mt-2.5"
+        aria-label="Навигация по рискам"
+      >
+        {avoidedRisks.map((risk, i) => (
+          <button
+            type="button"
+            data-b2b-risk-dot={i}
+            aria-label={risk.title}
+            aria-current={i === 0 ? 'true' : undefined}
+            class:list={[
+              'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
+              i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/25',
+            ]}
+          />
+        ))}
+      </div>
+
+      <div class="mt-8 md:mt-10 polar-hero text-surface rounded-[22px] p-6 md:p-9 grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-6 items-center">
+        <div class="lg:col-span-8">
+          <h3 class="text-[20px] md:text-[24px] leading-[1.22] font-medium tracking-[-0.02em] text-surface">
+            До увольнения есть ещё один шаг: сотрудника можно направить к нам.
+          </h3>
+          <p class="mt-2 text-[14.5px] md:text-[15px] text-surface/95 leading-relaxed max-w-[660px]">
+            Разберём ситуацию конфиденциально и поможем сохранить опытного специалиста без огласки.
+          </p>
         </div>
 
-        <div
-          id="b2b-risks-dots"
-          class="flex md:hidden items-center justify-center gap-0 mt-2.5"
-          aria-label="Навигация по рискам"
-        >
-          {avoidedRisks.map((risk, i) => (
-            <button
-              type="button"
-              data-b2b-risk-dot={i}
-              aria-label={risk.title}
-              aria-current={i === 0 ? 'true' : undefined}
-              class:list={[
-                'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
-                i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/25',
-              ]}
-            />
-          ))}
+        <div class="lg:col-span-4 lg:flex lg:justify-end">
+          <a
+            href="#business-contact"
+            class="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 rounded-[14px] bg-mint hover:bg-mint/90 text-obsidian text-[15px] font-medium transition-colors whitespace-nowrap"
+          >
+            Обсудить
+          </a>
         </div>
-
-        <p class="mt-7 md:mt-8 pl-4 md:pl-5 border-l-2 border-pine text-[17px] md:text-[20px] font-medium text-obsidian tracking-[-0.015em]">
-          До увольнения есть ещё один шаг: сотрудника можно направить к нам.
-        </p>
       </div>
     </div>
   </section>

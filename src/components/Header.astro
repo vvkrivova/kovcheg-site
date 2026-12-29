@@ -105,7 +105,14 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
           })}
         </nav>
 
-        <div class="justify-self-end flex items-center gap-2 shrink-0">
+        <div class="justify-self-end flex items-center gap-2 xl:gap-4 shrink-0">
+          <a
+            href={SITE.phoneHref}
+            class="hidden xl:inline-flex items-center text-[14px] font-medium tabular-nums whitespace-nowrap text-white/95 hover:text-mint transition-colors"
+          >
+            {SITE.phoneDisplay}
+          </a>
+
           <button
             type="button"
             data-open-callback
@@ -215,7 +222,14 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
           })}
         </nav>
 
-        <div class="justify-self-end flex items-center gap-2 shrink-0">
+        <div class="justify-self-end flex items-center gap-2 xl:gap-4 shrink-0">
+          <a
+            href={SITE.phoneHref}
+            class="hidden xl:inline-flex items-center text-[14px] font-medium tabular-nums whitespace-nowrap text-white hover:text-mint transition-colors"
+          >
+            {SITE.phoneDisplay}
+          </a>
+
           <button
             type="button"
             data-open-callback
@@ -321,7 +335,14 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
         })}
       </nav>
 
-      <div class="justify-self-end flex items-center gap-2 shrink-0">
+      <div class="justify-self-end flex items-center gap-2 xl:gap-4 shrink-0">
+        <a
+          href={SITE.phoneHref}
+          class="hidden xl:inline-flex items-center text-[14px] font-medium tabular-nums whitespace-nowrap text-obsidian hover:text-pine transition-colors"
+        >
+          {SITE.phoneDisplay}
+        </a>
+
         <button
           type="button"
           data-open-callback
@@ -471,7 +492,19 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
     )}
   </nav>
 
-  <div class="px-5 sm:px-6 pt-3 pb-5 shrink-0">
+  <div class="px-5 sm:px-6 pt-3 pb-5 space-y-2.5 shrink-0">
+    <a
+      href={SITE.phoneHref}
+      class:list={[
+        'w-full h-[48px] rounded-[14px] border text-[16px] font-medium tabular-nums inline-flex items-center justify-center transition-colors',
+        isHeroOverlay
+          ? 'bg-obsidian/35 hover:bg-obsidian/50 border-surface/20 text-white'
+          : 'bg-fog hover:bg-hairline/40 border-hairline text-obsidian',
+      ]}
+    >
+      {SITE.phoneDisplay}
+    </a>
+
     <button
       type="button"
       data-open-callback
