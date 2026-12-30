@@ -129,7 +129,13 @@
   }
 
   html[data-theme="teal"] {
-    --overscroll-top: var(--color-pine);
+    --overscroll-top: var(--color-teal);
+  }
+
+  @media (min-width: 1024px) {
+    html[data-theme="teal"] {
+      --overscroll-top: var(--color-pine);
+    }
   }
 
   html[data-overscroll="bottom"] {
@@ -249,6 +255,13 @@
 /* Бирюза V2 calm atmospheric backdrop for Hero and Contact sections */
 .polar-hero {
   background: linear-gradient(180deg, var(--color-pine) 0%, var(--color-teal) 100%);
+}
+
+/* Mobile Home Hero uses flat --color-teal matching html[data-theme="teal"] so iOS Safari top & bottom bars blend seamlessly */
+@media (max-width: 1023px) {
+  #home-hero.polar-hero {
+    background: var(--color-teal);
+  }
 }
 
 @media (min-width: 1024px) {

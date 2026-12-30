@@ -1,0 +1,103 @@
+---
+import KovchegBird from './KovchegBird.astro';
+import { SITE } from '../data/site';
+---
+
+<section id="home-hero" class="relative polar-hero text-surface overflow-hidden min-h-[max(100lvh,calc(100svh+96px))] lg:min-h-[100svh] flex flex-col">
+  <!-- Desktop: luminous airy big bird pushed right + crisp mint foreground bird separated to the left -->
+  <KovchegBird
+    fill="url(#hero-bird-light-desktop)"
+    class="hidden lg:block pointer-events-none select-none absolute right-[max(-10rem,calc((100vw-1320px)/2-11rem))] top-[50%] -translate-y-[52%] w-[620px] xl:w-[700px] h-auto"
+  >
+    <defs slot="defs">
+      <linearGradient id="hero-bird-light-desktop" x1="2%" y1="72%" x2="96%" y2="24%">
+        <stop offset="0%" stop-color="var(--color-fog)" stop-opacity="0.06" />
+        <stop offset="44%" stop-color="var(--color-hairline)" stop-opacity="0.22" />
+        <stop offset="78%" stop-color="var(--color-fog)" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="var(--color-surface)" stop-opacity="0.40" />
+      </linearGradient>
+      <radialGradient id="hero-bird-breath-desktop" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--color-mint)" stop-opacity="0.11" />
+        <stop offset="65%" stop-color="var(--color-teal)" stop-opacity="0.04" />
+        <stop offset="100%" stop-color="var(--color-teal)" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <ellipse slot="behind" cx="740" cy="485" rx="280" ry="320" transform="rotate(34 740 485)" fill="url(#hero-bird-breath-desktop)" />
+  </KovchegBird>
+  <KovchegBird
+    class="hidden lg:block pointer-events-none select-none absolute right-[max(19rem,calc((100vw-1320px)/2+20rem))] xl:right-[max(22rem,calc((100vw-1320px)/2+23.5rem))] top-[50%] -translate-y-[22%] w-[250px] xl:w-[290px] h-auto text-mint opacity-95"
+  />
+
+  <!-- Mobile bird stage lives in-flow inside the content column below so birds never overlap H1 on short viewports -->
+
+  <div class="relative z-10 w-full max-w-[1320px] mx-auto px-5 md:px-10 pt-[calc(100px+env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:pt-[88px] lg:pb-10 min-h-[100svh] lg:min-h-0 lg:flex-1 flex flex-col justify-between">
+    <div class="lg:hidden relative flex-1 min-h-[250px] w-full pointer-events-none select-none" aria-hidden="true">
+      <KovchegBird
+        fill="url(#hero-bird-light-mobile)"
+        class="absolute left-[calc(18vw-20px)] top-1/2 -translate-y-[44%] w-[103vw] max-w-[410px] h-auto"
+      >
+        <defs slot="defs">
+          <linearGradient id="hero-bird-light-mobile" x1="2%" y1="72%" x2="96%" y2="24%">
+            <stop offset="0%" stop-color="var(--color-fog)" stop-opacity="0.06" />
+            <stop offset="44%" stop-color="var(--color-hairline)" stop-opacity="0.24" />
+            <stop offset="78%" stop-color="var(--color-fog)" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="var(--color-surface)" stop-opacity="0.42" />
+          </linearGradient>
+          <radialGradient id="hero-bird-breath-mobile" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--color-mint)" stop-opacity="0.12" />
+            <stop offset="65%" stop-color="var(--color-teal)" stop-opacity="0.04" />
+            <stop offset="100%" stop-color="var(--color-teal)" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse slot="behind" cx="740" cy="485" rx="280" ry="320" transform="rotate(34 740 485)" fill="url(#hero-bird-breath-mobile)" />
+      </KovchegBird>
+      <KovchegBird
+        class="absolute left-[calc(3.5vw-20px)] top-1/2 -translate-y-[2%] w-[43.5vw] max-w-[180px] h-auto text-mint opacity-95"
+      />
+    </div>
+
+    <div class="pt-5 mb-3 lg:my-auto lg:py-8">
+      <h1 class="m-0 max-w-[540px] text-[clamp(29px,8.5vw,36px)] lg:text-[clamp(30px,4.1vw,54px)] leading-[1.06] font-medium tracking-[-0.03em]">
+        Лечение алкоголизма<br class="lg:hidden" /> и&nbsp;наркомании <span class="text-mint">без&nbsp;кодировок<br class="lg:hidden" /> и&nbsp;запретов</span>
+      </h1>
+
+      <p class="mt-4 max-w-[500px] text-[15.5px] lg:text-[16px] leading-[1.5] text-surface/95 text-balance">
+        Стационар и амбулаторное лечение в Самаре. Первичный разговор с психологом 15 минут бесплатно — можно не называть фамилию.
+      </p>
+
+      <div class="mt-6 lg:mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+        <a
+          href={SITE.phoneHref}
+          class="inline-flex items-center justify-center w-full sm:w-auto min-h-[54px] lg:min-h-[52px] px-7 rounded-[16px] lg:rounded-[15px] bg-mint hover:bg-mint/90 text-obsidian text-[15.5px] lg:text-[15px] font-medium transition-colors"
+        >
+          Позвонить нам
+        </a>
+        <button
+          type="button"
+          data-open-callback
+          data-callback-subject="Напишем текстом — без звонка"
+          data-callback-source="home-hero-quiet"
+          data-callback-channel="telegram"
+          data-callback-window="text-only"
+          class="inline-flex items-center justify-center w-full sm:w-auto min-h-[54px] lg:min-h-[52px] px-6 rounded-[16px] lg:rounded-[15px] bg-obsidian/15 hover:bg-obsidian/30 border border-surface/35 text-surface text-[15.5px] lg:text-[15px] font-medium transition-colors cursor-pointer"
+        >
+          Не могу говорить вслух
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-2 md:mt-8 pt-3.5 md:pt-5 border-t border-surface/20 flex flex-wrap items-center justify-between gap-2.5 md:gap-4 text-[13px] md:text-[14px] text-surface/95 tabular-nums">
+      <div class="hidden md:flex md:flex-wrap gap-x-6 gap-y-2">
+        <span><strong class="text-surface font-medium">34 года</strong> работы</span>
+        <span><strong class="text-surface font-medium">20 000+</strong> пациентов</span>
+        <a href="/reviews" class="hover:text-mint transition-colors">
+          <strong class="text-surface font-medium">{SITE.yandexRating}</strong> на Яндекс Картах
+        </a>
+        <span><strong class="text-surface font-medium">{SITE.chiefDoctorExperience}</strong> стаж главврача</span>
+      </div>
+      <a href="/legal" class="text-[13px] md:text-[14px] text-surface hover:text-mint underline underline-offset-4 transition-colors">
+        Проверить лицензию и ИНН →
+      </a>
+    </div>
+  </div>
+</section>

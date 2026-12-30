@@ -1,10 +1,14 @@
 ---
 import KovchegLogo from './KovchegLogo.astro';
+import KovchegBird from './KovchegBird.astro';
 import { FOOTER_LEGAL_LINKS, SITE } from '../data/site';
 ---
 
-<footer class="bg-midnight text-fog border-t border-white/10">
-  <div class="max-w-[1320px] mx-auto px-5 md:px-10 pt-11 pb-[calc(3rem+env(safe-area-inset-bottom))] lg:pb-10">
+<footer class="relative overflow-hidden bg-midnight text-fog border-t border-white/10">
+  <KovchegBird
+    class="pointer-events-none select-none absolute right-5 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] w-[230px] sm:w-[260px] md:-right-4 md:-bottom-12 md:w-[280px] lg:w-[330px] h-auto text-mint opacity-[0.06]"
+  />
+  <div class="relative z-10 max-w-[1320px] mx-auto px-5 md:px-10 pt-11 pb-[calc(3rem+env(safe-area-inset-bottom))] lg:pb-10">
     <!-- Main row: Phone accent on the left, Clinic address & contacts on the right -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pb-9 border-b border-white/15 items-start">
       <!-- Primary Focus: Brand + Hero Phone -->

@@ -1,4 +1,6 @@
 ---
+import KovchegBird from './KovchegBird.astro';
+
 interface Props {
   title: string;
   subtitle?: string;
@@ -8,8 +10,11 @@ interface Props {
 const { title, subtitle, subtitleNoWrap = false } = Astro.props;
 ---
 
-<section class="bg-fog border-b border-hairline pt-[calc(96px+env(safe-area-inset-top))] pb-9 md:pt-[112px] md:pb-11">
-  <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+<section class="relative overflow-hidden bg-fog border-b border-hairline pt-[calc(96px+env(safe-area-inset-top))] pb-9 md:pt-[112px] md:pb-11">
+  <KovchegBird
+    class="pointer-events-none select-none absolute -right-10 -bottom-10 md:-right-6 md:-bottom-12 w-[210px] sm:w-[270px] lg:w-[320px] h-auto text-pine opacity-[0.07]"
+  />
+  <div class="relative z-10 max-w-[1320px] mx-auto px-5 md:px-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       <div class:list={[Astro.slots.has('aside') ? 'lg:col-span-8' : 'lg:col-span-10']}>
         <h1 class:list={['type-display text-obsidian', Astro.slots.has('aside') ? 'max-w-[820px]' : 'max-w-[960px]']}>
