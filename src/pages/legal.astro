@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../data/site';
+import mediaData from '../data/media.json';
 
 interface AuthorityItem {
   name: string;
@@ -23,26 +24,7 @@ const sectionAnchors = [
   { href: '#documents', label: 'ЖНВЛП и документы' },
 ];
 
-const legalScans: LegalScan[] = [
-  {
-    src: '/images/legal/license-extract.jpg',
-    title: 'Выписка из реестра лицензий Росздравнадзора',
-    caption: 'Выписка из реестра лицензий',
-    alt: 'Выписка из реестра лицензий Росздравнадзора № Л041-01184-63/00301377 от 02.10.2015 для ООО МРЦ «Ковчег»',
-  },
-  {
-    src: '/images/legal/cert-inn.jpg',
-    title: 'Свидетельство о постановке на налоговый учёт (ИНН)',
-    caption: 'Свидетельство ИНН',
-    alt: 'Свидетельство о постановке на учёт в налоговом органе ООО МРЦ «Ковчег», ИНН 6318302420',
-  },
-  {
-    src: '/images/legal/cert-ogrn.jpg',
-    title: 'Свидетельство о внесении записи в ЕГРЮЛ (ОГРН)',
-    caption: 'Свидетельство ОГРН',
-    alt: 'Свидетельство о внесении записи в ЕГРЮЛ ООО МРЦ «Ковчег», ОГРН 1026301528483',
-  },
-];
+const legalScans: LegalScan[] = mediaData.legalScans;
 
 const authorities: AuthorityItem[] = [
   {

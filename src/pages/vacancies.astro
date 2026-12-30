@@ -2,25 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../data/site';
+import vacanciesData from '../data/vacancies.json';
 
-const reserveRoles = [
-  {
-    title: 'Врачи психиатры-наркологи',
-    note: 'Ведение пациентов в стационаре, диагностика и групповая терапия.',
-  },
-  {
-    title: 'Клинические психологи',
-    note: 'Индивидуальные и семейные консультации, работа с мотивацией и срывами.',
-  },
-  {
-    title: 'Консультанты по химической зависимости',
-    note: 'Сопровождение пациентов в рамках 14-дневной программы реабилитации.',
-  },
-  {
-    title: 'Медицинский персонал',
-    note: 'Дежурство в стационаре, выполнение назначений врача и уход за пациентами.',
-  },
-];
+const reserveRoles = vacanciesData.roles;
 ---
 
 <BaseLayout
@@ -29,7 +13,7 @@ const reserveRoles = [
 >
   <PageHero
     title="Вакансии"
-    subtitle="В настоящее время открытых вакансий в МРЦ «Ковчег» нет."
+    subtitle={vacanciesData.statusSubtitle}
   />
 
   <!-- Кадровый резерв -->
@@ -38,10 +22,10 @@ const reserveRoles = [
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div class="lg:col-span-5">
           <h2 id="vacancies-reserve-heading" class="type-h2 text-obsidian">
-            Кадровый резерв
+            {vacanciesData.sectionTitle}
           </h2>
           <p class="mt-3 text-[15px] text-sage-ink leading-relaxed max-w-[440px]">
-            Мы сохраняем резюме профильных специалистов и связываемся напрямую, когда в клинике открывается подходящая позиция.
+            {vacanciesData.sectionNote}
           </p>
           <a
             href="/team"

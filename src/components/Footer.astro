@@ -55,6 +55,8 @@ import { FOOTER_LEGAL_LINKS, SITE } from '../data/site';
             {SITE.messengers.map((m) => (
               <a
                 href={m.href}
+                target={m.href.startsWith('http') ? '_blank' : undefined}
+                rel={m.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 class="inline-flex items-center justify-center h-9 px-3.5 rounded-[10px] border border-white/15 bg-white/[0.05] hover:border-mint/60 hover:text-mint text-[13px] font-medium text-fog transition-colors"
               >
                 {m.label}

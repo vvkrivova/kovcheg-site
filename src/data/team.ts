@@ -1,3 +1,5 @@
+import teamData from './team.json';
+
 export type SpecialistGroup = 'doctors' | 'psychologists' | 'consultants' | 'nursing';
 
 export interface SpecialistGroupMeta {
@@ -33,147 +35,74 @@ export interface Specialist {
   documentsLinkLabel?: string;
 }
 
-export const SPECIALISTS: Specialist[] = [
-  {
-    slug: 'golomazov',
-    index: '01',
-    initials: 'А. В. Г.',
-    photo: '/images/doctors/golomazov.jpg',
-    photoClass: 'object-[50%_12%]',
-    shortName: 'Голомазов А. В.',
-    fullName: 'Голомазов Александр Владимирович',
-    role: 'Главный врач, психиатр-нарколог, психотерапевт',
-    badge: 'Главный врач',
-    experience: 'стаж 47 лет',
-    experienceValue: '47 лет',
-    hours: '12:00–17:00',
-    group: 'doctors',
-    featuredOnHome: true,
-    documentsLinkLabel: 'Диплом и сертификаты',
-    documents: [
-      'Диплом врача',
-      'Сертификат по психиатрии-наркологии, 2020',
-      'Сертификат, 2022 (лист 1)',
-      'Сертификат, 2022 (лист 2)',
-    ],
-  },
-  {
-    slug: 'berezhnaya',
-    index: '02',
-    initials: 'И. Б.',
-    photo: '/images/doctors/berezhnaya.jpg',
-    photoClass: 'object-[50%_18%]',
-    shortName: 'Бережная Ирина',
-    fullName: 'Бережная Ирина',
-    role: 'Психолог',
-    experience: 'стаж 12 лет',
-    experienceValue: '12 лет',
-    hours: '09:00–15:00',
-    group: 'psychologists',
-    featuredOnHome: true,
-    documentsLinkLabel: 'Документы',
-    documents: ['Документы об образовании и квалификации'],
-  },
-  {
-    slug: 'yakovlev',
-    index: '03',
-    initials: 'А. Я.',
-    photo: '/images/doctors/yakovlev.jpg',
-    photoClass: 'object-[50%_16%]',
-    shortName: 'Яковлев Алексей',
-    fullName: 'Яковлев Алексей',
-    role: 'Клинический психолог',
-    experience: 'стаж 8 лет',
-    experienceValue: '8 лет',
-    group: 'psychologists',
-    featuredOnHome: true,
-    documentsLinkLabel: 'Диплом и удостоверение',
-    documents: ['Диплом о высшем образовании', 'Удостоверение о повышении квалификации'],
-  },
-  {
-    slug: 'chernopyatov',
-    index: '04',
-    initials: 'Ю. Ч.',
-    photo: '/images/doctors/chernopyatov.jpg',
-    photoClass: 'object-[50%_16%]',
-    shortName: 'Чернопятов Юрий',
-    fullName: 'Чернопятов Юрий',
-    role: 'Психолог',
-    group: 'psychologists',
-  },
-  {
-    slug: 'frolova',
-    index: '05',
-    initials: 'В. Ф.',
-    photo: '/images/doctors/frolova.jpg',
-    photoClass: 'object-[50%_18%]',
-    shortName: 'Фролова Виктория',
-    fullName: 'Фролова Виктория',
-    role: 'Психолог',
-    group: 'psychologists',
-  },
-  {
-    slug: 'shuvalova',
-    index: '06',
-    initials: 'А. Ш.',
-    photo: '/images/doctors/shuvalova.jpg',
-    photoClass: 'object-[50%_16%]',
-    shortName: 'Шувалова Анна',
-    fullName: 'Шувалова Анна',
-    role: 'Консультант',
-    group: 'consultants',
-  },
-  {
-    slug: 'kholmyanskaya',
-    index: '07',
-    initials: 'А. Х.',
-    photo: '/images/doctors/kholmyanskaya.jpg',
-    photoClass: 'object-[50%_16%]',
-    shortName: 'Холмянская Анна',
-    fullName: 'Холмянская Анна',
-    role: 'Консультант',
-    experience: 'стаж 10 лет',
-    experienceValue: '10 лет',
-    group: 'consultants',
-  },
-  {
-    slug: 'gushchin',
-    index: '08',
-    initials: 'М. Г.',
-    photo: '/images/doctors/gushchin.jpg',
-    photoClass: 'object-[50%_14%]',
-    shortName: 'Гущин Максим',
-    fullName: 'Гущин Максим',
-    role: 'Консультант',
-    experience: 'стаж 10 лет',
-    experienceValue: '10 лет',
-    group: 'consultants',
-  },
-  {
-    slug: 'oreshin',
-    index: '09',
-    initials: 'С. О.',
-    photo: '/images/doctors/oreshin.jpg',
-    photoClass: 'object-[50%_18%]',
-    shortName: 'Орешин Сергей',
-    fullName: 'Орешин Сергей',
-    role: 'Консультант',
-    group: 'consultants',
-  },
-  {
-    slug: 'lifanova',
-    index: '10',
-    initials: 'И. Л.',
-    photo: '/images/doctors/lifanova.jpg',
-    photoClass: 'object-[50%_18%]',
-    shortName: 'Лифанова Ирина Александровна',
-    fullName: 'Лифанова Ирина Александровна',
-    role: 'Старшая медсестра',
-    experience: 'стаж 35 лет',
-    experienceValue: '35 лет',
-    group: 'nursing',
-  },
-];
+const VALID_GROUPS = new Set<SpecialistGroup>(['doctors', 'psychologists', 'consultants', 'nursing']);
+
+const CYR_MAP: Record<string, string> = {
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z',
+  и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r',
+  с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch',
+  ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya',
+};
+
+function slugifyName(name: string, fallbackIdx: number): string {
+  const out = name
+    .toLowerCase()
+    .split('')
+    .map((ch) => CYR_MAP[ch] ?? ch)
+    .join('')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return out || `specialist-${fallbackIdx + 1}`;
+}
+
+function initialsFromName(fullName: string): string {
+  const parts = fullName.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'К.';
+  if (parts.length === 1) return `${parts[0][0]}.`;
+  return parts
+    .slice(1)
+    .concat(parts[0])
+    .map((p) => `${p[0]}.`)
+    .join(' ');
+}
+
+const usedSlugs = new Set<string>();
+
+export const SPECIALISTS: Specialist[] = teamData.specialists.map((item, idx) => {
+  const baseSlug = item.slug?.trim() || slugifyName(item.fullName, idx);
+  let slug = baseSlug;
+  let suffix = 2;
+  while (usedSlugs.has(slug)) {
+    slug = `${baseSlug}-${suffix++}`;
+  }
+  usedSlugs.add(slug);
+
+  const group: SpecialistGroup = VALID_GROUPS.has(item.group as SpecialistGroup)
+    ? (item.group as SpecialistGroup)
+    : 'consultants';
+  const expVal = item.experienceValue?.trim() || undefined;
+  const expText = expVal ? `стаж ${expVal}` : item.experience?.trim() || undefined;
+  const docs = (item.documents ?? []).map((d) => d.trim()).filter(Boolean);
+
+  return {
+    slug,
+    index: item.index?.trim() || String(idx + 1).padStart(2, '0'),
+    initials: item.initials?.trim() || initialsFromName(item.fullName),
+    photo: item.photo,
+    photoClass: item.photoClass?.trim() || 'object-[50%_18%]',
+    shortName: item.shortName?.trim() || item.fullName,
+    fullName: item.fullName,
+    role: item.role,
+    badge: item.badge?.trim() || undefined,
+    experience: expText,
+    experienceValue: expVal,
+    hours: item.hours?.trim() || undefined,
+    group,
+    featuredOnHome: Boolean(item.featuredOnHome),
+    documentsLinkLabel: item.documentsLinkLabel?.trim() || undefined,
+    documents: docs.length > 0 ? docs : undefined,
+  };
+});
 
 export const HOME_SPECIALISTS = SPECIALISTS.filter((s) => s.featuredOnHome);
 

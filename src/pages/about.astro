@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../data/site';
+import mediaData from '../data/media.json';
 
 const methods = [
   {
@@ -22,22 +23,7 @@ const methods = [
   },
 ];
 
-const patientLetters = [
-  {
-    title: 'Письмо отцу',
-    pages: [
-      { label: 'Страница 1', src: '/images/letters/pismo-otcu-1.jpg', alt: 'Письмо отцу — страница 1' },
-      { label: 'Страница 2', src: '/images/letters/pismo-otcu-2.jpg', alt: 'Письмо отцу — страница 2' },
-    ],
-  },
-  {
-    title: 'Письмо в детство',
-    pages: [
-      { label: 'Страница 1', src: '/images/letters/pismo-v-detstvo-1.jpg', alt: 'Письмо в детство — страница 1' },
-      { label: 'Страница 2', src: '/images/letters/pismo-v-detstvo-2.jpg', alt: 'Письмо в детство — страница 2' },
-    ],
-  },
-];
+const patientLetters = mediaData.patientLetters;
 ---
 
 <BaseLayout

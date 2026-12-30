@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import PhotoLightbox from '../components/PhotoLightbox.astro';
+import mediaData from '../data/media.json';
 
 const included = [
   'Индивидуальная программа реабилитации по модели «Миннесота»',
@@ -13,28 +14,7 @@ const included = [
   'Ежедневная групповая терапия и выездные группы поддержки',
 ];
 
-const clinicPhotos = [
-  {
-    src: '/images/clinic/ward-lux.jpg',
-    title: 'Одноместная палата «Люкс»',
-    alt: 'Одноместная палата стационара МРЦ «Ковчег» с кроватью, холодильником и кондиционером',
-  },
-  {
-    src: '/images/clinic/ward-double.jpg',
-    title: 'Двухместная палата стационара',
-    alt: 'Светлая двухместная палата в стационаре МРЦ «Ковчег»',
-  },
-  {
-    src: '/images/clinic/dining-room.jpg',
-    title: 'Столовая клиники',
-    alt: 'Столовая стационара МРЦ «Ковчег» для трёхразового питания',
-  },
-  {
-    src: '/images/clinic/clinic-hall.jpg',
-    title: 'Холл и зона отдыха',
-    alt: 'Холл и зона отдыха клиники «Ковчег» с диваном и аквариумом',
-  },
-];
+const clinicPhotos = mediaData.rehabPhotos;
 
 const conditions = [
   'Комфортные палаты',

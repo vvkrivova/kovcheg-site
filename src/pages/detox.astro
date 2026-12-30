@@ -4,29 +4,9 @@ import PageHero from '../components/PageHero.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import PhotoLightbox from '../components/PhotoLightbox.astro';
 import { SITE } from '../data/site';
+import mediaData from '../data/media.json';
 
-const detoxPhotos = [
-  {
-    src: '/images/clinic/medical-check.jpg',
-    title: 'Осмотр и измерение давления на приёме',
-    alt: 'Первичный медицинский осмотр пациента и измерение давления в МРЦ «Ковчег»',
-  },
-  {
-    src: '/images/clinic/procedure-room.jpg',
-    title: 'Процедурный кабинет и медицинский пост',
-    alt: 'Процедурный кабинет МРЦ «Ковчег» с медицинским оборудованием и тонометром',
-  },
-  {
-    src: '/images/clinic/ward-lux.jpg',
-    title: 'Одноместная палата стационара',
-    alt: 'Комфортная одноместная палата стационара МРЦ «Ковчег»',
-  },
-  {
-    src: '/images/clinic/clinic-reception.jpg',
-    title: 'Медицинское отделение и кабинет приёма врача',
-    alt: 'Вход в медицинское отделение и кабинет приёма врача МРЦ «Ковчег»',
-  },
-];
+const detoxPhotos = mediaData.detoxPhotos;
 
 const steps = [
   {
