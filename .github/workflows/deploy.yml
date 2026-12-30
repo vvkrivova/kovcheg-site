@@ -34,6 +34,7 @@ jobs:
         env:
           ASTRO_SITE: https://vvkrivova.github.io
           ASTRO_BASE: /kovcheg-site
+          ASTRO_NOINDEX: '1'
         run: npm run build
 
       - name: Upload Pages artifact

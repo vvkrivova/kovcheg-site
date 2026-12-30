@@ -27,6 +27,12 @@ const siteOrigin = Astro.site ?? new URL('https://kovcheg-samara.ru');
 const canonicalUrl = new URL(currentPath, siteOrigin).toString();
 const ogImageUrl = new URL(`${basePrefix}/og-image.png`, siteOrigin).toString();
 const fullTitle = `${title} — ${SITE.shortLegalName}`;
+const productionHosts = new Set(['kovcheg-samara.ru', 'www.kovcheg-samara.ru']);
+const noindexEnv = String(import.meta.env.ASTRO_NOINDEX ?? '').toLowerCase();
+const isNoindex =
+  noindexEnv === '1' ||
+  noindexEnv === 'true' ||
+  !productionHosts.has(siteOrigin.hostname.toLowerCase());
 ---
 
 <!doctype html>
@@ -40,6 +46,7 @@ const fullTitle = `${title} — ${SITE.shortLegalName}`;
     <link rel="preload" href={fontLat500} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {isNoindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:site_name" content={SITE.shortLegalName} />
     <meta property="og:locale" content="ru_RU" />
