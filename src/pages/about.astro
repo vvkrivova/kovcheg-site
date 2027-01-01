@@ -2,7 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../data/site';
+import { CHIEF_DOCTOR } from '../data/team';
+import homeData from '../data/home.json';
 import mediaData from '../data/media.json';
+
+const chiefDoctor = CHIEF_DOCTOR;
+const yearsValue = homeData.hero.yearsValue;
+const patientsValue = homeData.hero.patientsValue;
 
 const methods = [
   {
@@ -28,11 +34,15 @@ const patientLetters = mediaData.patientLetters;
 
 <BaseLayout
   title="О центре"
-  description="Клиника лечения зависимостей в Самаре МРЦ «Ковчег». Основан 3 июня 1992 года, более 20 000 пациентов и круглосуточное медицинское наблюдение."
+  description={`Клиника лечения зависимостей в Самаре МРЦ «Ковчег». Основан 3 июня ${SITE.foundedYear} года, более 20 000 пациентов и круглосуточное медицинское наблюдение.`}
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'О центре', href: '/about/' },
+  ]}
 >
   <PageHero
     title="Клиника лечения зависимостей в Самаре МРЦ «Ковчег»"
-    subtitle="Более 30 лет помогаем людям справиться с зависимостями и начать трезвую жизнь."
+    subtitle={`${yearsValue} помогаем людям справиться с зависимостями и начать трезвую жизнь.`}
   />
 
   <!-- Факты + специализация с портретом главврача + география -->
@@ -41,15 +51,15 @@ const patientLetters = mediaData.patientLetters;
       <!-- Строка фактов (компактная 2+1 на мобильном, 3 в ряд на десктопе) -->
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-5 md:gap-8 pb-8 md:pb-10 border-b border-hairline">
         <div>
-          <div class="type-kpi text-obsidian">3 июня 1992</div>
+          <div class="type-kpi text-obsidian">3 июня {SITE.foundedYear}</div>
           <p class="text-[13.5px] md:text-[14px] text-sage-ink mt-1.5">основан центр в Самаре</p>
         </div>
         <div>
-          <div class="type-kpi text-obsidian">20 000+</div>
-          <p class="text-[13.5px] md:text-[14px] text-sage-ink mt-1.5">пациентов за 30+ лет</p>
+          <div class="type-kpi text-obsidian">{patientsValue}</div>
+          <p class="text-[13.5px] md:text-[14px] text-sage-ink mt-1.5">пациентов за {yearsValue}</p>
         </div>
         <div class="col-span-2 sm:col-span-1 pt-4 sm:pt-0 border-t sm:border-t-0 border-hairline/70">
-          <a href="/reviews" class="group inline-block">
+          <a href="/reviews/" class="group inline-block">
             <div class="type-kpi text-obsidian group-hover:text-pine transition-colors">{SITE.yandexRating}</div>
             <p class="text-[13.5px] md:text-[14px] text-sage-ink mt-1.5 group-hover:text-obsidian transition-colors">
               рейтинг на Яндекс Картах →
@@ -62,33 +72,39 @@ const patientLetters = mediaData.patientLetters;
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
         <div class="lg:col-span-7 rounded-[22px] bg-fog/55 border border-hairline p-5 md:p-7 flex flex-col justify-center">
           <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-5 md:gap-6 items-center">
-            <a
-              href="/team/golomazov"
-              class="block w-full aspect-[4/3] sm:aspect-[3/4] overflow-hidden rounded-[16px] border border-hairline bg-surface hover:border-pine transition-colors"
-            >
-              <img
-                src="/images/doctors/golomazov.jpg"
-                alt="Голомазов Александр Владимирович — главный врач МРЦ «Ковчег»"
-                loading="eager"
-                decoding="async"
-                class="w-full h-full object-cover object-[50%_12%]"
-              />
-            </a>
+            {chiefDoctor && (
+              <a
+                href={`/team/${chiefDoctor.slug}/`}
+                class="block w-full aspect-[4/3] sm:aspect-[3/4] overflow-hidden rounded-[16px] border border-hairline bg-surface hover:border-pine transition-colors"
+              >
+                <img
+                  src={chiefDoctor.photo}
+                  alt={`${chiefDoctor.fullName} — главный врач МРЦ «Ковчег»`}
+                  width="900"
+                  height="1200"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  class:list={['w-full h-full object-cover', chiefDoctor.photoClass ?? 'object-[50%_12%]']}
+                />
+              </a>
+            )}
 
             <div class="space-y-3">
               <h2 class="text-[21px] md:text-[23px] leading-[1.2] font-medium tracking-[-0.02em] text-obsidian">
-                Специализация с 1992 года
+                Специализация с {SITE.foundedYear} года
               </h2>
               <p class="text-[15px] text-sage-ink leading-relaxed">
-                Специализацией центра является лечение алкоголизма и созависимости (с 1992 года), а также медицинская реабилитация при наркомании.
+                Специализацией центра является лечение алкоголизма и созависимости (с {SITE.foundedYear} года), а также медицинская реабилитация при наркомании.
               </p>
-              <p class="text-[15px] text-sage-ink leading-relaxed">
-                Клиника работает под руководством главного врача{' '}
-                <a href="/team/golomazov" class="text-obsidian font-medium underline underline-offset-4 decoration-hairline hover:text-pine hover:decoration-pine transition-colors">
-                  Александра Владимировича Голомазова
-                </a>{' '}
-                (стаж 47 лет).
-              </p>
+              {chiefDoctor && (
+                <p class="text-[15px] text-sage-ink leading-relaxed">
+                  Клиника работает под руководством главного врача{' '}
+                  <a href={`/team/${chiefDoctor.slug}/`} class="text-obsidian font-medium underline underline-offset-4 decoration-hairline hover:text-pine hover:decoration-pine transition-colors">
+                    {chiefDoctor.fullName}
+                  </a>{chiefDoctor.experience ? ` (${chiefDoctor.experience})` : ''}.
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -116,7 +132,7 @@ const patientLetters = mediaData.patientLetters;
       <div class="flex flex-wrap items-end justify-between gap-4 mb-6 md:mb-8">
         <h2 id="about-methods-heading" class="type-h2 text-surface">Наши методы</h2>
         <a
-          href="/prices"
+          href="/prices/"
           class="text-[14px] font-medium text-mint hover:text-surface underline underline-offset-4 transition-colors"
         >
           Посмотреть цены →
@@ -190,6 +206,8 @@ const patientLetters = mediaData.patientLetters;
                     <img
                       src={page.src}
                       alt={page.alt}
+                      width="1050"
+                      height="1470"
                       loading="lazy"
                       decoding="async"
                       class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-200"
@@ -231,7 +249,7 @@ const patientLetters = mediaData.patientLetters;
         </button>
       </div>
 
-      <div id="letter-lightbox-body" class="overflow-y-auto p-3 sm:p-5 bg-fog/55 flex-1">
+      <div id="letter-lightbox-body" tabindex="0" aria-label="Область просмотра страницы письма" class="overflow-y-auto p-3 sm:p-5 bg-fog/55 flex-1">
         <img
           id="letter-lightbox-img"
           alt=""
@@ -243,19 +261,21 @@ const patientLetters = mediaData.patientLetters;
         <button
           type="button"
           id="letter-prev"
-          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+          aria-disabled="false"
+          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer aria-disabled:opacity-35 aria-disabled:cursor-not-allowed"
         >
           ← Назад
         </button>
 
-        <span id="letter-counter" class="text-[13px] font-medium text-sage-ink tabular-nums">
+        <span id="letter-counter" aria-live="polite" aria-atomic="true" class="text-[13px] font-medium text-sage-ink tabular-nums">
           1 / 2
         </span>
 
         <button
           type="button"
           id="letter-next"
-          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+          aria-disabled="false"
+          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer aria-disabled:opacity-35 aria-disabled:cursor-not-allowed"
         >
           Дальше →
         </button>
@@ -295,9 +315,11 @@ const patientLetters = mediaData.patientLetters;
   let activeGroupItems: Array<{ src: string; title: string }> = [];
   let activeIndex = 0;
 
-  const renderLightboxPage = (idx: number) => {
+  const renderLightboxPage = (idx: number, force = false) => {
     if (!lbImg || !activeGroupItems.length) return;
-    activeIndex = Math.max(0, Math.min(activeGroupItems.length - 1, idx));
+    const clamped = Math.max(0, Math.min(activeGroupItems.length - 1, idx));
+    if (!force && clamped === activeIndex && lbImg.getAttribute('src')) return;
+    activeIndex = clamped;
     const item = activeGroupItems[activeIndex];
     lbImg.src = item.src;
     lbImg.alt = item.title;
@@ -306,8 +328,8 @@ const patientLetters = mediaData.patientLetters;
     lbImg.classList.add('kovcheg-fade-in');
     if (lbTitle) lbTitle.textContent = item.title;
     if (lbCounter) lbCounter.textContent = `${activeIndex + 1} / ${activeGroupItems.length}`;
-    if (lbPrev) lbPrev.disabled = activeIndex === 0;
-    if (lbNext) lbNext.disabled = activeIndex === activeGroupItems.length - 1;
+    if (lbPrev) lbPrev.setAttribute('aria-disabled', String(activeIndex === 0));
+    if (lbNext) lbNext.setAttribute('aria-disabled', String(activeIndex === activeGroupItems.length - 1));
     if (lbBody) lbBody.scrollTop = 0;
   };
 
@@ -323,22 +345,26 @@ const patientLetters = mediaData.patientLetters;
         title: b.dataset.letterTitle || 'Письмо пациента',
       }));
       const startIdx = Math.max(0, groupBtns.indexOf(btn));
-      renderLightboxPage(startIdx);
+      renderLightboxPage(startIdx, true);
       lightbox.showModal();
     });
   });
 
-  lbPrev?.addEventListener('click', () => renderLightboxPage(activeIndex - 1));
-  lbNext?.addEventListener('click', () => renderLightboxPage(activeIndex + 1));
+  lbPrev?.addEventListener('click', () => {
+    if (activeIndex > 0) renderLightboxPage(activeIndex - 1);
+  });
+  lbNext?.addEventListener('click', () => {
+    if (activeIndex < activeGroupItems.length - 1) renderLightboxPage(activeIndex + 1);
+  });
   lbClose?.addEventListener('click', () => lightbox?.close());
 
   lightbox?.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      renderLightboxPage(activeIndex - 1);
+      if (activeIndex > 0) renderLightboxPage(activeIndex - 1);
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      renderLightboxPage(activeIndex + 1);
+      if (activeIndex < activeGroupItems.length - 1) renderLightboxPage(activeIndex + 1);
     }
   });
 

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+
+const quickLinks = [
+  { href: '/', label: 'На главную' },
+  { href: '/rehab/', label: 'Реабилитация 14 дней' },
+  { href: '/detox/', label: 'Вывод из запоя' },
+  { href: '/prices/', label: 'Прейскурант' },
+  { href: '/team/', label: 'Врачи клиники' },
+  { href: '/contacts/', label: 'Контакты и схема проезда' },
+];
+---
+
+<BaseLayout
+  title="Страница не найдена (404)"
+  description={`Запрошенная страница на сайте ${SITE.shortLegalName} не найдена. Перейдите на главную или позвоните по круглосуточной линии ${SITE.phoneDisplay}.`}
+  noindex={true}
+>
+  <PageHero
+    title="Страница не найдена"
+    subtitle="Возможно, адрес устарел или в нём опечатка. Нужный раздел можно открыть ниже или сразу позвонить в клинику."
+  >
+    <Fragment slot="actions">
+      <a
+        href="/"
+        class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-[14px] bg-pine hover:bg-obsidian text-surface text-[15px] font-medium transition-colors"
+      >
+        На главную
+      </a>
+      <a
+        href={SITE.phoneHref}
+        class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-[14px] bg-surface border border-hairline hover:border-pine text-obsidian text-[15px] font-medium tabular-nums transition-colors"
+      >
+        {SITE.phoneDisplay}
+      </a>
+      <button
+        type="button"
+        data-open-callback
+        data-callback-subject="Бесплатная консультация — 15 минут"
+        data-callback-source="404-page"
+        class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[15px] font-medium transition-colors cursor-pointer"
+      >
+        Оставить заявку
+      </button>
+    </Fragment>
+  </PageHero>
+
+  <section class="bg-surface py-12 md:py-16">
+    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+      <h2 class="type-h3 text-obsidian mb-5">Основные разделы сайта</h2>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 list-none m-0 p-0">
+        {quickLinks.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="flex items-center justify-between gap-3 rounded-[16px] bg-fog/55 border border-hairline hover:border-pine px-5 py-4 text-[15px] font-medium text-obsidian hover:text-pine transition-colors"
+            >
+              <span>{item.label}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

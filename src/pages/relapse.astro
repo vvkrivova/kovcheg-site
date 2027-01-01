@@ -2,47 +2,66 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import {
+  extractBaseAmount,
+  extractFromPrice,
+  getPrice,
+  getPriceDuration,
+} from '../data/prices';
+
+const primaryPrice = getPrice('primary-consultation', '3 500 ₽');
+const detoxFrom = extractFromPrice(
+  getPrice('detox-outpatient', '5 000 / 8 000 / 20 000 / 40 000 ₽'),
+  'от 5 000 ₽',
+);
+const rehabPrice = getPrice('rehab-14-days', '126 000 ₽');
+const rehabDuration = getPriceDuration('rehab-14-days', '14 дней');
+const groupPrice = extractBaseAmount(getPrice('group-after-discharge', '2 000 ₽ за занятие'), '2 000 ₽');
+const afterDischargeConsultPrice = getPrice('consultation-after-discharge', '5 000 ₽');
+const outpatientProgramPrice = getPrice('outpatient-program', '70 000 ₽');
+const phonePrice = getPrice('phone-psychologist', 'бесплатно');
+const phoneDuration = getPriceDuration('phone-psychologist', '15 минут');
 
 const relapseSteps = [
   {
     num: '01',
     title: 'Консультация',
     text: 'Приходит сам человек или его близкий. Врач психиатр-нарколог разбирается в ситуации и предлагает формат лечения.',
-    cta: '3\u00A0500\u00A0₽ →',
-    href: '/consultations',
+    cta: `${primaryPrice} →`,
+    href: '/consultations/',
   },
   {
     num: '02',
     title: 'Вывод из запоя',
     text: 'Амбулаторно или в стационаре, от 1 до 10 дней. Перед капельницей врач психиатр-нарколог осматривает человека.',
-    cta: 'от 5\u00A0000\u00A0₽ →',
-    href: '/detox',
+    cta: `${detoxFrom} →`,
+    href: '/detox/',
   },
   {
     num: '03',
     title: 'Реабилитация или группа',
     text: 'Реабилитация в стационаре 14 дней, а после выписки — группа, которую ведёт врач психиатр-нарколог.',
-    cta: '14 дней · 126\u00A0000\u00A0₽ →',
-    href: '/rehab',
+    cta: `${rehabDuration} · ${rehabPrice} →`,
+    href: '/rehab/',
   },
 ];
 
 const afterDischargePrices = [
   {
     name: 'Группа с врачом психиатром-наркологом после выписки, 3 часа, 1 раз в неделю',
-    price: '2\u00A0000\u00A0₽',
+    price: groupPrice,
   },
   {
     name: 'Консультация психиатра-нарколога после выписки',
-    price: '5\u00A0000\u00A0₽',
+    price: afterDischargeConsultPrice,
   },
   {
     name: 'Амбулаторная программа: 35 занятий групповой терапии (КПТ), 2 раза в неделю',
-    price: '70\u00A0000\u00A0₽',
+    price: outpatientProgramPrice,
   },
   {
-    name: 'Разговор с психологом по телефону, 15 минут',
-    price: 'бесплатно',
+    name: `Разговор с психологом по телефону, ${phoneDuration}`,
+    price: phonePrice,
     isFree: true,
   },
 ];
@@ -51,6 +70,10 @@ const afterDischargePrices = [
 <BaseLayout
   title="Что делать при срыве"
   description="Срыв не значит, что всё было зря. Почему кодировка держит только до поры и с чего начать восстановление в МРЦ «Ковчег» в Самаре."
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Что делать при срыве', href: '/relapse/' },
+  ]}
 >
   <PageHero
     title="Что делать при срыве?"
@@ -152,7 +175,7 @@ const afterDischargePrices = [
             Срыв чаще случается в обычной жизни, поэтому главная работа начинается после выписки.
           </p>
           <a
-            href="/prices"
+            href="/prices/"
             class="inline-block pt-1 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
           >
             Посмотреть все цены →
@@ -180,7 +203,7 @@ const afterDischargePrices = [
     </div>
   </section>
 
-  <ContactBlock sourcePage="/relapse" />
+  <ContactBlock sourcePage="/relapse/" />
 </BaseLayout>
 
 <style>

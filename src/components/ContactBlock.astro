@@ -4,10 +4,9 @@ import { SITE } from '../data/site';
 
 interface Props {
   sourcePage?: string;
-  formOnly?: boolean;
 }
 
-const { sourcePage = '/', formOnly = false } = Astro.props;
+const { sourcePage = '/' } = Astro.props;
 ---
 
 <section id="contact-form" class="obsidian-atmosphere text-surface py-14 md:py-18 scroll-mt-20">
@@ -19,50 +18,40 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
           <div class="space-y-3">
             <h2 class="type-h2 text-surface">Расскажите о своей ситуации</h2>
             <p class="text-[15px] text-fog leading-relaxed">
-              {formOnly
-                ? 'Оставьте номер — специалист клиники свяжется удобным для вас способом. Первичный разговор 15 минут бесплатно.'
-                : 'Первичный разговор 15 минут бесплатно. Отвечает специалист клиники — можно выбрать звонок или тихий ответ текстом.'}
+              Первичный разговор 15 минут бесплатно. Отвечает специалист клиники — можно выбрать звонок или тихий ответ текстом.
             </p>
           </div>
 
-          {formOnly ? (
-            <ul class="pt-5 border-t border-surface/25 text-[14px] text-fog space-y-2.5 leading-relaxed">
-              <li class="text-surface font-medium">Анонимно — можно не называть фамилию</li>
-              <li>Без постановки на наркологический учёт (323-ФЗ)</li>
-              <li>Отвечает специалист клиники, не колл-центр</li>
-            </ul>
-          ) : (
-            <>
-              <div class="hidden lg:block">
-                <a
-                  href={SITE.phoneHref}
-                  class="inline-block text-[28px] font-medium text-surface tabular-nums tracking-[-0.02em] hover:text-mint transition-colors"
-                >
-                  {SITE.phoneDisplay}
-                </a>
-              </div>
+          <div class="hidden lg:block">
+            <a
+              href={SITE.phoneHref}
+              class="inline-block text-[28px] font-medium text-surface tabular-nums tracking-[-0.02em] hover:text-mint transition-colors"
+            >
+              {SITE.phoneDisplay}
+            </a>
+          </div>
 
-              <div class="hidden lg:block pt-5 border-t border-surface/25 text-[14px] text-fog space-y-2 leading-relaxed">
-                <p class="text-surface font-medium">{SITE.address}</p>
-                <p>
-                  Телефон: <span class="text-surface font-medium">круглосуточно</span> · Клиника:{' '}
-                  <span class="text-surface font-medium">{SITE.clinicHoursShort}</span>
-                </p>
-                <p>
-                  Email:{' '}
-                  <a href={`mailto:${SITE.email}`} class="text-surface underline underline-offset-4 hover:text-mint transition-colors">
-                    {SITE.email}
-                  </a>
-                </p>
-              </div>
-            </>
-          )}
+          <div class="hidden lg:block pt-5 border-t border-surface/25 text-[14px] text-fog space-y-2 leading-relaxed">
+            <p class="text-surface font-medium">{SITE.address}</p>
+            <p>
+              Телефон: <span class="text-surface font-medium">круглосуточно</span> · Клиника:{' '}
+              <span class="text-surface font-medium">{SITE.clinicHoursShort}</span>
+            </p>
+            {SITE.emailParts && (
+              <p>
+                Email:{' '}
+                <a href={`mailto:${SITE.email}`} class="text-surface underline underline-offset-4 hover:text-mint transition-colors">
+                  {SITE.email}
+                </a>
+              </p>
+            )}
+          </div>
         </div>
       </div>
 
       <!-- Right callback form card (phone-first + safe window + in-place confirmation) -->
       <div data-lead-card class="lg:col-span-7 bg-surface text-obsidian rounded-[22px] p-6 md:p-8 border border-hairline">
-        <form class="kovcheg-lead-form space-y-4" data-source-page={sourcePage} novalidate>
+        <form class="kovcheg-lead-form space-y-4" data-source-page={sourcePage} data-clinic-phone={SITE.phoneDisplay} novalidate>
           <div>
             <label for="contact-phone" class="block text-[14px] font-medium text-obsidian mb-1.5">
               Телефон <span class="text-pine">*</span>
@@ -164,7 +153,7 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
               <span>Даю согласие на обработку персональных данных.</span>
             </label>
             <p class="mt-1 pl-[26px] text-[12px]">
-              <a href="/legal#privacy" class="text-pine underline underline-offset-2 hover:text-obsidian transition-colors">
+              <a href="/legal/#privacy" class="text-pine underline underline-offset-2 hover:text-obsidian transition-colors">
                 Подробнее в политике обработки персональных данных
               </a>
             </p>
@@ -173,11 +162,11 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
             </div>
           </div>
 
-          <div class="lead-status hidden rounded-[12px] px-4 py-3 text-[14px]" role="status" aria-live="polite"></div>
+          <p class="rounded-[12px] bg-error/6 border border-error/30 px-4 py-3 text-[13px] font-medium text-error leading-relaxed" data-general-err role="alert" hidden></p>
 
           <button
             type="submit"
-            class="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[15px] font-medium transition-colors cursor-pointer"
+            class="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[15px] font-medium transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
           >
             Оставить заявку
           </button>
@@ -193,12 +182,14 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
   import {
     submitLead,
     formatLeadConfirmation,
-    CHANNEL_HINTS,
+    formatSubmitError,
+    getChannelHint,
     type ContactChannel,
     type SafeWindow,
   } from '../lib/lead';
 
   document.querySelectorAll<HTMLFormElement>('.kovcheg-lead-form').forEach((form) => {
+    const clinicPhone = form.dataset.clinicPhone || '';
     const card = form.closest<HTMLElement>('[data-lead-card]');
     const successBox = card?.querySelector<HTMLElement>('[data-inline-success]');
     const successLine1 = successBox?.querySelector<HTMLElement>('[data-success-line1]');
@@ -208,13 +199,15 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
     const successCloseBtn = successBox?.querySelector<HTMLButtonElement>('[data-success-close]');
     const successEditBtn = successBox?.querySelector<HTMLButtonElement>('[data-success-edit]');
 
-    const statusBox = form.querySelector<HTMLElement>('.lead-status');
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const generalErr = form.querySelector<HTMLElement>('[data-general-err]');
     const phoneInput = form.querySelector<HTMLInputElement>('input[name="phone"]');
     const nameInput = form.querySelector<HTMLInputElement>('input[name="name"]');
     const consentInput = form.querySelector<HTMLInputElement>('input[name="consent"]');
     const phoneHint = form.querySelector<HTMLElement>('[data-channel-hint]');
     const phoneErr = form.querySelector<HTMLElement>('[data-phone-err]');
     const consentErr = form.querySelector<HTMLElement>('[data-consent-err]');
+    let isSubmitting = false;
 
     let lastSubmission: {
       phone: string;
@@ -227,7 +220,7 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
     const syncHint = (animate = false) => {
       if (!phoneHint) return;
       const ch = (form.querySelector<HTMLInputElement>('input[name="channel"]:checked')?.value || 'call') as ContactChannel;
-      phoneHint.textContent = CHANNEL_HINTS[ch] || CHANNEL_HINTS.call;
+      phoneHint.textContent = getChannelHint(ch, clinicPhone);
       if (animate) {
         phoneHint.classList.remove('kovcheg-fade-in');
         void phoneHint.offsetWidth;
@@ -293,9 +286,14 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
       if (phoneErr) phoneErr.hidden = true;
       if (phoneHint) phoneHint.hidden = false;
       if (consentErr) consentErr.hidden = true;
+      if (generalErr) {
+        generalErr.textContent = '';
+        generalErr.hidden = true;
+      }
 
       const fd = new FormData(form);
       const submittedPhone = String(fd.get('phone') || '').trim();
@@ -303,62 +301,86 @@ const { sourcePage = '/', formOnly = false } = Astro.props;
       const channel = (fd.get('channel') as ContactChannel) || 'call';
       const safeWindow = (fd.get('safeWindow') as SafeWindow) || 'now';
       const audience = (fd.get('audience') as 'relative' | 'self') || 'relative';
-      const res = await submitLead({
-        audience,
-        channel,
-        safeWindow,
-        name: submittedName,
-        phone: submittedPhone,
-        subject: form.dataset.subject || 'Заявка с контактного блока',
-        sourcePage: form.dataset.sourcePage || window.location.pathname,
-        sourceTrigger: 'contact-block',
-        consent: fd.get('consent') === 'on',
-      });
 
-      if (!res.ok) {
-        if (res.field === 'phone' && phoneErr) {
-          phoneErr.textContent = res.message;
-          phoneErr.hidden = false;
-          if (phoneHint) phoneHint.hidden = true;
-          phoneInput?.classList.add('user-invalid-fallback');
-          phoneInput?.focus();
-        } else if (res.field === 'consent' && consentErr) {
-          consentErr.textContent = res.message;
-          consentErr.hidden = false;
-          consentErr.classList.remove('kovcheg-fade-in');
-          void consentErr.offsetWidth;
-          consentErr.classList.add('kovcheg-fade-in');
-          consentInput?.focus();
-        }
-        return;
+      isSubmitting = true;
+      const prevBtnLabel = submitBtn?.textContent?.trim() || 'Оставить заявку';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправляем…';
       }
 
-      if (statusBox) statusBox.classList.add('hidden');
-      lastSubmission = {
-        phone: submittedPhone,
-        channel,
-        safeWindow,
-        audience,
-        name: submittedName,
-      };
-      form.reset();
-      syncHint();
+      try {
+        const res = await submitLead({
+          audience,
+          channel,
+          safeWindow,
+          name: submittedName,
+          phone: submittedPhone,
+          subject: form.dataset.subject || 'Заявка с контактного блока',
+          sourcePage: form.dataset.sourcePage || window.location.pathname,
+          sourceTrigger: 'contact-block',
+          consent: fd.get('consent') === 'on',
+          clinicPhone,
+        });
 
-      if (successBox) {
-        const formHeight = form.offsetHeight;
-        const copy = formatLeadConfirmation({ channel, safeWindow });
-        if (successLine1) successLine1.textContent = copy.line1;
-        if (successLine2) successLine2.textContent = copy.line2;
-        if (successPhone) successPhone.textContent = submittedPhone;
-        if (successMeta) successMeta.textContent = copy.meta;
+        if (!res.ok) {
+          if (res.field === 'phone' && phoneErr) {
+            phoneErr.textContent = res.message;
+            phoneErr.hidden = false;
+            if (phoneHint) phoneHint.hidden = true;
+            phoneInput?.classList.add('user-invalid-fallback');
+            phoneInput?.focus();
+          } else if (res.field === 'consent' && consentErr) {
+            consentErr.textContent = res.message;
+            consentErr.hidden = false;
+            consentErr.classList.remove('kovcheg-fade-in');
+            void consentErr.offsetWidth;
+            consentErr.classList.add('kovcheg-fade-in');
+            consentInput?.focus();
+          } else if (generalErr) {
+            generalErr.textContent = res.message || formatSubmitError(clinicPhone);
+            generalErr.hidden = false;
+          }
+          return;
+        }
 
-        successBox.style.minHeight = formHeight > 0 ? `${formHeight}px` : '';
-        form.hidden = true;
-        successBox.hidden = false;
-        successBox.classList.remove('kovcheg-fade-in');
-        void successBox.offsetWidth;
-        successBox.classList.add('kovcheg-fade-in');
-        successBox.focus({ preventScroll: true });
+        lastSubmission = {
+          phone: submittedPhone,
+          channel,
+          safeWindow,
+          audience,
+          name: submittedName,
+        };
+        form.reset();
+        syncHint();
+
+        if (successBox) {
+          const formHeight = form.offsetHeight;
+          const copy = formatLeadConfirmation({ channel, safeWindow, clinicPhone });
+          if (successLine1) successLine1.textContent = copy.line1;
+          if (successLine2) successLine2.textContent = copy.line2;
+          if (successPhone) successPhone.textContent = submittedPhone;
+          if (successMeta) successMeta.textContent = copy.meta;
+
+          successBox.style.minHeight = formHeight > 0 ? `${formHeight}px` : '';
+          form.hidden = true;
+          successBox.hidden = false;
+          successBox.classList.remove('kovcheg-fade-in');
+          void successBox.offsetWidth;
+          successBox.classList.add('kovcheg-fade-in');
+          successBox.focus({ preventScroll: true });
+        }
+      } catch {
+        if (generalErr) {
+          generalErr.textContent = formatSubmitError(clinicPhone);
+          generalErr.hidden = false;
+        }
+      } finally {
+        isSubmitting = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = prevBtnLabel;
+        }
       }
     });
   });

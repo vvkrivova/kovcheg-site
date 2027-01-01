@@ -2,15 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../data/site';
+import homeData from '../data/home.json';
 ---
 
 <BaseLayout
   title="Отзывы пациентов и близких"
   description="Отзывы пациентов и близких о лечении алкоголизма и наркомании в МРЦ «Ковчег» в Самаре. Живые отзывы с Яндекс Карт и портала ПроДокторов."
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Отзывы пациентов', href: '/reviews/' },
+  ]}
 >
   <PageHero
     title="Отзывы пациентов и близких"
-    subtitle="34 года рядом с теми, кто выбрал трезвость. Все отзывы публикуются на независимых площадках без ручной модерации."
+    subtitle={`${homeData.hero.yearsValue} рядом с теми, кто выбрал трезвость. Все отзывы публикуются на независимых площадках без ручной модерации.`}
   />
 
   <!-- Живые виджеты независимых площадок -->
@@ -34,26 +39,31 @@ import { SITE } from '../data/site';
               </p>
             </div>
 
-            <a
-              href={SITE.yandexMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[12px] bg-mint hover:bg-mint/90 text-obsidian text-[14px] font-medium transition-colors whitespace-nowrap"
-            >
-              Открыть на Картах ↗
-            </a>
+            {SITE.yandexMapsUrl && (
+              <a
+                href={SITE.yandexMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[12px] bg-mint hover:bg-mint/90 text-obsidian text-[14px] font-medium transition-colors whitespace-nowrap"
+              >
+                Открыть на Картах ↗
+              </a>
+            )}
           </div>
 
           <div class="bg-surface p-3 md:p-4 flex-1 flex flex-col">
-            <div class="relative w-full h-[500px] md:h-[640px] rounded-[14px] overflow-hidden bg-fog/55">
-              <iframe
-                src={SITE.yandexReviewsWidgetUrl}
-                title="Живые отзывы о МРЦ «Ковчег» на Яндекс Картах"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                class="w-full h-full border-0 block"
-              ></iframe>
-            </div>
+            {SITE.yandexReviewsWidgetUrl && (
+              <div class="relative w-full h-[500px] md:h-[640px] rounded-[14px] overflow-hidden bg-fog/55">
+                <iframe
+                  src={SITE.yandexReviewsWidgetUrl}
+                  title="Живые отзывы о МРЦ «Ковчег» на Яндекс Картах"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                  class="w-full h-full border-0 block"
+                ></iframe>
+              </div>
+            )}
           </div>
         </article>
 
@@ -72,29 +82,31 @@ import { SITE } from '../data/site';
               </p>
             </div>
 
-            <a
-              href={SITE.prodoctorovUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[12px] bg-surface/12 hover:bg-surface/20 border border-surface/20 text-surface text-[14px] font-medium transition-colors whitespace-nowrap"
-            >
-              Все отзывы ↗
-            </a>
+            {SITE.prodoctorovUrl && (
+              <a
+                href={SITE.prodoctorovUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-[12px] bg-surface/12 hover:bg-surface/20 border border-surface/20 text-surface text-[14px] font-medium transition-colors whitespace-nowrap"
+              >
+                Все отзывы ↗
+              </a>
+            )}
           </div>
 
           <div class="bg-surface p-4 md:p-5 flex-1 flex flex-col justify-between gap-4">
             <!-- Лента отзывов с прокруткой, совпадает по высоте с Яндекс Картами -->
             <div
               id="pd-reviews-feed"
-              data-api-url={SITE.prodoctorovWidgetApiUrl}
-              data-prodoctorov-url={SITE.prodoctorovUrl}
+              data-api-url={SITE.prodoctorovWidgetApiUrl ?? ''}
+              data-prodoctorov-url={SITE.prodoctorovUrl ?? ''}
               data-lenis-prevent
               class="h-[460px] md:h-[560px] overflow-y-auto pr-1 space-y-3.5"
               aria-live="polite"
             >
               <div class="pd-loading space-y-3.5" aria-busy="true">
                 {[1, 2, 3].map(() => (
-                  <div class="rounded-[14px] border border-hairline bg-fog/40 p-5 animate-pulse space-y-2.5">
+                  <div class="rounded-[14px] border border-hairline bg-fog/40 p-5 animate-pulse motion-reduce:animate-none space-y-2.5">
                     <div class="h-4 w-1/3 rounded bg-hairline/70"></div>
                     <div class="h-3.5 w-full rounded bg-hairline/50"></div>
                     <div class="h-3.5 w-5/6 rounded bg-hairline/50"></div>
@@ -107,27 +119,33 @@ import { SITE } from '../data/site';
             <div class="pt-3.5 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
               <div class="text-[13px] text-sage-ink">
                 Данные с портала{' '}
-                <a
-                  href={SITE.prodoctorovUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-pine hover:text-obsidian underline underline-offset-4 font-medium transition-colors"
-                >
-                  ПроДокторов
-                </a>
+                {SITE.prodoctorovUrl ? (
+                  <a
+                    href={SITE.prodoctorovUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-pine hover:text-obsidian underline underline-offset-4 font-medium transition-colors"
+                  >
+                    ПроДокторов
+                  </a>
+                ) : (
+                  <span class="font-medium text-obsidian">ПроДокторов</span>
+                )}
               </div>
 
               <div class="flex flex-wrap items-center gap-2.5">
+                {SITE.prodoctorovRateUrl && (
+                  <a
+                    href={SITE.prodoctorovRateUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center h-9 px-4 rounded-[10px] bg-pine hover:bg-obsidian text-surface text-[13px] font-medium transition-colors"
+                  >
+                    Оставить отзыв
+                  </a>
+                )}
                 <a
-                  href={SITE.prodoctorovRateUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center h-9 px-4 rounded-[10px] bg-pine hover:bg-obsidian text-surface text-[13px] font-medium transition-colors"
-                >
-                  Оставить отзыв
-                </a>
-                <a
-                  href="/team"
+                  href="/team/"
                   class="inline-flex items-center justify-center h-9 px-3.5 rounded-[10px] border border-hairline hover:border-pine text-obsidian text-[13px] font-medium transition-colors"
                 >
                   Врачи клиники →
@@ -192,8 +210,15 @@ import { SITE } from '../data/site';
     const fallbackUrl = feed.dataset.prodoctorovUrl || 'https://prodoctorov.ru/samara/lpu/11489-kovcheg/#otzivi';
     if (!apiUrl) return;
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
     try {
-      const res = await fetch(apiUrl, { mode: 'cors' });
+      const res = await fetch(apiUrl, {
+        mode: 'cors',
+        referrerPolicy: 'no-referrer',
+        signal: controller.signal,
+      });
+      window.clearTimeout(timeoutId);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as ProDoctorovWidgetResponse;
       const rates = Array.isArray(data.rates) ? data.rates : [];
@@ -290,6 +315,7 @@ import { SITE } from '../data/site';
 
       feed.replaceChildren(frag);
     } catch {
+      window.clearTimeout(timeoutId);
       const box = document.createElement('div');
       box.className = 'rounded-[14px] border border-hairline bg-fog/55 p-6 space-y-3';
       const p = document.createElement('p');

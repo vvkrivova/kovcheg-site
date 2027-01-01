@@ -12,6 +12,7 @@ export interface LeadPayload {
   channel?: ContactChannel;
   safeWindow?: SafeWindow;
   allowTelegramUsername?: boolean;
+  clinicPhone?: string;
 }
 
 export interface LeadResult {
@@ -20,11 +21,16 @@ export interface LeadResult {
   message: string;
 }
 
-export const CHANNEL_HINTS: Record<ContactChannel, string> = {
-  call: 'Позвоним с +7 (917) 818-87-02 — отвечает специалист клиники, не колл-центр.',
-  telegram: 'Напишем в Telegram из клиники — без звонка и лишних уведомлений.',
-  whatsapp: 'Напишем в WhatsApp с +7 (917) 818-87-02 — отвечает специалист клиники.',
-};
+export function getChannelHint(channel: ContactChannel, clinicPhone: string): string {
+  const phone = clinicPhone.trim() || 'телефона клиники';
+  if (channel === 'telegram') {
+    return 'Напишем в Telegram из клиники — без звонка и лишних уведомлений.';
+  }
+  if (channel === 'whatsapp') {
+    return `Напишем в WhatsApp с ${phone} — отвечает специалист клиники.`;
+  }
+  return `Позвоним с ${phone} — отвечает специалист клиники, не колл-центр.`;
+}
 
 export interface LeadConfirmationCopy {
   line1: string;
@@ -38,7 +44,7 @@ export function formatLeadConfirmation(opts: {
   isMemo?: boolean;
   clinicPhone?: string;
 }): LeadConfirmationCopy {
-  const clinicPhone = opts.clinicPhone || '+7 (917) 818-87-02';
+  const clinicPhone = opts.clinicPhone?.trim() || '';
   const ch: ContactChannel = opts.channel || 'call';
   const sw: SafeWindow = opts.safeWindow || 'now';
   const windowWhen = sw === 'morning' ? 'после 9:00' : sw === 'text-only' ? 'только текстом' : 'в ближайшее время';
@@ -84,6 +90,34 @@ export function formatLeadConfirmation(opts: {
   };
 }
 
+export function isValidTelegramUsername(raw: string): boolean {
+  const normalized = raw
+    .trim()
+    .replace(/^https?:\/\/(?:t\.me|telegram\.me)\//i, '')
+    .replace(/^t\.me\//i, '')
+    .replace(/^@/, '')
+    .replace(/\/$/, '');
+
+  if (normalized.length < 5 || normalized.length > 32) return false;
+  if (!/^[a-zA-Z][a-zA-Z0-9_]*[a-zA-Z0-9]$/.test(normalized)) return false;
+  if (normalized.includes('__')) return false;
+  return true;
+}
+
+export function isValidMemoPhone(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!/^[+\d\s().-]+$/.test(trimmed)) return false;
+  const digits = trimmed.replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15;
+}
+
+export function formatSubmitError(clinicPhone?: string): string {
+  const phone = clinicPhone?.trim();
+  return phone
+    ? `Не удалось отправить заявку. Попробуйте ещё раз или позвоните по номеру ${phone}.`
+    : 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните в клинику.';
+}
+
 /**
  * Isolated lead submission hook.
  * Replace the body with a real POST to CRM / Telegram bot / email endpoint
@@ -94,16 +128,16 @@ export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
   const digits = raw.replace(/\D/g, '');
 
   if (payload.allowTelegramUsername) {
-    const isUsername = /^@?[a-zA-Z][a-zA-Z0-9_]{3,31}$/.test(raw);
-    const isPhone = digits.length >= 11;
+    const isUsername = isValidTelegramUsername(raw);
+    const isPhone = isValidMemoPhone(raw);
     if (!isUsername && !isPhone) {
       return {
         ok: false,
         field: 'phone',
         message:
           raw.length === 0
-            ? 'Укажите @username в Telegram или номер телефона.'
-            : 'Укажите @username в Telegram или 11 цифр номера.',
+            ? 'Укажите @username в Telegram (от 5 символов) или номер телефона.'
+            : 'Укажите корректный @username в Telegram (5–32 латинских символа) или номер телефона.',
       };
     }
   } else if (digits.length < 11) {
@@ -124,20 +158,20 @@ export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
     };
   }
 
+  const clinicPhone = payload.clinicPhone?.trim();
+  const phoneSuffix = clinicPhone ? ` с номера ${clinicPhone}` : '';
   const channelLabel =
     payload.channel === 'telegram'
       ? 'напишет в Telegram'
       : payload.channel === 'whatsapp'
-        ? 'напишет в WhatsApp'
+        ? `напишет в WhatsApp${phoneSuffix}`
         : payload.safeWindow === 'text-only'
-          ? 'напишет текстом с номера +7 (917) 818-87-02'
-          : 'перезвонит с номера +7 (917) 818-87-02';
+          ? `напишет текстом${phoneSuffix}`
+          : `перезвонит${phoneSuffix}`;
   const windowLabel =
     payload.safeWindow === 'morning'
       ? 'после 9:00'
-      : payload.safeWindow === 'text-only'
-        ? 'в ближайшее время'
-        : 'в ближайшее время';
+      : 'в ближайшее время';
 
   return {
     ok: true,

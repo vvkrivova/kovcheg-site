@@ -2,6 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import { SITE } from '../data/site';
+import { extractBaseAmount, getPrice, getPriceDuration } from '../data/prices';
+
+const familyTherapyPrice = getPrice('family-psychotherapy', '7 000 ₽');
+const familyTherapyDuration = getPriceDuration('family-psychotherapy', '1–2 часа');
+const relativesGroupBasePrice = extractBaseAmount(getPrice('relatives-group', '1 500 ₽ за занятие'), '1 500 ₽');
+const relativesGroupDuration = getPriceDuration('relatives-group', '2 часа');
+const interventionPrice = getPrice('intervention', '7 000 ₽');
+const interventionDuration = getPriceDuration('intervention', '1–2 часа');
+const phoneDuration = getPriceDuration('phone-psychologist', '15 минут');
 
 const actionSteps = [
   {
@@ -30,7 +40,7 @@ const familyServices = [
   {
     title: 'Семейная терапия',
     text: 'Поддержка близких на этапе реабилитации. Занятия помогают зависимому и его окружению.',
-    price: '7 000 ₽ · 1–2 часа',
+    price: `${familyTherapyPrice} · ${familyTherapyDuration}`,
     subject: 'Семейная терапия',
   },
   {
@@ -42,13 +52,13 @@ const familyServices = [
   {
     title: 'Группа для близких',
     text: 'Реабилитация при созависимости, амбулаторно, занятие 2 часа.',
-    price: '1 500 ₽ · 2 часа',
+    price: `${relativesGroupBasePrice} · ${relativesGroupDuration}`,
     subject: 'Группа для близких',
   },
   {
     title: 'Подготовка к разговору о лечении',
     text: 'Психологическое вмешательство (интервенция): специалист готовит семью к разговору с близким о лечении.',
-    price: '7 000 ₽ · 1–2 часа',
+    price: `${interventionPrice} · ${interventionDuration}`,
     subject: 'Подготовка семьи к разговору о лечении (интервенция)',
   },
 ];
@@ -57,6 +67,10 @@ const familyServices = [
 <BaseLayout
   title="Помощь близким"
   description="Близкий пьёт и не хочет лечиться? Консультации без пациента, семейная терапия, группа для близких и подготовка к разговору о лечении в МРЦ «Ковчег» в Самаре."
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Помощь близким', href: '/relatives/' },
+  ]}
 >
   <PageHero
     title="Близкий пьёт и не хочет лечиться?"
@@ -99,6 +113,8 @@ const familyServices = [
             <button
               type="button"
               id="copy-relatives-steps"
+              data-clinic-phone={SITE.phoneDisplay}
+              data-phone-duration={phoneDuration}
               class="inline-flex items-center justify-center gap-2 w-full min-h-[48px] px-5 rounded-[14px] bg-surface border border-hairline hover:border-pine hover:bg-fog/60 text-obsidian text-[14px] font-medium transition-colors cursor-pointer"
             >
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -200,7 +216,7 @@ const familyServices = [
     </div>
   </section>
 
-  <ContactBlock sourcePage="/relatives" />
+  <ContactBlock sourcePage="/relatives/" />
 </BaseLayout>
 
 <style>
@@ -220,6 +236,8 @@ const familyServices = [
   if (copyBtn) {
     const labelEl = copyBtn.querySelector<HTMLElement>('[data-copy-label]');
     const initial = labelEl?.textContent?.trim() || 'Скопировать 5 шагов';
+    const clinicPhone = copyBtn.dataset.clinicPhone || '';
+    const phoneDur = copyBtn.dataset.phoneDuration || '15 минут';
     let timer: number | undefined;
 
     const stepsText = [
@@ -229,7 +247,7 @@ const familyServices = [
       '3. Увидеть, что в вашем поведении невольно помогает ему пить дальше.\nЧаще всего это то, что семья делает из любви и заботы.',
       '4. Подготовиться к моменту, когда он сам скажет «надо что-то делать».\nТакое окно бывает коротким, и важно заранее знать, куда обратиться.',
       '5. Позаботиться о себе.\nЖить рядом с зависимостью тяжело, и опора нужна не только ему.',
-      'Круглосуточная линия: +7 (917) 818-87-02 (15 минут с психологом бесплатно, анонимно).',
+      `Круглосуточная линия: ${clinicPhone} (${phoneDur} с психологом бесплатно, анонимно).`,
     ].join('\n\n');
 
     copyBtn.addEventListener('click', async () => {

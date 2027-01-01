@@ -13,19 +13,23 @@ const strippedPath =
   basePrefix && currentPath.startsWith(basePrefix)
     ? currentPath.slice(basePrefix.length) || '/'
     : currentPath;
-const normalizedPath = strippedPath === '/' ? '/' : strippedPath.replace(/\/$/, '');
+const stripSlash = (p: string) => (p === '/' ? '/' : p.replace(/\/$/, ''));
+const normalizedPath = stripSlash(strippedPath);
 const isHeroOverlay = theme === 'teal';
 
-const navWithState = MAIN_NAV.map((item, idx) => ({
-  ...item,
-  idx,
-  isCurrent:
-    item.href === normalizedPath ||
-    (item.href !== '/' &&
-      !item.href.startsWith('#') &&
-      normalizedPath.startsWith(`${item.href}/`)) ||
-    (item.children?.some((c) => c.href === normalizedPath) ?? false),
-}));
+const navWithState = MAIN_NAV.map((item, idx) => {
+  const itemPath = stripSlash(item.href);
+  return {
+    ...item,
+    idx,
+    isCurrent:
+      itemPath === normalizedPath ||
+      (itemPath !== '/' &&
+        !itemPath.startsWith('#') &&
+        normalizedPath.startsWith(`${itemPath}/`)) ||
+      (item.children?.some((c) => stripSlash(c.href) === normalizedPath) ?? false),
+  };
+});
 ---
 
 {isHeroOverlay ? (
@@ -35,7 +39,7 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
         <a
           href="/"
           class="inline-flex items-center gap-2.5 text-white hover:opacity-85 transition-opacity shrink-0"
-          aria-label="МРЦ Ковчег — на главную"
+          aria-label="МРЦ «Ковчег» — на главную"
         >
           <KovchegLogo size={34} class="shrink-0" />
           <span class="text-[19px] font-semibold tracking-[-0.02em]">{SITE.brand}</span>
@@ -70,10 +74,10 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
                       <li>
                         <a
                           href={sub.href}
-                          aria-current={sub.href === normalizedPath ? 'page' : undefined}
+                          aria-current={stripSlash(sub.href) === normalizedPath ? 'page' : undefined}
                           class:list={[
                             'flex items-baseline justify-between gap-4 px-3.5 py-2.5 rounded-[10px] text-[14px] transition-colors',
-                            sub.href === normalizedPath
+                            stripSlash(sub.href) === normalizedPath
                               ? 'bg-fog text-obsidian font-medium'
                               : 'text-obsidian hover:bg-fog/60 hover:text-pine',
                           ]}
@@ -134,9 +138,6 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
             <svg class="w-6 h-6 menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <path d="M4 8.5h16M4 15.5h16" stroke-linecap="round" />
             </svg>
-            <svg class="w-6 h-6 menu-icon-close hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
-            </svg>
           </button>
         </div>
       </div>
@@ -152,7 +153,7 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
         <a
           href="/"
           class="inline-flex items-center gap-2.5 text-white hover:opacity-85 transition-opacity shrink-0"
-          aria-label="МРЦ Ковчег — на главную"
+          aria-label="МРЦ «Ковчег» — на главную"
         >
           <KovchegLogo size={34} class="shrink-0" />
           <span class="text-[19px] font-semibold tracking-[-0.02em]">{SITE.brand}</span>
@@ -187,10 +188,10 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
                       <li>
                         <a
                           href={sub.href}
-                          aria-current={sub.href === normalizedPath ? 'page' : undefined}
+                          aria-current={stripSlash(sub.href) === normalizedPath ? 'page' : undefined}
                           class:list={[
                             'flex items-baseline justify-between gap-4 px-3.5 py-2.5 rounded-[10px] text-[14px] transition-colors',
-                            sub.href === normalizedPath
+                            stripSlash(sub.href) === normalizedPath
                               ? 'bg-fog text-obsidian font-medium'
                               : 'text-obsidian hover:bg-fog/60 hover:text-pine',
                           ]}
@@ -250,9 +251,6 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
           >
             <svg class="w-6 h-6 menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <path d="M4 8.5h16M4 15.5h16" stroke-linecap="round" />
-            </svg>
-            <svg class="w-6 h-6 menu-icon-close hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
             </svg>
           </button>
         </div>
@@ -451,10 +449,10 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
               <li>
                 <a
                   href={sub.href}
-                  aria-current={sub.href === normalizedPath ? 'page' : undefined}
+                  aria-current={stripSlash(sub.href) === normalizedPath ? 'page' : undefined}
                   class:list={[
                     'block py-2 px-1 text-[14.5px] leading-snug transition-colors',
-                    sub.href === normalizedPath
+                    stripSlash(sub.href) === normalizedPath
                       ? isHeroOverlay
                         ? 'text-mint font-medium'
                         : 'text-pine font-medium'
@@ -472,11 +470,11 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
       ) : (
         <a
           href={item.href}
-          aria-current={item.href === normalizedPath ? 'page' : undefined}
+          aria-current={stripSlash(item.href) === normalizedPath ? 'page' : undefined}
           class:list={[
             'flex items-center justify-between gap-3 py-3.5 text-[18px] leading-[1.2] font-medium tracking-[-0.02em] border-b last:border-b-0 transition-colors',
             isHeroOverlay ? 'border-white/12' : 'border-hairline/60',
-            item.href === normalizedPath
+            stripSlash(item.href) === normalizedPath
               ? isHeroOverlay
                 ? 'text-mint'
                 : 'text-pine'
@@ -616,7 +614,6 @@ const navWithState = MAIN_NAV.map((item, idx) => ({
       b.setAttribute('aria-expanded', String(open));
       b.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     });
-    window.dispatchEvent(new CustomEvent('kovcheg:ui-overlay'));
   };
 
   mobileToggles.forEach((btn) => {

@@ -2,12 +2,68 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroBirdV1 from '../components/HeroBirdV1.astro';
 import HomeSections from '../components/HomeSections.astro';
+import { SITE } from '../data/site';
+import homeData from '../data/home.json';
+
+const siteOrigin = Astro.site ?? new URL('https://kovcheg-samara.ru');
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const homeUrl = new URL(`${basePrefix}/`, siteOrigin).toString();
+const ogImageUrl = new URL(`${basePrefix}/og-image.jpg`, siteOrigin).toString();
+
+const clinicSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  name: SITE.shortLegalName,
+  legalName: SITE.legalName,
+  url: homeUrl,
+  image: ogImageUrl,
+  telephone: SITE.phoneDisplay,
+  email: SITE.email,
+  foundingDate: SITE.foundedYear,
+  medicalSpecialty: 'Psychiatric',
+  address: {
+    '@type': 'PostalAddress',
+    postalCode: '443045',
+    addressLocality: SITE.city,
+    addressRegion: 'Самарская область',
+    addressCountry: 'RU',
+    streetAddress: 'Ветлужский переулок, 3',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 53.206,
+    longitude: 50.191,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '09:00',
+      closes: '22:00',
+    },
+  ],
+  sameAs: [SITE.yandexMapsUrl, SITE.prodoctorovUrl].filter(Boolean),
+};
+
+const homeFaqSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeData.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 ---
 
 <BaseLayout
   title="Лечение алкоголизма и наркомании в Самаре"
-  description="ООО МРЦ «Ковчег» в Самаре: лечение алкоголизма и наркомании без кодировок и запретов с 1992 года. 14-дневная реабилитация, вывод из запоя, помощь близким. Анонимно."
+  description={`ООО МРЦ «Ковчег» в Самаре: лечение алкоголизма и наркомании без кодировок и запретов с ${SITE.foundedYear} года. 14-дневная реабилитация, вывод из запоя, помощь близким. Анонимно.`}
   headerTheme="teal"
+  jsonLd={[clinicSchema, homeFaqSchema]}
 >
   <HeroBirdV1 />
   <HomeSections sourcePage="/" />

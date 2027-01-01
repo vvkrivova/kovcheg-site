@@ -4,9 +4,20 @@ import PageHero from '../components/PageHero.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import PhotoLightbox from '../components/PhotoLightbox.astro';
 import { SITE } from '../data/site';
+import {
+  DETOX_INPATIENT_PRICES,
+  DETOX_OUTPATIENT_PRICES,
+  extractFromPrice,
+  getPrice,
+} from '../data/prices';
 import mediaData from '../data/media.json';
 
 const detoxPhotos = mediaData.detoxPhotos;
+const detoxOutpatientFrom = extractFromPrice(
+  getPrice('detox-outpatient', '5 000 / 8 000 / 20 000 / 40 000 ₽'),
+  'от 5 000 ₽',
+);
+const detoxInpatientPrice = getPrice('detox-inpatient', 'от 8 000 ₽ в сутки');
 
 const steps = [
   {
@@ -31,18 +42,9 @@ const steps = [
   },
 ];
 
-const outpatientPrices = [
-  { period: '1 день', price: '5\u00A0000\u00A0₽', note: '' },
-  { period: '2 дня', price: '8\u00A0000\u00A0₽', note: '4\u00A0000\u00A0₽ в сутки' },
-  { period: '5 дней', price: '20\u00A0000\u00A0₽', note: '4\u00A0000\u00A0₽ в сутки' },
-  { period: '10 дней', price: '40\u00A0000\u00A0₽', note: '4\u00A0000\u00A0₽ в сутки' },
-];
+const outpatientPrices = DETOX_OUTPATIENT_PRICES;
 
-const inpatientPrices = [
-  { room: 'Шестиместная палата', price: '8\u00A0000\u00A0₽' },
-  { room: 'Двухместная палата', price: '9\u00A0000\u00A0₽' },
-  { room: 'Одноместная палата «Люкс»', price: '10\u00A0000\u00A0₽' },
-];
+const inpatientPrices = DETOX_INPATIENT_PRICES;
 
 const signs = [
   'без новой порции спиртного трясутся руки, болят мышцы, тревожно;',
@@ -53,7 +55,11 @@ const signs = [
 
 <BaseLayout
   title="Вывод из запоя в Самаре"
-  description="Медицинский вывод из запоя амбулаторно (от 5 000 ₽) или в стационаре (от 8 000 ₽ в сутки) в Самаре. Осмотр нарколога, ЭКГ, анализы, круглосуточное наблюдение."
+  description={`Медицинский вывод из запоя амбулаторно (${detoxOutpatientFrom}) или в стационаре (${detoxInpatientPrice}) в Самаре. Осмотр нарколога, ЭКГ, анализы, круглосуточное наблюдение.`}
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Вывод из запоя', href: '/detox/' },
+  ]}
 >
   <PageHero
     title="Вывод из запоя"
@@ -135,6 +141,8 @@ const signs = [
               <img
                 src={photo.src}
                 alt={photo.alt}
+                width="960"
+                height="720"
                 loading="lazy"
                 decoding="async"
                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
@@ -155,7 +163,7 @@ const signs = [
       <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
         <h2 id="detox-prices-heading" class="type-h2 text-surface">Стоимость</h2>
         <a
-          href="/prices"
+          href="/prices/"
           class="text-[14px] font-medium text-mint hover:text-surface underline underline-offset-4 transition-colors"
         >
           Полный прейскурант →
@@ -188,7 +196,7 @@ const signs = [
         <!-- В стационаре -->
         <article class="rounded-[20px] bg-surface/[0.06] border border-surface/15 p-6 md:p-8">
           <h3 class="text-[20px] font-medium text-surface pb-4 border-b border-surface/15">
-            В стационаре, за сутки
+            В стационаре, в сутки
           </h3>
           <ul class="divide-y divide-surface/12 mt-1">
             {inpatientPrices.map((row) => (
@@ -230,7 +238,7 @@ const signs = [
           </div>
           <div>
             <a
-              href="/rehab"
+              href="/rehab/"
               class="w-full sm:w-auto inline-flex items-center justify-center h-11 px-6 rounded-[12px] bg-pine hover:bg-obsidian text-surface text-[14px] font-medium transition-colors"
             >
               Подробнее о программе →
@@ -241,7 +249,7 @@ const signs = [
     </div>
   </section>
 
-  <ContactBlock sourcePage="/detox" />
+  <ContactBlock sourcePage="/detox/" />
   <PhotoLightbox id="detox-photo-lightbox" />
 </BaseLayout>
 

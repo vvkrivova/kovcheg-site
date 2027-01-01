@@ -2,6 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import { getPrice } from '../data/prices';
+
+const drugTestPrice = getPrice('drug-test', '2 500 ₽');
 
 const testSteps = [
   {
@@ -24,7 +27,11 @@ const testSteps = [
 
 <BaseLayout
   title="Тестирование на наркотики"
-  description="Анонимное и конфиденциальное тестирование на содержание наркотических веществ в крови для детей и взрослых в Самаре — 2 500 ₽."
+  description={`Анонимное и конфиденциальное тестирование на содержание наркотических веществ в крови для детей и взрослых в Самаре — ${drugTestPrice}.`}
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Тестирование на наркотики', href: '/drug-test/' },
+  ]}
 >
   <PageHero
     title="Тестирование на наркотики"
@@ -41,7 +48,7 @@ const testSteps = [
               Тест на наркотики
             </h2>
             <div class="text-[32px] md:text-[36px] leading-none font-medium tracking-[-0.03em] tabular-nums text-mint mt-3.5 md:mt-4">
-              2&nbsp;500&nbsp;₽
+              {drugTestPrice}
             </div>
             <p class="text-[14.5px] md:text-[15px] text-fog mt-3.5 md:mt-4 leading-relaxed">
               Если тест покажет употребление, наш специалист подскажет, что делать дальше.
@@ -52,7 +59,7 @@ const testSteps = [
             <button
               type="button"
               data-open-callback
-              data-callback-subject="Запись на тестирование на наркотики (2 500 ₽)"
+              data-callback-subject={`Запись на тестирование на наркотики (${drugTestPrice})`}
               data-callback-source="drug-test-card"
               class="w-full sm:w-auto inline-flex items-center justify-center h-11 px-6 rounded-[12px] bg-mint hover:bg-mint/90 text-obsidian text-[14px] font-medium transition-colors cursor-pointer"
             >
@@ -92,7 +99,7 @@ const testSteps = [
           </div>
           <div>
             <a
-              href="/business"
+              href="/business/"
               class="text-[15px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
             >
               Услуги для бизнеса →
@@ -109,7 +116,7 @@ const testSteps = [
           </div>
           <div>
             <a
-              href="/relatives"
+              href="/relatives/"
               class="text-[15px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
             >
               Помощь близким →
@@ -120,5 +127,5 @@ const testSteps = [
     </div>
   </section>
 
-  <ContactBlock sourcePage="/drug-test" />
+  <ContactBlock sourcePage="/drug-test/" />
 </BaseLayout>

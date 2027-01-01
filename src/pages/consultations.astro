@@ -3,17 +3,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import DoctorCard from '../components/DoctorCard.astro';
 import ContactBlock from '../components/ContactBlock.astro';
-import { SPECIALISTS } from '../data/team';
+import { CONSULTING_SPECIALISTS } from '../data/team';
 import { SITE } from '../data/site';
+import {
+  extractBaseAmount,
+  formatPriceSentence,
+  getPrice,
+  getPriceDuration,
+} from '../data/prices';
 
-const consultingDoctors = SPECIALISTS.filter(
-  (s) => s.slug === 'golomazov' || s.slug === 'berezhnaya'
-);
+const consultingDoctors = CONSULTING_SPECIALISTS;
+const primaryPrice = getPrice('primary-consultation', '3 500 ₽');
+const primaryDuration = getPriceDuration('primary-consultation', '1–2 часа');
+const phonePrice = formatPriceSentence(getPrice('phone-psychologist', 'бесплатно'));
+const phoneDuration = getPriceDuration('phone-psychologist', '15 минут');
+const groupAfterDischargePrice = getPrice('group-after-discharge', '2 000 ₽ за занятие');
+const relativesGroupBasePrice = extractBaseAmount(getPrice('relatives-group', '1 500 ₽ за занятие'), '1 500 ₽');
+const relativesGroupDuration = getPriceDuration('relatives-group', '2 часа');
 ---
 
 <BaseLayout
   title="Консультации и групповая терапия"
   description="Очные и онлайн-консультации психиатра-нарколога или психолога, амбулаторная программа КПТ после выписки и группа для близких в МРЦ «Ковчег»."
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Консультации и групповая терапия', href: '/consultations/' },
+  ]}
 >
   <PageHero
     title="Консультации и групповая терапия"
@@ -30,10 +45,10 @@ const consultingDoctors = SPECIALISTS.filter(
               Первичная консультация
             </h2>
             <div class="text-[30px] md:text-[32px] leading-none font-medium tracking-[-0.03em] text-mint tabular-nums mt-3.5 md:mt-4">
-              3&nbsp;500&nbsp;₽
+              {primaryPrice}
             </div>
             <p class="text-[14.5px] md:text-[15px] text-fog mt-3.5 md:mt-4 leading-relaxed">
-              1–2 часа · очно в клинике или онлайн. Подробный разбор ситуации, ответы на вопросы и план лечения от врача психиатра-нарколога или психолога.
+              {primaryDuration} · очно в клинике или онлайн. Подробный разбор ситуации, ответы на вопросы и план лечения от врача психиатра-нарколога или психолога.
             </p>
           </div>
 
@@ -56,10 +71,10 @@ const consultingDoctors = SPECIALISTS.filter(
               Первичный разговор по телефону
             </h2>
             <div class="text-[30px] md:text-[32px] leading-none font-medium tracking-[-0.03em] text-pine mt-3.5 md:mt-4">
-              Бесплатно
+              {phonePrice}
             </div>
             <p class="text-[14.5px] md:text-[15px] text-sage-ink mt-3.5 md:mt-4 leading-relaxed">
-              15 минут со специалистом клиники. Можно обратиться за себя или за близкого, без постановки на учёт и передачи данных.
+              {phoneDuration} со специалистом клиники. Можно обратиться за себя или за близкого, без постановки на учёт и передачи данных.
             </p>
           </div>
 
@@ -71,7 +86,7 @@ const consultingDoctors = SPECIALISTS.filter(
               Позвонить нам
             </a>
             <a
-              href="/prices"
+              href="/prices/"
               class="text-center sm:text-left text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 px-2 py-1 transition-colors"
             >
               Все цены →
@@ -96,7 +111,7 @@ const consultingDoctors = SPECIALISTS.filter(
             </p>
           </div>
           <div class="pt-5 border-t border-surface/15 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 sm:gap-4">
-            <span class="text-[19px] md:text-[20px] font-medium text-mint tabular-nums">2&nbsp;000&nbsp;₽ за занятие</span>
+            <span class="text-[19px] md:text-[20px] font-medium text-mint tabular-nums">{groupAfterDischargePrice}</span>
             <button
               type="button"
               data-open-callback
@@ -117,9 +132,9 @@ const consultingDoctors = SPECIALISTS.filter(
             </p>
           </div>
           <div class="pt-5 border-t border-surface/15 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 sm:gap-4">
-            <span class="text-[19px] md:text-[20px] font-medium text-mint tabular-nums">1&nbsp;500&nbsp;₽ · 2 часа</span>
+            <span class="text-[19px] md:text-[20px] font-medium text-mint tabular-nums">{relativesGroupBasePrice} · {relativesGroupDuration}</span>
             <a
-              href="/relatives"
+              href="/relatives/"
               class="self-start sm:self-auto inline-flex items-center min-h-[38px] py-1.5 -my-1.5 text-[14px] font-medium text-surface hover:text-mint underline underline-offset-4 transition-colors"
             >
               Помощь близким →
@@ -131,34 +146,36 @@ const consultingDoctors = SPECIALISTS.filter(
   </section>
 
   <!-- Консультацию ведут -->
-  <section class="bg-fog border-t border-hairline py-12 md:py-18" aria-labelledby="consulting-doctors-heading">
-    <div class="max-w-[1320px] mx-auto px-5 md:px-10">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-6 md:mb-8">
-        <h2 id="consulting-doctors-heading" class="type-h2 text-obsidian">Консультацию ведут</h2>
-        <a
-          href="/team"
-          class="hidden md:inline-block text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
-        >
-          Посмотреть всех →
-        </a>
-      </div>
+  {consultingDoctors.length > 0 && (
+    <section class="bg-fog border-t border-hairline py-12 md:py-18" aria-labelledby="consulting-doctors-heading">
+      <div class="max-w-[1320px] mx-auto px-5 md:px-10">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6 md:mb-8">
+          <h2 id="consulting-doctors-heading" class="type-h2 text-obsidian">Консультацию ведут</h2>
+          <a
+            href="/team/"
+            class="hidden md:inline-block text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+          >
+            Посмотреть всех →
+          </a>
+        </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-6">
-        {consultingDoctors.map((doc) => (
-          <DoctorCard specialist={doc} compactMobileRow={true} cardSurface="surface" />
-        ))}
-      </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-6">
+          {consultingDoctors.map((doc) => (
+            <DoctorCard specialist={doc} compactMobileRow={true} cardSurface="surface" />
+          ))}
+        </div>
 
-      <div class="mt-5 md:hidden">
-        <a
-          href="/team"
-          class="inline-flex items-center justify-center w-full h-11 rounded-[12px] bg-surface border border-hairline hover:border-pine text-[14px] font-medium text-obsidian transition-colors"
-        >
-          Посмотреть всех специалистов →
-        </a>
+        <div class="mt-5 md:hidden">
+          <a
+            href="/team/"
+            class="inline-flex items-center justify-center w-full h-11 rounded-[12px] bg-surface border border-hairline hover:border-pine text-[14px] font-medium text-obsidian transition-colors"
+          >
+            Посмотреть всех специалистов →
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
-  <ContactBlock sourcePage="/consultations" />
+  <ContactBlock sourcePage="/consultations/" />
 </BaseLayout>

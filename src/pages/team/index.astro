@@ -3,21 +3,26 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import DoctorCard from '../../components/DoctorCard.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
+import { SITE } from '../../data/site';
 import { SPECIALISTS, SPECIALIST_GROUPS } from '../../data/team';
 
 const groupedSpecialists = SPECIALIST_GROUPS.map((group) => ({
   ...group,
   members: SPECIALISTS.filter((s) => s.group === group.id),
-}));
+})).filter((group) => group.members.length > 0);
 ---
 
 <BaseLayout
   title="Врачи и специалисты"
-  description="Врачи психиатры-наркологи, психологи, консультанты и медицинский персонал МРЦ «Ковчег» в Самаре. Работаем с 3 июня 1992 года."
+  description={`Врачи психиатры-наркологи, психологи, консультанты и медицинский персонал МРЦ «Ковчег» в Самаре. Работаем с 3 июня ${SITE.foundedYear} года.`}
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Врачи и специалисты', href: '/team/' },
+  ]}
 >
   <PageHero
     title="Наши врачи и специалисты"
-    subtitle="ООО «Медицинский реабилитационный центр „Ковчег“» основано 3 июня 1992 года в г. Самаре. Мы являемся специализированной медицинской организацией частной формы собственности."
+    subtitle={`${SITE.legalName} основано 3 июня ${SITE.foundedYear} года в г. Самаре. Мы являемся специализированной медицинской организацией частной формы собственности.`}
   >
     <div
       slot="bottom"
@@ -49,7 +54,7 @@ const groupedSpecialists = SPECIALIST_GROUPS.map((group) => ({
 
   <!-- 4 группы специалистов -->
   <div id="team-groups-root" class="bg-surface">
-    {groupedSpecialists.map((group) => (
+    {groupedSpecialists.map((group, groupIdx) => (
       <section
         id={group.anchor}
         data-team-group={group.id}
@@ -69,6 +74,8 @@ const groupedSpecialists = SPECIALIST_GROUPS.map((group) => ({
                 showDocumentsLink={true}
                 horizontal={true}
                 compactMobileRow={true}
+                eagerPhoto={groupIdx === 0}
+                fetchPriority={groupIdx === 0 ? 'high' : undefined}
               />
             </div>
           ) : (
@@ -78,12 +85,14 @@ const groupedSpecialists = SPECIALIST_GROUPS.map((group) => ({
                 group.members.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3',
               ]}
             >
-              {group.members.map((specialist) => (
+              {group.members.map((specialist, memberIdx) => (
                 <DoctorCard
                   specialist={specialist}
                   useFullName={true}
                   showDocumentsLink={true}
                   compactMobileRow={true}
+                  eagerPhoto={groupIdx === 0 && memberIdx === 0}
+                  fetchPriority={groupIdx === 0 && memberIdx === 0 ? 'high' : undefined}
                 />
               ))}
             </div>
@@ -93,7 +102,7 @@ const groupedSpecialists = SPECIALIST_GROUPS.map((group) => ({
     ))}
   </div>
 
-  <ContactBlock sourcePage="/team" />
+  <ContactBlock sourcePage="/team/" />
 </BaseLayout>
 
 <style>

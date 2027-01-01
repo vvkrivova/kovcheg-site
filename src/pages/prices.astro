@@ -4,27 +4,40 @@ import PageHero from '../components/PageHero.astro';
 import PriceTable from '../components/PriceTable.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import { SITE } from '../data/site';
+import {
+  extractFromPrice,
+  formatPriceSentence,
+  getPrice,
+  getPriceDuration,
+} from '../data/prices';
+
+const phonePrice = getPrice('phone-psychologist', 'бесплатно');
+const phoneDuration = getPriceDuration('phone-psychologist', '15 минут');
+const primaryPrice = getPrice('primary-consultation', '3 500 ₽');
+const detoxOutpatientPrice = getPrice('detox-outpatient', '5 000 / 8 000 / 20 000 / 40 000 ₽');
+const detoxInpatientDuration = getPriceDuration('detox-inpatient', '1–10 дней');
+const rehabPrice = getPrice('rehab-14-days', '126 000 ₽');
 
 const keyFormats = [
   {
     title: 'Консультация и первый шаг',
-    text: '15\u00A0минут с психологом по телефону бесплатно. Полноценный приём врача с планом лечения — 3\u00A0500\u00A0₽.',
-    price: 'Бесплатно',
-    href: '/consultations',
+    text: `${phoneDuration} с психологом по телефону ${phonePrice.toLowerCase()}. Полноценный приём врача с планом лечения — ${primaryPrice}.`,
+    price: formatPriceSentence(phonePrice),
+    href: '/consultations/',
     linkLabel: 'Консультации →',
   },
   {
     title: 'Вывод из запоя',
-    text: 'Амбулаторно или в стационаре (1–10 дней) с ЭКГ, анализами и круглосуточным наблюдением.',
-    price: 'от 5 000 ₽',
-    href: '/detox',
+    text: `Амбулаторно или в стационаре (${detoxInpatientDuration}) с ЭКГ, анализами и круглосуточным наблюдением.`,
+    price: extractFromPrice(detoxOutpatientPrice, 'от 5 000 ₽'),
+    href: '/detox/',
     linkLabel: 'Подробнее →',
   },
   {
     title: '14-дневная реабилитация',
-    text: 'Полный стационарный курс: палата, 3-разовое питание, психолог каждый день и группы с наркологом.',
-    price: '126 000 ₽',
-    href: '/rehab',
+    text: 'Полный стационарный курс: палата, трёхразовое питание, психолог каждый день и группы с наркологом.',
+    price: rehabPrice,
+    href: '/rehab/',
     linkLabel: 'О программе →',
   },
 ];
@@ -32,7 +45,11 @@ const keyFormats = [
 
 <BaseLayout
   title="Цены на лечение и реабилитацию"
-  description="Актуальный прейскурант ООО МРЦ «Ковчег» в Самаре: 14-дневная реабилитация, вывод из запоя, консультации, групповая терапия и диагностика. Оплата наличными или картой."
+  description={`Прейскурант ${SITE.shortLegalName} в Самаре: реабилитация 14 дней (${rehabPrice}), вывод из запоя, консультации и диагностика. Оплата наличными или картой.`}
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Цены', href: '/prices/' },
+  ]}
 >
   <PageHero
     title="Цены"
@@ -95,7 +112,7 @@ const keyFormats = [
   <!-- Полный прейскурант (чистая 3-колоночная таблица со стабильными колонками) -->
   <PriceTable surface="surface" />
 
-  <ContactBlock sourcePage="/prices" />
+  <ContactBlock sourcePage="/prices/" />
 </BaseLayout>
 
 <style>

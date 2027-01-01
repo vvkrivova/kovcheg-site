@@ -1,5 +1,5 @@
 {
-  "_readme": "Прейскурант услуг для страницы /prices и таблиц на сайте. Правятся в Pages CMS.",
+  "_readme": "Прейскурант услуг для страницы /prices, страниц услуг и тарифов вывода из запоя (/detox). Правятся в Pages CMS.",
   "items": [
     {
       "id": "phone-psychologist",
@@ -8,9 +8,7 @@
       "price": "бесплатно",
       "duration": "15 минут",
       "includes": "Расскажете о ситуации, психолог подскажет, с чего начать",
-      "featured": false,
-      "isFree": true,
-      "popular": true
+      "isFree": true
     },
     {
       "id": "primary-consultation",
@@ -19,9 +17,7 @@
       "price": "3 500 ₽",
       "duration": "1–2 часа",
       "includes": "Разбор ситуации и план лечения. Очно или онлайн",
-      "featured": false,
-      "isFree": false,
-      "popular": true
+      "isFree": false
     },
     {
       "id": "group-after-discharge",
@@ -30,9 +26,7 @@
       "price": "2 000 ₽ за занятие",
       "duration": "3 часа, 1 раз в неделю",
       "includes": "Группа с врачом психиатром-наркологом после выписки",
-      "featured": false,
-      "isFree": false,
-      "popular": false
+      "isFree": false
     },
     {
       "id": "outpatient-program",
@@ -41,9 +35,7 @@
       "price": "70 000 ₽",
       "duration": "35 занятий, 2 раза в неделю",
       "includes": "Групповая терапия (КПТ) для адаптации человека к жизни без употребления",
-      "featured": false,
-      "isFree": false,
-      "popular": false
+      "isFree": false
     },
     {
       "id": "consultation-after-discharge",
@@ -52,9 +44,7 @@
       "price": "5 000 ₽",
       "duration": "—",
       "includes": "—",
-      "featured": false,
-      "isFree": false,
-      "popular": false
+      "isFree": false
     },
     {
       "id": "relatives-group",
@@ -63,9 +53,7 @@
       "price": "1 500 ₽ за занятие",
       "duration": "2 часа",
       "includes": "Реабилитация при созависимости, амбулаторно",
-      "featured": false,
-      "isFree": false,
-      "popular": true
+      "isFree": false
     },
     {
       "id": "individual-psychotherapy",
@@ -74,9 +62,7 @@
       "price": "6 000 ₽",
       "duration": "1–2 часа",
       "includes": "Персональная работа с психологом",
-      "featured": false,
-      "isFree": false,
-      "popular": false
+      "isFree": false
     },
     {
       "id": "family-psychotherapy",
@@ -85,9 +71,7 @@
       "price": "7 000 ₽",
       "duration": "1–2 часа",
       "includes": "Занятие для зависимого и его близких",
-      "featured": false,
-      "isFree": false,
-      "popular": false
+      "isFree": false
     },
     {
       "id": "intervention",
@@ -96,9 +80,7 @@
       "price": "7 000 ₽",
       "duration": "1–2 часа",
       "includes": "Специалист готовит семью к разговору с близким о лечении",
-      "featured": false,
-      "isFree": false,
-      "popular": false
+      "isFree": false
     },
     {
       "id": "detox-outpatient",
@@ -107,9 +89,7 @@
       "price": "5 000 / 8 000 / 20 000 / 40 000 ₽",
       "duration": "1 / 2 / 5 / 10 дней",
       "includes": "Осмотр нарколога, ЭКГ, пульсоксиметрия, анализы крови, капельницы",
-      "featured": false,
-      "isFree": false,
-      "popular": true
+      "isFree": false
     },
     {
       "id": "detox-inpatient",
@@ -118,9 +98,7 @@
       "price": "от 8 000 ₽ в сутки",
       "duration": "1–10 дней",
       "includes": "То же и круглосуточное наблюдение. Палата на 6 мест, двухместная или «Люкс»",
-      "featured": false,
-      "isFree": false,
-      "popular": true
+      "isFree": false
     },
     {
       "id": "rehab-14-days",
@@ -129,9 +107,7 @@
       "price": "126 000 ₽",
       "duration": "14 дней",
       "includes": "Консультация врача психиатра-нарколога, психолог каждый день, ежедневная групповая терапия, проживание и питание",
-      "featured": true,
-      "isFree": false,
-      "popular": true
+      "isFree": false
     },
     {
       "id": "rehab-day",
@@ -140,9 +116,7 @@
       "price": "9 000 ₽",
       "duration": "1 день",
       "includes": "Проживание, питание, терапевтическая программа",
-      "featured": false,
-      "isFree": false,
-      "popular": false
+      "isFree": false
     },
     {
       "id": "rehab-day-med",
@@ -151,9 +125,7 @@
       "price": "15 000 ₽",
       "duration": "1 день",
       "includes": "Медикаменты и сопровождение",
-      "featured": false,
-      "isFree": false,
-      "popular": false
+      "isFree": false
     },
     {
       "id": "drug-test",
@@ -162,9 +134,7 @@
       "price": "2 500 ₽",
       "duration": "—",
       "includes": "Для детей и взрослых",
-      "featured": false,
-      "isFree": false,
-      "popular": false
+      "isFree": false
     },
     {
       "id": "analysis-pack",
@@ -173,9 +143,43 @@
       "price": "15 000 ₽",
       "duration": "—",
       "includes": "Общий анализ крови, эластометрия печени FibroScan, гепатограмма",
-      "featured": false,
-      "isFree": false,
-      "popular": false
+      "isFree": false
+    }
+  ],
+  "detoxOutpatient": [
+    {
+      "period": "1 день",
+      "price": "5 000 ₽",
+      "note": ""
+    },
+    {
+      "period": "2 дня",
+      "price": "8 000 ₽",
+      "note": "4 000 ₽ в сутки"
+    },
+    {
+      "period": "5 дней",
+      "price": "20 000 ₽",
+      "note": "4 000 ₽ в сутки"
+    },
+    {
+      "period": "10 дней",
+      "price": "40 000 ₽",
+      "note": "4 000 ₽ в сутки"
+    }
+  ],
+  "detoxInpatient": [
+    {
+      "room": "Шестиместная палата",
+      "price": "8 000 ₽"
+    },
+    {
+      "room": "Двухместная палата",
+      "price": "9 000 ₽"
+    },
+    {
+      "room": "Одноместная палата «Люкс»",
+      "price": "10 000 ₽"
     }
   ]
 }

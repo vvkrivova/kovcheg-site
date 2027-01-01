@@ -8,22 +8,18 @@
   "fullAddress": "443045, г. Самара, Ветлужский переулок, 3",
   "phoneDisplay": "+7 (917) 818-87-02",
   "phoneTel": "+79178188702",
-  "phoneCaption": "звоните круглосуточно",
   "email": "mrc.kovcheg.samara@yandex.ru",
   "clinicHoursShort": "с 9:00 до 22:00, ежедневно",
   "yandexRating": "4,9",
-  "chiefDoctorExperience": "47 лет",
   "preiskurantDate": "1 августа 2026 года",
   "inn": "6318302420",
   "ogrn": "1026301528483",
   "licenseNumber": "ЛО-63-01-003363",
   "licenseFull": "Лицензия № ЛО-63-01-003363 от 02.10.2015, выдана Министерством здравоохранения Самарской области",
-  "licenseShort": "Лицензия Минздрава Самарской области № ЛО-63-01-003363",
   "foundedYear": "1992",
   "disclaimer": "Имеются противопоказания. Необходима консультация специалиста.",
-  "paymentNote": "Оплатить можно наличными или банковской картой.",
-  "yandexMapsUrl": "https://yandex.com/maps/-/CXtQZAjv",
-  "yandexMapEmbedUrl": "https://yandex.com/map-widget/v1/?z=16&ol=biz&oid=4950354513&lang=ru_RU",
+  "yandexMapsUrl": "https://yandex.ru/maps/-/CXtQZAjv",
+  "yandexMapEmbedUrl": "https://yandex.ru/map-widget/v1/?z=16&ol=biz&oid=4950354513&lang=ru_RU",
   "yandexReviewsWidgetUrl": "https://yandex.ru/maps-reviews-widget/4950354513?comments",
   "prodoctorovLpuId": "11489",
   "prodoctorovUrl": "https://prodoctorov.ru/samara/lpu/11489-kovcheg/#otzivi",
@@ -33,15 +29,15 @@
   "messengers": [
     {
       "label": "Telegram",
-      "href": "/contacts"
+      "href": "/contacts/"
     },
     {
       "label": "WhatsApp",
-      "href": "/contacts"
+      "href": "/contacts/"
     },
     {
       "label": "Max",
-      "href": "/contacts"
+      "href": "/contacts/"
     }
   ],
   "socials": [
@@ -49,31 +45,31 @@
       "id": "telegram",
       "label": "Telegram-канал",
       "description": "Статьи специалистов, памятки для семей и новости центра",
-      "href": "/contacts"
+      "href": "/contacts/"
     },
     {
       "id": "vk",
       "label": "ВКонтакте",
       "description": "Официальное сообщество МРЦ «Ковчег»",
-      "href": "/contacts"
+      "href": "/contacts/"
     },
     {
       "id": "youtube",
       "label": "YouTube",
       "description": "Подкасты и видеоразборы главного врача",
-      "href": "/contacts"
+      "href": "/contacts/"
     },
     {
       "id": "ok",
       "label": "Одноклассники",
       "description": "Полезные публикации и поддержка для родственников",
-      "href": "/contacts"
+      "href": "/contacts/"
     },
     {
       "id": "tiktok",
       "label": "TikTok",
       "description": "Короткие ответы на частые вопросы о лечении",
-      "href": "/contacts"
+      "href": "/contacts/"
     }
   ]
 }

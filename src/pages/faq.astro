@@ -7,6 +7,20 @@ import faqData from '../data/faq.json';
 
 const treatmentFaq = faqData.treatment;
 const detoxFaq = faqData.detox;
+const allFaqItems = [...treatmentFaq, ...detoxFaq];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 
 const faqGroups = [
   { id: 'all', label: 'Все' },
@@ -17,7 +31,12 @@ const faqGroups = [
 
 <BaseLayout
   title="Вопросы и ответы"
-  description="Ответы врачей и психологов МРЦ «Ковчег» на частые вопросы о лечении зависимостей, добровольности, программе «12 шагов», оплате и выводе из запоя."
+  description="Ответы врачей и психологов МРЦ «Ковчег» на частые вопросы о лечении зависимостей, добровольности, методиках, оплате и выводе из запоя."
+  jsonLd={faqSchema}
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Вопросы и ответы', href: '/faq/' },
+  ]}
 >
   <PageHero
     title="Вопросы и ответы"
@@ -58,7 +77,7 @@ const faqGroups = [
           Добровольность, методика, сроки реабилитации и порядок оплаты.
         </p>
         <a
-          href="/rehab"
+          href="/rehab/"
           class="inline-block mt-4 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
         >
           Подробнее о программе →
@@ -87,7 +106,7 @@ const faqGroups = [
           Форматы наблюдения в клинике, сроки и почему мы не ставим разовые капельницы на дому.
         </p>
         <a
-          href="/detox"
+          href="/detox/"
           class="inline-block mt-4 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
         >
           Подробнее о выводе из запоя →
@@ -100,7 +119,7 @@ const faqGroups = [
     </div>
   </section>
 
-  <ContactBlock sourcePage="/faq" />
+  <ContactBlock sourcePage="/faq/" />
 </BaseLayout>
 
 <style>

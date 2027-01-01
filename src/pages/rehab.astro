@@ -3,7 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import PhotoLightbox from '../components/PhotoLightbox.astro';
+import { getPrice } from '../data/prices';
 import mediaData from '../data/media.json';
+
+const rehabPrice = getPrice('rehab-14-days', '126 000 ₽');
+const analysisPackPrice = getPrice('analysis-pack', '15 000 ₽');
 
 const included = [
   'Индивидуальная программа реабилитации по модели «Миннесота»',
@@ -18,7 +22,7 @@ const clinicPhotos = mediaData.rehabPhotos;
 
 const conditions = [
   'Комфортные палаты',
-  '3-разовое питание',
+  'Трёхразовое питание',
   'Комната для курения',
   'Круглосуточное наблюдение специалистов',
 ];
@@ -62,7 +66,11 @@ const exclusions = [
 
 <BaseLayout
   title="14-дневная программа реабилитации"
-  description="Стационарная 14-дневная программа реабилитации от алкоголизма и наркомании по модели «Миннесота» в Самаре. 126 000 ₽ с проживанием и питанием."
+  description={`Стационарная 14-дневная программа реабилитации от алкоголизма и наркомании по модели «Миннесота» в Самаре. ${rehabPrice} с проживанием и питанием.`}
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Программа реабилитации, 14 дней', href: '/rehab/' },
+  ]}
 >
   <PageHero
     title="14-дневная программа реабилитации от алкоголизма и наркомании"
@@ -94,7 +102,7 @@ const exclusions = [
 
             <div class="pt-4 border-t border-hairline">
               <div class="text-[18px] font-medium text-pine tabular-nums">
-                Полный курс · 126&nbsp;000&nbsp;₽
+                Полный курс · {rehabPrice}
               </div>
               <p class="text-[13px] text-sage-ink mt-1">
                 14 дней в стационаре, проживание и питание включены
@@ -137,7 +145,7 @@ const exclusions = [
 
             <div class="pt-5 border-t border-surface/15 space-y-4">
               <div class="text-[18px] font-medium text-mint tabular-nums">
-                Пакет анализов · 15&nbsp;000&nbsp;₽
+                Пакет анализов · {analysisPackPrice}
               </div>
               <button
                 type="button"
@@ -180,7 +188,7 @@ const exclusions = [
       <div class="flex flex-wrap items-end justify-between gap-4 mb-6 md:mb-8">
         <h2 id="rehab-stages-heading" class="type-h2 text-surface">Как проходит курс</h2>
         <a
-          href="/prices"
+          href="/prices/"
           class="hidden md:inline-block text-[14px] font-medium text-mint hover:text-surface underline underline-offset-4 transition-colors"
         >
           Посмотреть цены →
@@ -221,7 +229,7 @@ const exclusions = [
 
       <div class="mt-5 md:hidden text-center">
         <a
-          href="/prices"
+          href="/prices/"
           class="text-[14px] font-medium text-mint hover:text-surface underline underline-offset-4 transition-colors"
         >
           Посмотреть цены →
@@ -252,7 +260,7 @@ const exclusions = [
               Если человек находится в состоянии запоя, перед реабилитацией необходимо пройти курс детоксикации.
             </p>
             <a
-              href="/detox"
+              href="/detox/"
               class="inline-block text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
             >
               Подробнее о выводе из запоя →
@@ -272,6 +280,8 @@ const exclusions = [
                 <img
                   src={photo.src}
                   alt={photo.alt}
+                  width="960"
+                  height="720"
                   loading="lazy"
                   decoding="async"
                   class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
@@ -287,7 +297,7 @@ const exclusions = [
     </div>
   </section>
 
-  <ContactBlock sourcePage="/rehab" />
+  <ContactBlock sourcePage="/rehab/" />
   <PhotoLightbox id="rehab-photo-lightbox" />
 </BaseLayout>
 

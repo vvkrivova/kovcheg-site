@@ -9,7 +9,11 @@ const reserveRoles = vacanciesData.roles;
 
 <BaseLayout
   title="Вакансии"
-  description="Вакансии в ООО МРЦ «Ковчег» в Самаре. Резюме и предложения о сотрудничестве можно направить на электронную почту центра."
+  description={`Вакансии в ${SITE.shortLegalName} в Самаре. Резюме и предложения о сотрудничестве можно направить на электронную почту центра.`}
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Вакансии', href: '/vacancies/' },
+  ]}
 >
   <PageHero
     title="Вакансии"
@@ -28,7 +32,7 @@ const reserveRoles = vacanciesData.roles;
             {vacanciesData.sectionNote}
           </p>
           <a
-            href="/team"
+            href="/team/"
             class="inline-block mt-5 text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
           >
             Познакомиться с командой →
@@ -55,32 +59,36 @@ const reserveRoles = vacanciesData.roles;
             Отправьте резюме и пару слов о вашем опыте на электронную почту центра — мы рассмотрим его и свяжемся при открытии вакансии.
           </p>
 
-          <div class="mt-5 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${SITE.email}?subject=Резюме%20в%20МРЦ%20Ковчег`}
-              class="text-[18px] md:text-[20px] font-medium text-surface hover:text-mint underline underline-offset-4 transition-colors break-words"
-            >
-              {SITE.email.split('@')[0]}<wbr />@{SITE.email.split('@')[1]}
-            </a>
-            <button
-              type="button"
-              id="copy-vacancies-email"
-              data-copy-email={SITE.email}
-              class="inline-flex items-center justify-center h-9 px-3.5 rounded-[10px] bg-obsidian/35 hover:bg-obsidian/50 border border-surface/25 text-[13px] font-medium text-surface transition-colors cursor-pointer"
-            >
-              Скопировать
-            </button>
-          </div>
+          {SITE.emailParts && (
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${SITE.email}?subject=${encodeURIComponent('Резюме в МРЦ «Ковчег»')}`}
+                class="text-[18px] md:text-[20px] font-medium text-surface hover:text-mint underline underline-offset-4 transition-colors break-words"
+              >
+                {SITE.emailParts.local}<wbr />@{SITE.emailParts.domain}
+              </a>
+              <button
+                type="button"
+                id="copy-vacancies-email"
+                data-copy-email={SITE.email}
+                class="inline-flex items-center justify-center h-9 px-3.5 rounded-[10px] bg-obsidian/35 hover:bg-obsidian/50 border border-surface/25 text-[13px] font-medium text-surface transition-colors cursor-pointer"
+              >
+                Скопировать
+              </button>
+            </div>
+          )}
         </div>
 
-        <div class="lg:col-span-4 lg:flex lg:justify-end">
-          <a
-            href={`mailto:${SITE.email}?subject=Резюме%20в%20МРЦ%20Ковчег`}
-            class="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 rounded-[14px] bg-mint hover:bg-mint/90 text-obsidian text-[15px] font-medium transition-colors"
-          >
-            Написать на почту
-          </a>
-        </div>
+        {SITE.emailParts && (
+          <div class="lg:col-span-4 lg:flex lg:justify-end">
+            <a
+              href={`mailto:${SITE.email}?subject=${encodeURIComponent('Резюме в МРЦ «Ковчег»')}`}
+              class="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 rounded-[14px] bg-mint hover:bg-mint/90 text-obsidian text-[15px] font-medium transition-colors"
+            >
+              Написать на почту
+            </a>
+          </div>
+        )}
       </div>
     </div>
   </section>

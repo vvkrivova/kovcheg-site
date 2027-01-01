@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../data/site';
+import { SPECIALISTS_WITH_HOURS } from '../data/team';
 import mediaData from '../data/media.json';
 
 interface AuthorityItem {
@@ -105,7 +106,11 @@ const medicationDocs = [
 
 <BaseLayout
   title="Сведения о медицинской организации"
-  description="Официальные сведения ООО МРЦ «Ковчег» в Самаре: ИНН 6318302420, ОГРН 1026301528483, лицензия № ЛО-63-01-003363 (Л041-01184-63/00301377), режим работы, контролирующие органы, ЖНВЛП и документы."
+  description={`Официальные сведения ${SITE.shortLegalName} (Самара): ИНН ${SITE.inn}, ОГРН ${SITE.ogrn}, лицензия № ${SITE.licenseNumber}, режим работы, органы и документы.`}
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Сведения о медицинской организации', href: '/legal/' },
+  ]}
 >
   <PageHero
     title="Сведения о медицинской организации"
@@ -193,6 +198,8 @@ const medicationDocs = [
                 <img
                   src={doc.src}
                   alt={doc.alt}
+                  width="1080"
+                  height="1440"
                   loading="eager"
                   decoding="async"
                   class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-200"
@@ -246,7 +253,7 @@ const medicationDocs = [
           <div>
             <h3 class="text-[19px] font-medium text-surface">Режим работы МРЦ «Ковчег»</h3>
             <p class="text-[15px] text-surface mt-3.5 leading-relaxed">
-              Ежедневно — <span class="tabular-nums font-medium text-mint">с 9:00 до 22:00</span>
+              Клиника — <span class="tabular-nums font-medium text-mint">{SITE.clinicHoursShort}</span>
             </p>
             <p class="text-[14px] text-fog mt-1.5">
               Без выходных · приём по предварительному звонку
@@ -264,21 +271,17 @@ const medicationDocs = [
           <div>
             <h3 class="text-[19px] font-medium text-surface">Приём ведут</h3>
             <ul class="mt-3.5 space-y-3.5 text-[14px] text-fog leading-relaxed">
-              <li>
-                <span class="font-medium tabular-nums text-mint">с 9:00 до 15:00</span> —{' '}
-                <a href="/team/berezhnaya" class="text-surface font-medium underline underline-offset-4 hover:text-mint transition-colors">
-                  Бережная Ирина
-                </a>, психолог.
-              </li>
-              <li>
-                <span class="font-medium tabular-nums text-mint">с 12:00 до 17:00</span> —{' '}
-                <a href="/team/golomazov" class="text-surface font-medium underline underline-offset-4 hover:text-mint transition-colors">
-                  Голомазов Александр Владимирович
-                </a>, главный врач, психиатр-нарколог, психотерапевт.
-              </li>
+              {SPECIALISTS_WITH_HOURS.map((sp) => (
+                <li>
+                  <span class="font-medium tabular-nums text-mint">{sp.hours}</span> —{' '}
+                  <a href={`/team/${sp.slug}/`} class="text-surface font-medium underline underline-offset-4 hover:text-mint transition-colors">
+                    {sp.fullName}
+                  </a>, {sp.role.toLowerCase()}.
+                </li>
+              ))}
             </ul>
           </div>
-          <a href="/team" class="text-[14px] font-medium text-mint hover:text-surface underline underline-offset-4 transition-colors">
+          <a href="/team/" class="text-[14px] font-medium text-mint hover:text-surface underline underline-offset-4 transition-colors">
             Все специалисты →
           </a>
         </article>
@@ -291,7 +294,7 @@ const medicationDocs = [
             </p>
           </div>
           <a
-            href="/prices"
+            href="/prices/"
             class="inline-flex items-center justify-center h-11 px-5 rounded-[12px] bg-mint hover:bg-mint/90 text-obsidian text-[14px] font-medium transition-colors"
           >
             Открыть прейскурант →
@@ -405,6 +408,7 @@ const medicationDocs = [
                   href={medicationPdfHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-astro-prefetch="false"
                   class="inline-flex items-center gap-2 h-10 px-4 rounded-[10px] bg-surface border border-hairline hover:border-pine text-[13.5px] font-medium text-pine hover:text-obsidian transition-colors"
                 >
                   <span>Открыть перечень (PDF, 2,1 МБ)</span>
@@ -585,7 +589,7 @@ const medicationDocs = [
         </button>
       </div>
 
-      <div id="legal-lightbox-body" class="overflow-y-auto p-3 sm:p-5 bg-fog/55 flex-1">
+      <div id="legal-lightbox-body" tabindex="0" aria-label="Область просмотра скана документа" class="overflow-y-auto p-3 sm:p-5 bg-fog/55 flex-1">
         <img
           id="legal-lightbox-img"
           alt=""
@@ -597,19 +601,21 @@ const medicationDocs = [
         <button
           type="button"
           id="legal-prev"
-          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+          aria-disabled="false"
+          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer aria-disabled:opacity-35 aria-disabled:cursor-not-allowed"
         >
           ← Назад
         </button>
 
-        <span id="legal-counter" class="text-[13px] font-medium text-sage-ink tabular-nums">
+        <span id="legal-counter" aria-live="polite" aria-atomic="true" class="text-[13px] font-medium text-sage-ink tabular-nums">
           1 / 3
         </span>
 
         <button
           type="button"
           id="legal-next"
-          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+          aria-disabled="false"
+          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer aria-disabled:opacity-35 aria-disabled:cursor-not-allowed"
         >
           Дальше →
         </button>
@@ -662,9 +668,11 @@ const medicationDocs = [
   let activeItems: Array<{ src: string; title: string }> = [];
   let activeIndex = 0;
 
-  const renderPage = (idx: number) => {
+  const renderPage = (idx: number, force = false) => {
     if (!lbImg || !activeItems.length) return;
-    activeIndex = Math.max(0, Math.min(activeItems.length - 1, idx));
+    const clamped = Math.max(0, Math.min(activeItems.length - 1, idx));
+    if (!force && clamped === activeIndex && lbImg.getAttribute('src')) return;
+    activeIndex = clamped;
     const item = activeItems[activeIndex];
     lbImg.src = item.src;
     lbImg.alt = item.title;
@@ -673,8 +681,8 @@ const medicationDocs = [
     lbImg.classList.add('kovcheg-fade-in');
     if (lbTitle) lbTitle.textContent = item.title;
     if (lbCounter) lbCounter.textContent = `${activeIndex + 1} / ${activeItems.length}`;
-    if (lbPrev) lbPrev.disabled = activeIndex === 0;
-    if (lbNext) lbNext.disabled = activeIndex === activeItems.length - 1;
+    if (lbPrev) lbPrev.setAttribute('aria-disabled', String(activeIndex === 0));
+    if (lbNext) lbNext.setAttribute('aria-disabled', String(activeIndex === activeItems.length - 1));
     if (lbBody) lbBody.scrollTop = 0;
   };
 
@@ -690,22 +698,26 @@ const medicationDocs = [
         title: b.dataset.legalTitle || 'Документ',
       }));
       const startIdx = Math.max(0, btns.indexOf(btn));
-      renderPage(startIdx);
+      renderPage(startIdx, true);
       lightbox.showModal();
     });
   });
 
-  lbPrev?.addEventListener('click', () => renderPage(activeIndex - 1));
-  lbNext?.addEventListener('click', () => renderPage(activeIndex + 1));
+  lbPrev?.addEventListener('click', () => {
+    if (activeIndex > 0) renderPage(activeIndex - 1);
+  });
+  lbNext?.addEventListener('click', () => {
+    if (activeIndex < activeItems.length - 1) renderPage(activeIndex + 1);
+  });
   lbClose?.addEventListener('click', () => lightbox?.close());
 
   lightbox?.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      renderPage(activeIndex - 1);
+      if (activeIndex > 0) renderPage(activeIndex - 1);
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      renderPage(activeIndex + 1);
+      if (activeIndex < activeItems.length - 1) renderPage(activeIndex + 1);
     }
   });
 
@@ -747,12 +759,19 @@ const medicationDocs = [
     });
   }
 
+  const openPrivacyDoc = () => {
+    const el = document.getElementById('privacy') as HTMLDetailsElement | null;
+    if (el) el.open = true;
+  };
   const openHashDoc = () => {
     if (window.location.hash === '#privacy') {
-      const el = document.getElementById('privacy') as HTMLDetailsElement | null;
-      if (el) el.open = true;
+      openPrivacyDoc();
     }
   };
   openHashDoc();
   window.addEventListener('hashchange', openHashDoc);
+  document.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href$="#privacy"]');
+    if (link) openPrivacyDoc();
+  });
 </script>

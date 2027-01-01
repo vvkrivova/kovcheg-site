@@ -54,6 +54,7 @@ export function initMobileCarousel({
   };
 
   track.addEventListener('scroll', syncDots, { passive: true });
+  window.addEventListener('resize', syncDots, { passive: true });
   window.addEventListener('pageshow', syncDots);
   requestAnimationFrame(syncDots);
 
@@ -70,7 +71,11 @@ export function initMobileCarousel({
       } else {
         left = getLocalOffsetLeft(card) - (track.clientWidth - card.offsetWidth) / 2;
       }
-      track.scrollTo({ left: Math.max(0, Math.min(maxScroll, left)), behavior: 'smooth' });
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({
+        left: Math.max(0, Math.min(maxScroll, left)),
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
     });
   });
 }

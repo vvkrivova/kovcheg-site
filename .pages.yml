@@ -4,7 +4,7 @@
 # «Вакансии» (src/data/vacancies.json), «Фото клиники, лицензии и письма» (src/data/media.json),
 # «Контакты и реквизиты» (src/data/site.json).
 # После нажатия «Сохранить» в панели GitHub Actions (.github/workflows/deploy.yml)
-# сам пересобирает все страницы Astro и обновляет сайт (~30 секунд).
+# проверяет данные и пересобирает все страницы Astro (~30 секунд).
 
 media:
   - name: doctors
@@ -50,80 +50,80 @@ content:
           - name: titleTop
             label: "Заголовок: строка 1 (белый)"
             type: string
-            description: "До 28 знаков."
+            description: "До 22 знаков."
             required: true
             options:
-              maxlength: 28
+              maxlength: 22
           - name: titleMiddle
             label: "Заголовок: строка 2 (белый)"
             type: string
-            description: "До 28 знаков."
+            description: "До 22 знаков."
             required: true
             options:
-              maxlength: 28
+              maxlength: 22
           - name: titleAccentTop
             label: "Заголовок: строка 3 (мятный акцент)"
             type: string
-            description: "До 24 знаков."
+            description: "До 20 знаков."
             required: true
             options:
-              maxlength: 24
+              maxlength: 20
           - name: titleAccentBottom
             label: "Заголовок: строка 4 (мятный акцент)"
+            type: string
+            description: "До 20 знаков."
+            required: true
+            options:
+              maxlength: 20
+          - name: subtitle
+            label: "Текст под заголовком"
+            type: text
+            description: "До 160 знаков — чтобы на телефоне текст и кнопки поместились на первый экран."
+            required: true
+            options:
+              maxlength: 160
+          - name: primaryCta
+            label: "Главная кнопка (мятная)"
             type: string
             description: "До 24 знаков."
             required: true
             options:
               maxlength: 24
-          - name: subtitle
-            label: "Текст под заголовком"
-            type: text
-            description: "До 180 знаков — чтобы на телефоне текст и кнопки поместились на первый экран."
-            required: true
-            options:
-              maxlength: 180
-          - name: primaryCta
-            label: "Главная кнопка (мятная)"
+          - name: secondaryCta
+            label: "Вторая кнопка (контурная)"
             type: string
             description: "До 28 знаков."
             required: true
             options:
               maxlength: 28
-          - name: secondaryCta
-            label: "Вторая кнопка (контурная)"
-            type: string
-            description: "До 32 знаков."
-            required: true
-            options:
-              maxlength: 32
           - name: yearsValue
             label: "Показатель 1: число (десктоп)"
             type: string
-            description: "Например: 34 года. До 16 знаков."
+            description: "Например: 34 года. До 14 знаков."
             required: true
             options:
-              maxlength: 16
+              maxlength: 14
           - name: yearsLabel
             label: "Показатель 1: подпись (десктоп)"
             type: string
-            description: "Например: работы. До 24 знаков."
+            description: "Например: работы. До 20 знаков."
             required: true
             options:
-              maxlength: 24
+              maxlength: 20
           - name: patientsValue
             label: "Показатель 2: число (десктоп)"
             type: string
-            description: "Например: 20 000+. До 16 знаков."
+            description: "Например: 20 000+. До 14 знаков."
             required: true
             options:
-              maxlength: 16
+              maxlength: 14
           - name: patientsLabel
             label: "Показатель 2: подпись (десктоп)"
             type: string
-            description: "Например: пациентов. До 24 знаков."
+            description: "Например: пациентов. До 20 знаков."
             required: true
             options:
-              maxlength: 24
+              maxlength: 20
 
       - name: triage
         label: "С чего начать в вашей ситуации"
@@ -192,12 +192,23 @@ content:
                 label: "Текст ссылки на раздел"
                 type: string
                 description: "До 40 знаков."
-                required: true
                 options:
                   maxlength: 40
               - name: href
-                type: string
-                hidden: true
+                label: "Куда ведёт ссылка"
+                type: select
+                default: "/consultations/"
+                options:
+                  values:
+                    - { value: "/relatives/", label: "Помощь близким (/relatives/)" }
+                    - { value: "/detox/", label: "Вывод из запоя (/detox/)" }
+                    - { value: "/rehab/", label: "Реабилитация 14 дней (/rehab/)" }
+                    - { value: "/relapse/", label: "Что делать при срыве (/relapse/)" }
+                    - { value: "/drug-test/", label: "Тестирование на наркотики (/drug-test/)" }
+                    - { value: "/consultations/", label: "Консультации и группы (/consultations/)" }
+                    - { value: "/prices/", label: "Прейскурант (/prices/)" }
+                    - { value: "/business/", label: "Услуги для бизнеса (/business/)" }
+                    - { value: "/contacts/", label: "Контакты (/contacts/)" }
               - name: modalSubject
                 type: string
                 hidden: true
@@ -250,12 +261,23 @@ content:
                 label: "Текст ссылки на раздел"
                 type: string
                 description: "До 40 знаков."
-                required: true
                 options:
                   maxlength: 40
               - name: href
-                type: string
-                hidden: true
+                label: "Куда ведёт ссылка"
+                type: select
+                default: "/consultations/"
+                options:
+                  values:
+                    - { value: "/rehab/", label: "Реабилитация 14 дней (/rehab/)" }
+                    - { value: "/detox/", label: "Вывод из запоя (/detox/)" }
+                    - { value: "/relapse/", label: "Что делать при срыве (/relapse/)" }
+                    - { value: "/consultations/", label: "Консультации и группы (/consultations/)" }
+                    - { value: "/drug-test/", label: "Тестирование на наркотики (/drug-test/)" }
+                    - { value: "/relatives/", label: "Помощь близким (/relatives/)" }
+                    - { value: "/prices/", label: "Прейскурант (/prices/)" }
+                    - { value: "/business/", label: "Услуги для бизнеса (/business/)" }
+                    - { value: "/contacts/", label: "Контакты (/contacts/)" }
               - name: modalSubject
                 type: string
                 hidden: true
@@ -274,12 +296,12 @@ content:
           - name: leadBeforePrice
             label: "Текст до цены"
             type: text
-            description: "До 200 знаков."
+            description: "Пробел вокруг цены добавляется автоматически. До 200 знаков."
             required: true
             options:
               maxlength: 200
           - name: price
-            label: "Цена курса (выделяется жирным)"
+            label: "Цена курса (фолбэк, основная цена берётся из «Прейскурант и цены»)"
             type: string
             description: "Например: 126 000 ₽. До 24 знаков."
             required: true
@@ -293,19 +315,15 @@ content:
             options:
               maxlength: 100
           - name: steps
-            label: "Этапы программы (4 шага)"
+            label: "Этапы программы (4 шага, нумерация 01–04 автоматическая)"
             type: object
             list:
               min: 4
               max: 4
               collapsible:
                 collapsed: true
-                summary: "{num} — {title}"
+                summary: "{title}"
             fields:
-              - name: num
-                label: "Номер"
-                type: string
-                readonly: true
               - name: title
                 label: "Название шага"
                 type: string
@@ -376,7 +394,7 @@ content:
       - name: items
         label: "Услуги и цены"
         type: object
-        description: "Отображаются на странице «Цены» (/prices). Можно менять цены, описания, порядок и добавлять новые позиции."
+        description: "Единый источник цен для /prices и всех страниц услуг (/rehab, /detox, /consultations, /relapse, /drug-test, /relatives, /business)."
         list:
           min: 1
           collapsible:
@@ -422,15 +440,56 @@ content:
             description: "Кратко, до 220 знаков. Если не нужно — поставьте «—»."
             options:
               maxlength: 220
-          - name: popular
-            label: "Показывать во вкладке «Популярные»"
-            type: boolean
-          - name: featured
-            label: "Выделить как основную программу"
-            type: boolean
           - name: isFree
-            label: "Бесплатная услуга (подсветка цены)"
+            label: "Выделить цену фирменным цветом (для бесплатных услуг)"
             type: boolean
+      - name: detoxOutpatient
+        label: "Вывод из запоя: амбулаторные тарифы (/detox)"
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{period} — {price}"
+        fields:
+          - name: period
+            label: "Длительность"
+            type: string
+            required: true
+            options:
+              maxlength: 25
+          - name: price
+            label: "Стоимость"
+            type: string
+            required: true
+            options:
+              maxlength: 25
+          - name: note
+            label: "Пояснение (необязательно)"
+            type: string
+            options:
+              maxlength: 40
+      - name: detoxInpatient
+        label: "Вывод из запоя: тарифы палат стационара за сутки (/detox)"
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{room} — {price}"
+        fields:
+          - name: room
+            label: "Тип палаты"
+            type: string
+            required: true
+            options:
+              maxlength: 50
+          - name: price
+            label: "Стоимость за сутки"
+            type: string
+            required: true
+            options:
+              maxlength: 25
 
   - name: team
     label: Врачи и специалисты
@@ -444,7 +503,7 @@ content:
       - name: specialists
         label: "Специалисты"
         type: object
-        description: "Список врачей, психологов и консультантов для /team и Главной. Для нового специалиста страница /team/... создастся автоматически."
+        description: "Список врачей, психологов и консультантов для /team, /consultations, /legal и Главной. Для нового специалиста страница /team/... создастся автоматически."
         list:
           min: 1
           collapsible:
@@ -511,28 +570,22 @@ content:
           - name: experienceValue
             label: "Стаж (число и слово)"
             type: string
-            description: "Например: 47 лет. Пусто — строка стажа скрывается. До 20 знаков."
+            description: "Например: 47 лет. Пусто — строка стажа скрывается везде. До 20 знаков."
             options:
               maxlength: 20
-          - name: experience
-            type: string
-            hidden: true
           - name: hours
-            label: "Часы приёма (если нужно указать)"
+            label: "Часы приёма (показывается в блоке «Приём ведут» на /legal)"
             type: string
             description: "Например: 12:00–17:00. До 25 знаков."
             options:
               maxlength: 25
-          - name: badge
-            label: "Особая плашка (необязательно)"
-            type: string
-            description: "Например: Главный врач. Пусто — берётся название группы. До 30 знаков."
-            options:
-              maxlength: 30
           - name: featuredOnHome
             label: "Показывать на главной странице"
             type: boolean
             description: "Рекомендуется отмечать 3 специалистов."
+          - name: featuredOnConsultations
+            label: "Показывать в блоке «Консультацию ведут» (/consultations)"
+            type: boolean
           - name: documentsLinkLabel
             label: "Заголовок блока документов на личной странице"
             type: string
@@ -825,26 +878,20 @@ content:
         type: string
         required: true
         options:
-          maxlength: 30
+          maxlength: 18
       - name: phoneDisplay
         label: "Телефон (как показывать на сайте)"
         type: string
         required: true
-        description: "Например: +7 (917) 818-87-02"
+        description: "Например: +7 (917) 818-87-02. Ссылка для звонка формируется автоматически."
         options:
-          maxlength: 28
+          maxlength: 22
       - name: phoneTel
-        label: "Телефон для звонка (только цифры с +)"
+        label: "Телефон для звонка (необязательно — если пусто, берётся из поля выше)"
         type: string
-        required: true
-        description: "Тот же номер без пробелов и скобок: +79178188702"
+        description: "Только цифры с +: +79178188702"
         options:
           maxlength: 20
-      - name: phoneCaption
-        label: "Подпись к телефону"
-        type: string
-        options:
-          maxlength: 40
       - name: email
         label: "Электронная почта"
         type: string
@@ -879,7 +926,7 @@ content:
       - name: messengers
         label: "Мессенджеры (кнопки в контактах и подвале)"
         type: object
-        description: "Когда появятся прямые ссылки (например https://t.me/...), вставьте их вместо /contacts."
+        description: "Когда появятся прямые ссылки (например https://t.me/...), вставьте их вместо /contacts/."
         list:
           min: 1
           collapsible:
@@ -896,7 +943,7 @@ content:
             label: "Ссылка"
             type: string
             required: true
-            description: "Прямая ссылка (https://...) или /contacts, если пока не подключён."
+            description: "Прямая ссылка (https://...) или /contacts/, если пока не подключён."
       - name: socials
         label: "Соцсети на странице «Контакты»"
         type: object
@@ -907,8 +954,17 @@ content:
             summary: "{label}"
         fields:
           - name: id
-            type: string
-            hidden: true
+            label: "Иконка площадки"
+            type: select
+            default: "link"
+            options:
+              values:
+                - { value: telegram, label: "Telegram" }
+                - { value: vk, label: "ВКонтакте" }
+                - { value: youtube, label: "YouTube" }
+                - { value: ok, label: "Одноклассники" }
+                - { value: tiktok, label: "TikTok" }
+                - { value: link, label: "Обычная ссылка" }
           - name: label
             label: "Название площадки"
             type: string
@@ -925,7 +981,7 @@ content:
             label: "Ссылка"
             type: string
             required: true
-            description: "Прямая ссылка (https://...) или /contacts, если пока не подключена."
+            description: "Прямая ссылка (https://...) или /contacts/, если пока не подключена."
       - name: yandexRating
         label: "Рейтинг на Яндекс Картах"
         type: string
@@ -933,13 +989,6 @@ content:
         description: "Например: 4,9"
         options:
           maxlength: 10
-      - name: chiefDoctorExperience
-        label: "Стаж главного врача (на главной)"
-        type: string
-        required: true
-        description: "Например: 47 лет"
-        options:
-          maxlength: 20
       - name: preiskurantDate
         label: "Дата действия прейскуранта"
         type: string
@@ -983,12 +1032,6 @@ content:
         required: true
         options:
           maxlength: 200
-      - name: licenseShort
-        label: "Краткая формулировка лицензии"
-        type: string
-        required: true
-        options:
-          maxlength: 120
       - name: foundedYear
         label: "Год основания"
         type: string
@@ -997,12 +1040,6 @@ content:
           maxlength: 10
       - name: disclaimer
         label: "Дисклеймер в подвале"
-        type: string
-        required: true
-        options:
-          maxlength: 120
-      - name: paymentNote
-        label: "Примечание об оплате"
         type: string
         required: true
         options:

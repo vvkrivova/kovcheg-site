@@ -8,6 +8,7 @@ interface Props {
   horizontal?: boolean;
   compactMobileRow?: boolean;
   eagerPhoto?: boolean;
+  fetchPriority?: 'high' | 'auto';
   photoAspectClass?: string;
   cardSurface?: 'tint' | 'surface';
 }
@@ -19,11 +20,15 @@ const {
   horizontal = false,
   compactMobileRow = false,
   eagerPhoto = false,
+  fetchPriority,
   photoAspectClass = 'aspect-[5/4] md:aspect-[4/3]',
   cardSurface = 'tint',
 } = Astro.props;
 const displayName = useFullName ? specialist.fullName : specialist.shortName;
-const hasDocumentsLink = Boolean(showDocumentsLink && specialist.documentsLinkLabel);
+const hasDocumentsLink = Boolean(
+  showDocumentsLink && (specialist.documentsLinkLabel || (specialist.documents && specialist.documents.length > 0))
+);
+const documentsLinkText = specialist.documentsLinkLabel || 'Документы';
 ---
 
 <article
@@ -41,7 +46,7 @@ const hasDocumentsLink = Boolean(showDocumentsLink && specialist.documentsLinkLa
 >
   <div class:list={[horizontal && 'md:col-span-5']}>
     <a
-      href={`/team/${specialist.slug}`}
+      href={`/team/${specialist.slug}/`}
       tabindex="-1"
       aria-hidden="true"
       class:list={[
@@ -52,7 +57,10 @@ const hasDocumentsLink = Boolean(showDocumentsLink && specialist.documentsLinkLa
       <img
         src={specialist.photo}
         alt={`${specialist.fullName} — ${specialist.role}`}
+        width="900"
+        height="1200"
         loading={eagerPhoto ? 'eager' : 'lazy'}
+        fetchpriority={fetchPriority}
         decoding="async"
         class:list={['w-full h-full object-cover', specialist.photoClass ?? 'object-[50%_18%]']}
       />
@@ -76,7 +84,7 @@ const hasDocumentsLink = Boolean(showDocumentsLink && specialist.documentsLinkLa
             : 'text-[16px] md:text-[18px]',
         ]}
       >
-        <a href={`/team/${specialist.slug}`} class="hover:text-pine transition-colors">
+        <a href={`/team/${specialist.slug}/`} class="hover:text-pine transition-colors">
           {displayName}
         </a>
       </h3>
@@ -89,10 +97,10 @@ const hasDocumentsLink = Boolean(showDocumentsLink && specialist.documentsLinkLa
     {hasDocumentsLink && (
       <footer class="pt-0.5 md:pt-1">
         <a
-          href={`/team/${specialist.slug}#documents`}
+          href={`/team/${specialist.slug}/#documents`}
           class="text-[13.5px] md:text-[14px] font-medium text-pine hover:text-obsidian transition-colors"
         >
-          {specialist.documentsLinkLabel}
+          {documentsLinkText}
           <span class="sr-only"> — {specialist.fullName}</span> →
         </a>
       </footer>

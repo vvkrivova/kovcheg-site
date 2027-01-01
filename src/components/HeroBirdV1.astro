@@ -1,9 +1,11 @@
 ---
 import KovchegBird from './KovchegBird.astro';
 import { SITE } from '../data/site';
+import { CHIEF_DOCTOR } from '../data/team';
 import homeData from '../data/home.json';
 
 const { hero } = homeData;
+const chiefDoctorExperience = CHIEF_DOCTOR?.experienceValue;
 ---
 
 <section id="home-hero" class="relative polar-hero text-surface overflow-hidden min-h-[max(100lvh,calc(100svh+96px))] lg:min-h-[100svh] flex flex-col">
@@ -93,12 +95,14 @@ const { hero } = homeData;
       <div class="hidden md:flex md:flex-wrap gap-x-6 gap-y-2">
         <span><strong class="text-surface font-medium">{hero.yearsValue}</strong> {hero.yearsLabel}</span>
         <span><strong class="text-surface font-medium">{hero.patientsValue}</strong> {hero.patientsLabel}</span>
-        <a href="/reviews" class="hover:text-mint transition-colors">
+        <a href="/reviews/" class="hover:text-mint transition-colors">
           <strong class="text-surface font-medium">{SITE.yandexRating}</strong> на Яндекс Картах
         </a>
-        <span><strong class="text-surface font-medium">{SITE.chiefDoctorExperience}</strong> стаж главврача</span>
+        {chiefDoctorExperience && (
+          <span><strong class="text-surface font-medium">{chiefDoctorExperience}</strong> стаж главврача</span>
+        )}
       </div>
-      <a href="/legal" class="text-[13px] md:text-[14px] text-surface hover:text-mint underline underline-offset-4 transition-colors">
+      <a href="/legal/" class="text-[13px] md:text-[14px] text-surface hover:text-mint underline underline-offset-4 transition-colors">
         Проверить лицензию и ИНН →
       </a>
     </div>

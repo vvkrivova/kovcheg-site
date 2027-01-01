@@ -6,7 +6,11 @@ import { SITE } from '../data/site';
 
 <BaseLayout
   title="Контакты"
-  description="Контакты ООО МРЦ «Ковчег» в Самаре: Ветлужский переулок, 3, круглосуточный телефон +7 (917) 818-87-02, режим работы, мессенджеры, соцсети и карта проезда."
+  description={`Контакты ${SITE.shortLegalName} в Самаре: ${SITE.address}, круглосуточный телефон ${SITE.phoneDisplay}, режим работы, мессенджеры, соцсети и карта проезда.`}
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Контакты', href: '/contacts/' },
+  ]}
 >
   <PageHero
     title="Связаться с нами"
@@ -47,8 +51,8 @@ import { SITE } from '../data/site';
             {SITE.messengers.map((m) => (
               <a
                 href={m.href}
-                target={m.href.startsWith('http') ? '_blank' : undefined}
-                rel={m.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                target={m.isExternal ? '_blank' : undefined}
+                rel={m.isExternal ? 'noopener noreferrer' : undefined}
                 class="inline-flex items-center justify-center h-10 px-4 rounded-[12px] bg-obsidian/35 hover:bg-obsidian/50 border border-surface/25 text-[14px] font-medium text-surface transition-colors"
               >
                 {m.label}
@@ -79,58 +83,65 @@ import { SITE } from '../data/site';
             </p>
           </div>
 
-          <div class="pt-3.5">
-            <span class="text-[12px] text-fog">Email</span>
-            <p class="mt-1">
-              <a
-                href={`mailto:${SITE.email}`}
-                class="text-[15px] font-medium text-surface hover:text-mint underline underline-offset-4 transition-colors break-words"
-              >
-                {SITE.email.split('@')[0]}<wbr />@{SITE.email.split('@')[1]}
-              </a>
-            </p>
-          </div>
+          {SITE.emailParts && (
+            <div class="pt-3.5">
+              <span class="text-[12px] text-fog">Email</span>
+              <p class="mt-1">
+                <a
+                  href={`mailto:${SITE.email}`}
+                  class="text-[15px] font-medium text-surface hover:text-mint underline underline-offset-4 transition-colors break-words"
+                >
+                  {SITE.emailParts.local}<wbr />@{SITE.emailParts.domain}
+                </a>
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
       <!-- Живая интерактивная Яндекс Карта -->
-      <div class="mt-9 md:mt-10">
-        <div class="flex flex-wrap items-baseline justify-between gap-3 mb-4">
-          <h2 class="text-[22px] font-medium tracking-[-0.02em] text-obsidian">Как добраться</h2>
-          <a
-            href={SITE.yandexMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
-          >
-            Открыть маршрут в Яндекс Картах ↗
-          </a>
-        </div>
+      {SITE.yandexMapEmbedUrl && (
+        <div class="mt-9 md:mt-10">
+          <div class="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+            <h2 class="text-[22px] font-medium tracking-[-0.02em] text-obsidian">Как добраться</h2>
+            {SITE.yandexMapsUrl && (
+              <a
+                href={SITE.yandexMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[14px] font-medium text-pine hover:text-obsidian underline underline-offset-4 transition-colors"
+              >
+                Открыть маршрут в Яндекс Картах ↗
+              </a>
+            )}
+          </div>
 
-        <div
-          id="contacts-map-shell"
-          class="relative rounded-[20px] border border-hairline overflow-hidden bg-fog/55 h-[420px] md:h-[480px]"
-        >
-          <iframe
-            src={SITE.yandexMapEmbedUrl}
-            title="МРЦ «Ковчег» на Яндекс Картах — Самара, Ветлужский переулок, 3"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-            class="w-full h-full border-0 block"
-          ></iframe>
-          <button
-            type="button"
-            id="contacts-map-guard"
-            aria-label="Активировать интерактивную карту"
-            class="absolute inset-0 bg-transparent cursor-pointer flex items-end justify-end p-4 pb-10 transition-opacity duration-200"
+          <div
+            id="contacts-map-shell"
+            class="relative rounded-[20px] border border-hairline overflow-hidden bg-fog/55 h-[420px] md:h-[480px]"
           >
-            <span class="inline-flex items-center px-3.5 py-2 rounded-[12px] bg-obsidian/90 text-surface text-[13px] font-medium backdrop-blur-sm shadow-[0_8px_20px_-8px_rgba(7,30,49,0.45)]">
-              Нажмите на карту, чтобы двигать и масштабировать
-            </span>
-          </button>
+            <button
+              type="button"
+              id="contacts-map-guard"
+              class="absolute inset-0 z-10 bg-transparent cursor-pointer flex items-end justify-end p-4 pb-10 transition-opacity duration-200"
+            >
+              <span class="inline-flex items-center px-3.5 py-2 rounded-[12px] bg-obsidian/90 text-surface text-[13px] font-medium backdrop-blur-sm shadow-[0_8px_20px_-8px_rgba(7,30,49,0.45)]">
+                Нажмите на карту, чтобы двигать и масштабировать
+              </span>
+            </button>
+            <iframe
+              id="contacts-map-frame"
+              src={SITE.yandexMapEmbedUrl}
+              title="МРЦ «Ковчег» на Яндекс Картах — Самара, Ветлужский переулок, 3"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+              allowfullscreen
+              class="w-full h-full border-0 block"
+            ></iframe>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   </section>
 
@@ -145,57 +156,65 @@ import { SITE } from '../data/site';
       </div>
 
       <div class="lg:col-span-8 border-t border-hairline">
-        {SITE.socials.map((soc) => (
-          <a
-            href={soc.href}
-            target={soc.href.startsWith('http') ? '_blank' : undefined}
-            rel={soc.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-            class="group grid grid-cols-[42px_1fr_auto] gap-4 md:gap-5 items-center py-4 md:py-5 border-b border-hairline"
-          >
-            <span class="w-[42px] h-[42px] rounded-[12px] bg-surface border border-hairline group-hover:border-pine text-pine flex items-center justify-center transition-colors" aria-hidden="true">
-              {soc.id === 'telegram' && (
-                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M21 5 2 12.5l7 2.5M21 5l-3 14-6-4m9-10-9 10m0 0v5l3.5-3.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              )}
-              {soc.id === 'vk' && (
-                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M3 7c.5 6.5 4.2 10.5 10 10.5h.5v-3.7c2 .2 3.5 1.7 4.2 3.7H21c-.8-3-3-4.6-4.4-5.2C18 11.4 19.8 9.6 20.4 7h-3c-.6 2.2-2.4 4.2-3.9 4.4V7h-3v7.7C8.9 14.3 6.8 12 6.6 7H3Z" stroke-linejoin="round" />
-                </svg>
-              )}
-              {soc.id === 'youtube' && (
-                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
-                  <path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" stroke="none" />
-                </svg>
-              )}
-              {soc.id === 'ok' && (
-                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <circle cx="12" cy="7.5" r="3.2" />
-                  <path d="M8.5 13.5c2.2 1.2 4.8 1.2 7 0M12 14.5l-3.5 4.5M12 14.5l3.5 4.5" stroke-linecap="round" />
-                </svg>
-              )}
-              {soc.id === 'tiktok' && (
-                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M14 4v10.5a3.5 3.5 0 1 1-2.5-3.35M14 4c.8 2.4 2.7 4 5 4.2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              )}
-            </span>
+        {SITE.socials.map((soc) => {
+          const isKnownIcon = ['telegram', 'vk', 'youtube', 'ok', 'tiktok'].includes(soc.id);
+          return (
+            <a
+              href={soc.href}
+              target={soc.isExternal ? '_blank' : undefined}
+              rel={soc.isExternal ? 'noopener noreferrer' : undefined}
+              class="group grid grid-cols-[42px_1fr_auto] gap-4 md:gap-5 items-center py-4 md:py-5 border-b border-hairline"
+            >
+              <span class="w-[42px] h-[42px] rounded-[12px] bg-surface border border-hairline group-hover:border-pine text-pine flex items-center justify-center transition-colors" aria-hidden="true">
+                {soc.id === 'telegram' && (
+                  <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 5 2 12.5l7 2.5M21 5l-3 14-6-4m9-10-9 10m0 0v5l3.5-3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+                {soc.id === 'vk' && (
+                  <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M3 7c.5 6.5 4.2 10.5 10 10.5h.5v-3.7c2 .2 3.5 1.7 4.2 3.7H21c-.8-3-3-4.6-4.4-5.2C18 11.4 19.8 9.6 20.4 7h-3c-.6 2.2-2.4 4.2-3.9 4.4V7h-3v7.7C8.9 14.3 6.8 12 6.6 7H3Z" stroke-linejoin="round" />
+                  </svg>
+                )}
+                {soc.id === 'youtube' && (
+                  <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+                    <path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" stroke="none" />
+                  </svg>
+                )}
+                {soc.id === 'ok' && (
+                  <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="7.5" r="3.2" />
+                    <path d="M8.5 13.5c2.2 1.2 4.8 1.2 7 0M12 14.5l-3.5 4.5M12 14.5l3.5 4.5" stroke-linecap="round" />
+                  </svg>
+                )}
+                {soc.id === 'tiktok' && (
+                  <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M14 4v10.5a3.5 3.5 0 1 1-2.5-3.35M14 4c.8 2.4 2.7 4 5 4.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+                {!isKnownIcon && (
+                  <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 1 0 7.07 7.07L13 19.07" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+              </span>
 
-            <div class="min-w-0">
-              <div class="text-[17px] font-medium text-obsidian group-hover:text-pine transition-colors">
-                {soc.label}
+              <div class="min-w-0">
+                <div class="text-[17px] font-medium text-obsidian group-hover:text-pine transition-colors">
+                  {soc.label}
+                </div>
+                <div class="text-[14px] text-sage-ink mt-0.5 leading-snug">
+                  {soc.description}
+                </div>
               </div>
-              <div class="text-[14px] text-sage-ink mt-0.5 leading-snug">
-                {soc.description}
-              </div>
-            </div>
 
-            <span class="text-[14px] font-medium text-pine group-hover:text-obsidian transition-colors whitespace-nowrap">
-              <span class="hidden sm:inline">Перейти </span>→
-            </span>
-          </a>
-        ))}
+              <span class="text-[14px] font-medium text-pine group-hover:text-obsidian transition-colors whitespace-nowrap">
+                <span class="hidden sm:inline">Перейти </span>→
+              </span>
+            </a>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -213,14 +232,22 @@ import { SITE } from '../data/site';
 
   const mapShell = document.getElementById('contacts-map-shell');
   const mapGuard = document.getElementById('contacts-map-guard') as HTMLButtonElement | null;
+  const mapFrame = document.getElementById('contacts-map-frame') as HTMLIFrameElement | null;
   if (mapShell && mapGuard) {
+    const lockMap = () => {
+      mapShell.classList.remove('is-interactive');
+      mapGuard.hidden = false;
+    };
     mapGuard.addEventListener('click', () => {
       mapShell.classList.add('is-interactive');
       mapGuard.hidden = true;
+      mapFrame?.focus();
     });
-    mapShell.addEventListener('mouseleave', () => {
-      mapShell.classList.remove('is-interactive');
-      mapGuard.hidden = false;
+    mapShell.addEventListener('mouseleave', lockMap);
+    document.addEventListener('pointerdown', (e) => {
+      if (mapShell.classList.contains('is-interactive') && !mapShell.contains(e.target as Node)) {
+        lockMap();
+      }
     });
   }
 

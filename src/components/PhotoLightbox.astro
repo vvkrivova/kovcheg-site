@@ -30,7 +30,7 @@ const { id = 'photo-lightbox' } = Astro.props;
       </button>
     </div>
 
-    <div data-lb-body class="overflow-y-auto p-3 sm:p-5 bg-fog/55 flex-1 flex items-center justify-center">
+    <div data-lb-body tabindex="0" aria-label="Область просмотра изображения" class="overflow-y-auto p-3 sm:p-5 bg-fog/55 flex-1 flex items-center justify-center">
       <img
         data-lb-img
         alt=""
@@ -42,19 +42,21 @@ const { id = 'photo-lightbox' } = Astro.props;
       <button
         type="button"
         data-lb-prev
-        class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+        aria-disabled="false"
+        class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer aria-disabled:opacity-35 aria-disabled:cursor-not-allowed"
       >
         ← Назад
       </button>
 
-      <span data-lb-counter class="text-[13px] font-medium text-sage-ink tabular-nums">
+      <span data-lb-counter aria-live="polite" aria-atomic="true" class="text-[13px] font-medium text-sage-ink tabular-nums">
         1 / 4
       </span>
 
       <button
         type="button"
         data-lb-next
-        class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer disabled:opacity-35 disabled:pointer-events-none"
+        aria-disabled="false"
+        class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer aria-disabled:opacity-35 aria-disabled:cursor-not-allowed"
       >
         Дальше →
       </button>
@@ -78,9 +80,11 @@ const { id = 'photo-lightbox' } = Astro.props;
     let activeItems: Array<{ src: string; title: string }> = [];
     let activeIndex = 0;
 
-    const renderPage = (idx: number) => {
+    const renderPage = (idx: number, force = false) => {
       if (!lbImg || !activeItems.length) return;
-      activeIndex = Math.max(0, Math.min(activeItems.length - 1, idx));
+      const clamped = Math.max(0, Math.min(activeItems.length - 1, idx));
+      if (!force && clamped === activeIndex && lbImg.getAttribute('src')) return;
+      activeIndex = clamped;
       const item = activeItems[activeIndex];
       lbImg.src = item.src;
       lbImg.alt = item.title;
@@ -89,8 +93,9 @@ const { id = 'photo-lightbox' } = Astro.props;
       lbImg.classList.add('kovcheg-fade-in');
       if (lbTitle) lbTitle.textContent = item.title;
       if (lbCounter) lbCounter.textContent = `${activeIndex + 1} / ${activeItems.length}`;
-      if (lbPrev) lbPrev.disabled = activeIndex === 0;
-      if (lbNext) lbNext.disabled = activeIndex === activeItems.length - 1;
+      if (lbPrev) lbPrev.setAttribute('aria-disabled', String(activeIndex === 0));
+      if (lbNext) lbNext.setAttribute('aria-disabled', String(activeIndex === activeItems.length - 1));
+      if (lbBody) lbBody.scrollTop = 0;
     };
 
     document.querySelectorAll<HTMLButtonElement>('[data-gallery-open]').forEach((btn) => {
@@ -104,22 +109,26 @@ const { id = 'photo-lightbox' } = Astro.props;
           title: b.dataset.galleryTitle || 'Фотография клиники',
         }));
         const startIdx = Math.max(0, btns.indexOf(btn));
-        renderPage(startIdx);
+        renderPage(startIdx, true);
         lightbox.showModal();
       });
     });
 
-    lbPrev?.addEventListener('click', () => renderPage(activeIndex - 1));
-    lbNext?.addEventListener('click', () => renderPage(activeIndex + 1));
+    lbPrev?.addEventListener('click', () => {
+      if (activeIndex > 0) renderPage(activeIndex - 1);
+    });
+    lbNext?.addEventListener('click', () => {
+      if (activeIndex < activeItems.length - 1) renderPage(activeIndex + 1);
+    });
     lbClose?.addEventListener('click', () => lightbox.close());
 
     lightbox.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        renderPage(activeIndex - 1);
+        if (activeIndex > 0) renderPage(activeIndex - 1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        renderPage(activeIndex + 1);
+        if (activeIndex < activeItems.length - 1) renderPage(activeIndex + 1);
       }
     });
 

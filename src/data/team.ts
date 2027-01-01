@@ -25,12 +25,12 @@ export interface Specialist {
   shortName: string;
   fullName: string;
   role: string;
-  badge?: string;
   experience?: string;
   experienceValue?: string;
   hours?: string;
   group: SpecialistGroup;
   featuredOnHome?: boolean;
+  featuredOnConsultations?: boolean;
   documents?: string[];
   documentsLinkLabel?: string;
 }
@@ -66,14 +66,30 @@ function initialsFromName(fullName: string): string {
     .join(' ');
 }
 
+const rawSpecialists = teamData.specialists ?? [];
+
+// Pre-register all explicit slugs first so inserting a new specialist with the same surname never renames existing URLs
+const reservedSlugs = new Set<string>();
+for (const item of rawSpecialists) {
+  const explicit = item.slug?.trim();
+  if (explicit) reservedSlugs.add(explicit);
+}
 const usedSlugs = new Set<string>();
 
-export const SPECIALISTS: Specialist[] = teamData.specialists.map((item, idx) => {
-  const baseSlug = item.slug?.trim() || slugifyName(item.fullName, idx);
-  let slug = baseSlug;
-  let suffix = 2;
-  while (usedSlugs.has(slug)) {
-    slug = `${baseSlug}-${suffix++}`;
+export const SPECIALISTS: Specialist[] = rawSpecialists.map((item, idx) => {
+  const explicit = item.slug?.trim();
+  let slug = explicit || slugifyName(item.fullName, idx);
+  if (!explicit) {
+    let suffix = 2;
+    while (reservedSlugs.has(slug) || usedSlugs.has(slug)) {
+      slug = `${slugifyName(item.fullName, idx)}-${suffix++}`;
+    }
+  } else if (usedSlugs.has(slug)) {
+    let suffix = 2;
+    while (reservedSlugs.has(`${explicit}-${suffix}`) || usedSlugs.has(`${explicit}-${suffix}`)) {
+      suffix++;
+    }
+    slug = `${explicit}-${suffix}`;
   }
   usedSlugs.add(slug);
 
@@ -81,7 +97,7 @@ export const SPECIALISTS: Specialist[] = teamData.specialists.map((item, idx) =>
     ? (item.group as SpecialistGroup)
     : 'consultants';
   const expVal = item.experienceValue?.trim() || undefined;
-  const expText = expVal ? `стаж ${expVal}` : item.experience?.trim() || undefined;
+  const expText = expVal ? `стаж ${expVal}` : undefined;
   const docs = (item.documents ?? []).map((d) => d.trim()).filter(Boolean);
 
   return {
@@ -93,12 +109,12 @@ export const SPECIALISTS: Specialist[] = teamData.specialists.map((item, idx) =>
     shortName: item.shortName?.trim() || item.fullName,
     fullName: item.fullName,
     role: item.role,
-    badge: item.badge?.trim() || undefined,
     experience: expText,
     experienceValue: expVal,
     hours: item.hours?.trim() || undefined,
     group,
     featuredOnHome: Boolean(item.featuredOnHome),
+    featuredOnConsultations: Boolean(item.featuredOnConsultations),
     documentsLinkLabel: item.documentsLinkLabel?.trim() || undefined,
     documents: docs.length > 0 ? docs : undefined,
   };
@@ -106,7 +122,21 @@ export const SPECIALISTS: Specialist[] = teamData.specialists.map((item, idx) =>
 
 export const HOME_SPECIALISTS = SPECIALISTS.filter((s) => s.featuredOnHome);
 
-export function getSpecialistBadge(specialist: Specialist): string {
-  if (specialist.badge) return specialist.badge;
-  return SPECIALIST_GROUPS.find((g) => g.id === specialist.group)?.badge ?? 'Специалист';
+export const CHIEF_DOCTOR: Specialist | undefined =
+  SPECIALISTS.find((s) => s.group === 'doctors') ?? SPECIALISTS[0];
+
+export const CONSULTING_SPECIALISTS: Specialist[] = (() => {
+  const marked = SPECIALISTS.filter((s) => s.featuredOnConsultations);
+  return marked.length > 0 ? marked : SPECIALISTS.slice(0, 2);
+})();
+
+export const SPECIALISTS_WITH_HOURS: Specialist[] = SPECIALISTS.filter((s) => Boolean(s.hours));
+
+export function pluralizeSpecialists(count: number): string {
+  const mod100 = count % 100;
+  const mod10 = count % 10;
+  if (mod100 >= 11 && mod100 <= 14) return `${count} практикующих специалистов`;
+  if (mod10 === 1) return `${count} практикующий специалист`;
+  if (mod10 >= 2 && mod10 <= 4) return `${count} практикующих специалиста`;
+  return `${count} практикующих специалистов`;
 }

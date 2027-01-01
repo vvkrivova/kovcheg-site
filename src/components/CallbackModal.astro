@@ -6,6 +6,7 @@ import { SITE } from '../data/site';
 <dialog
   id="callback-dialog"
   data-state="form"
+  data-clinic-phone={SITE.phoneDisplay}
   class="kovcheg-dialog"
   aria-labelledby="callback-dialog-title"
   {...({ closedby: 'any' } as Record<string, string>)}
@@ -131,7 +132,7 @@ import { SITE } from '../data/site';
             <span>Даю согласие на обработку персональных данных.</span>
           </label>
           <p class="pl-[26px] text-[12px] text-sage-ink leading-relaxed">
-            <a href="/legal#privacy" class="text-pine underline underline-offset-2 hover:text-obsidian transition-colors">
+            <a href="/legal/#privacy" data-modal-privacy-link class="text-pine underline underline-offset-2 hover:text-obsidian transition-colors">
               Подробнее в политике обработки персональных данных
             </a>
           </p>
@@ -141,9 +142,11 @@ import { SITE } from '../data/site';
         </div>
       </div>
 
+      <p id="modal-general-err" class="rounded-[12px] bg-error/6 border border-error/30 px-4 py-3 text-[13px] font-medium text-error leading-relaxed" role="alert" hidden></p>
+
       <button
         type="submit"
-        class="w-full h-12 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[15px] font-medium transition-colors cursor-pointer"
+        class="w-full h-12 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[15px] font-medium transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
       >
         Оставить заявку
       </button>
@@ -210,7 +213,7 @@ import { SITE } from '../data/site';
             <span>Даю согласие на обработку персональных данных.</span>
           </label>
           <p class="pl-[26px] text-[12px] text-sage-ink leading-relaxed">
-            <a href="/legal#privacy" class="text-pine underline underline-offset-2 hover:text-obsidian transition-colors">
+            <a href="/legal/#privacy" data-modal-privacy-link class="text-pine underline underline-offset-2 hover:text-obsidian transition-colors">
               Подробнее в политике обработки персональных данных
             </a>
           </p>
@@ -220,9 +223,11 @@ import { SITE } from '../data/site';
         </div>
       </div>
 
+      <p id="memo-general-err" class="rounded-[12px] bg-error/6 border border-error/30 px-4 py-3 text-[13px] font-medium text-error leading-relaxed" role="alert" hidden></p>
+
       <button
         type="submit"
-        class="w-full h-12 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[15px] font-medium transition-colors cursor-pointer"
+        class="w-full h-12 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[15px] font-medium transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
       >
         Получить памятку
       </button>
@@ -241,13 +246,14 @@ import { SITE } from '../data/site';
   import {
     submitLead,
     formatLeadConfirmation,
-    CHANNEL_HINTS,
+    formatSubmitError,
+    getChannelHint,
     type ContactChannel,
     type SafeWindow,
   } from '../lib/lead';
 
-  const CLINIC_PHONE = '+7 (917) 818-87-02';
   const dialog = document.getElementById('callback-dialog') as HTMLDialogElement | null;
+  const CLINIC_PHONE = dialog?.dataset.clinicPhone || '';
   const formView = document.getElementById('modal-form-view');
   const memoView = document.getElementById('modal-memo-view');
   const successView = document.getElementById('modal-success-view');
@@ -255,15 +261,19 @@ import { SITE } from '../data/site';
   const memoForm = document.getElementById('modal-memo-form') as HTMLFormElement | null;
   const phoneInput = modalForm?.querySelector<HTMLInputElement>('input[name="phone"]');
   const consentInput = modalForm?.querySelector<HTMLInputElement>('input[name="consent"]');
+  const modalSubmitBtn = modalForm?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const phoneHint = document.getElementById('modal-phone-hint');
   const phoneErr = document.getElementById('modal-phone-err');
   const consentErr = document.getElementById('modal-consent-err');
+  const modalGeneralErr = document.getElementById('modal-general-err');
 
   const memoContactInput = memoForm?.querySelector<HTMLInputElement>('input[name="contact"]');
   const memoConsentInput = memoForm?.querySelector<HTMLInputElement>('input[name="consent"]');
+  const memoSubmitBtn = memoForm?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const memoContactHint = document.getElementById('memo-contact-hint');
   const memoContactErr = document.getElementById('memo-contact-err');
   const memoConsentErr = document.getElementById('memo-consent-err');
+  const memoGeneralErr = document.getElementById('memo-general-err');
 
   const successLine1 = successView?.querySelector<HTMLElement>('[data-success-line1]');
   const successLine2 = successView?.querySelector<HTMLElement>('[data-success-line2]');
@@ -277,11 +287,13 @@ import { SITE } from '../data/site';
   let currentSourceTrigger = '';
   let lastSubmittedPhone = '';
   let lastSuccessOrigin: 'form' | 'memo' = 'form';
+  let isModalSubmitting = false;
+  let isMemoSubmitting = false;
 
   const syncChannelHint = (animate = false) => {
     if (!modalForm || !phoneHint) return;
     const ch = (modalForm.querySelector<HTMLInputElement>('input[name="channel"]:checked')?.value || 'call') as ContactChannel;
-    phoneHint.textContent = CHANNEL_HINTS[ch] || CHANNEL_HINTS.call;
+    phoneHint.textContent = getChannelHint(ch, CLINIC_PHONE);
     if (animate) {
       phoneHint.classList.remove('kovcheg-fade-in');
       void phoneHint.offsetWidth;
@@ -299,6 +311,10 @@ import { SITE } from '../data/site';
       consentErr.textContent = '';
       consentErr.hidden = true;
     }
+    if (modalGeneralErr) {
+      modalGeneralErr.textContent = '';
+      modalGeneralErr.hidden = true;
+    }
     phoneInput?.classList.remove('user-invalid-fallback');
   };
 
@@ -311,6 +327,10 @@ import { SITE } from '../data/site';
     if (memoConsentErr) {
       memoConsentErr.textContent = '';
       memoConsentErr.hidden = true;
+    }
+    if (memoGeneralErr) {
+      memoGeneralErr.textContent = '';
+      memoGeneralErr.hidden = true;
     }
     memoContactInput?.classList.remove('user-invalid-fallback');
   };
@@ -370,7 +390,6 @@ import { SITE } from '../data/site';
     setDialogState('success');
     if (!dialog.open) {
       dialog.showModal();
-      window.dispatchEvent(new CustomEvent('kovcheg:ui-overlay'));
     }
     successCloseBtn?.focus();
   };
@@ -446,7 +465,6 @@ import { SITE } from '../data/site';
     clearMemoErrors();
     setDialogState('memo', false);
     dialog.showModal();
-    window.dispatchEvent(new CustomEvent('kovcheg:ui-overlay'));
     if (window.matchMedia('(pointer: fine)').matches) {
       memoContactInput?.focus();
     }
@@ -509,10 +527,26 @@ import { SITE } from '../data/site';
     }
   });
 
+  dialog?.querySelectorAll<HTMLAnchorElement>('[data-modal-privacy-link]').forEach((link) => {
+    link.addEventListener('click', () => {
+      try {
+        const targetUrl = new URL(link.href, window.location.href);
+        const curPath = window.location.pathname.replace(/\/$/, '');
+        const targetPath = targetUrl.pathname.replace(/\/$/, '');
+        if (curPath === targetPath) {
+          dialog.close();
+          const privacyDetails = document.getElementById('privacy') as HTMLDetailsElement | null;
+          if (privacyDetails) privacyDetails.open = true;
+        }
+      } catch {
+        // Ignore URL parsing errors and let native link navigation happen
+      }
+    });
+  });
+
   dialog?.addEventListener('close', () => {
     if (successView) successView.style.minHeight = '';
     if (!dialog.open) setDialogState('form');
-    window.dispatchEvent(new CustomEvent('kovcheg:ui-overlay'));
   });
 
   // Safari light-dismiss fallback
@@ -531,6 +565,7 @@ import { SITE } from '../data/site';
 
   modalForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (isModalSubmitting) return;
     clearErrors();
     const fd = new FormData(modalForm);
     const submittedPhone = String(fd.get('phone') || '').trim();
@@ -539,77 +574,126 @@ import { SITE } from '../data/site';
     const audience = (fd.get('audience') as 'relative' | 'self') || 'relative';
     const name = String(fd.get('name') || '').trim();
 
-    const res = await submitLead({
-      audience,
-      channel,
-      safeWindow,
-      name,
-      phone: submittedPhone,
-      subject: currentSubject,
-      sourcePage: window.location.pathname,
-      sourceTrigger: currentSourceTrigger || undefined,
-      consent: fd.get('consent') === 'on',
-    });
-
-    if (!res.ok) {
-      if (res.field === 'phone' && phoneErr) {
-        phoneErr.textContent = res.message;
-        phoneErr.hidden = false;
-        if (phoneHint) phoneHint.hidden = true;
-        phoneInput?.classList.add('user-invalid-fallback');
-        phoneInput?.focus();
-      } else if (res.field === 'consent' && consentErr) {
-        consentErr.textContent = res.message;
-        consentErr.hidden = false;
-        consentErr.classList.remove('kovcheg-fade-in');
-        void consentErr.offsetWidth;
-        consentErr.classList.add('kovcheg-fade-in');
-        consentInput?.focus();
-      }
-      return;
+    isModalSubmitting = true;
+    const prevBtnLabel = modalSubmitBtn?.textContent?.trim() || 'Оставить заявку';
+    if (modalSubmitBtn) {
+      modalSubmitBtn.disabled = true;
+      modalSubmitBtn.textContent = 'Отправляем…';
     }
 
-    lastModalSubmission = { phone: submittedPhone, channel, safeWindow, audience, name };
-    modalForm.reset();
-    syncChannelHint();
-    showSuccessConfirmation({ phone: submittedPhone, channel, safeWindow });
+    try {
+      const res = await submitLead({
+        audience,
+        channel,
+        safeWindow,
+        name,
+        phone: submittedPhone,
+        subject: currentSubject,
+        sourcePage: window.location.pathname,
+        sourceTrigger: currentSourceTrigger || undefined,
+        consent: fd.get('consent') === 'on',
+        clinicPhone: CLINIC_PHONE,
+      });
+
+      if (!res.ok) {
+        if (res.field === 'phone' && phoneErr) {
+          phoneErr.textContent = res.message;
+          phoneErr.hidden = false;
+          if (phoneHint) phoneHint.hidden = true;
+          phoneInput?.classList.add('user-invalid-fallback');
+          phoneInput?.focus();
+        } else if (res.field === 'consent' && consentErr) {
+          consentErr.textContent = res.message;
+          consentErr.hidden = false;
+          consentErr.classList.remove('kovcheg-fade-in');
+          void consentErr.offsetWidth;
+          consentErr.classList.add('kovcheg-fade-in');
+          consentInput?.focus();
+        } else if (modalGeneralErr) {
+          modalGeneralErr.textContent = res.message || formatSubmitError(CLINIC_PHONE);
+          modalGeneralErr.hidden = false;
+        }
+        return;
+      }
+
+      lastModalSubmission = { phone: submittedPhone, channel, safeWindow, audience, name };
+      modalForm.reset();
+      syncChannelHint();
+      showSuccessConfirmation({ phone: submittedPhone, channel, safeWindow });
+    } catch {
+      if (modalGeneralErr) {
+        modalGeneralErr.textContent = formatSubmitError(CLINIC_PHONE);
+        modalGeneralErr.hidden = false;
+      }
+    } finally {
+      isModalSubmitting = false;
+      if (modalSubmitBtn) {
+        modalSubmitBtn.disabled = false;
+        modalSubmitBtn.textContent = prevBtnLabel;
+      }
+    }
   });
 
   memoForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (isMemoSubmitting) return;
     clearMemoErrors();
     const fd = new FormData(memoForm);
     const contact = String(fd.get('contact') || '').trim();
 
-    const res = await submitLead({
-      audience: 'relative',
-      channel: 'telegram',
-      safeWindow: 'text-only',
-      name: '',
-      phone: contact,
-      subject: currentSubject,
-      sourcePage: window.location.pathname,
-      sourceTrigger: currentSourceTrigger || 'relatives-memo',
-      consent: fd.get('consent') === 'on',
-      allowTelegramUsername: true,
-    });
-
-    if (!res.ok) {
-      if (res.field === 'phone' && memoContactErr) {
-        memoContactErr.textContent = res.message;
-        memoContactErr.hidden = false;
-        if (memoContactHint) memoContactHint.hidden = true;
-        memoContactInput?.classList.add('user-invalid-fallback');
-        memoContactInput?.focus();
-      } else if (res.field === 'consent' && memoConsentErr) {
-        memoConsentErr.textContent = res.message;
-        memoConsentErr.hidden = false;
-        memoConsentInput?.focus();
-      }
-      return;
+    isMemoSubmitting = true;
+    const prevBtnLabel = memoSubmitBtn?.textContent?.trim() || 'Получить памятку';
+    if (memoSubmitBtn) {
+      memoSubmitBtn.disabled = true;
+      memoSubmitBtn.textContent = 'Отправляем…';
     }
 
-    memoForm.reset();
-    showSuccessConfirmation({ phone: contact, channel: 'telegram', safeWindow: 'text-only', isMemo: true });
+    try {
+      const res = await submitLead({
+        audience: 'relative',
+        channel: 'telegram',
+        safeWindow: 'text-only',
+        name: '',
+        phone: contact,
+        subject: currentSubject,
+        sourcePage: window.location.pathname,
+        sourceTrigger: currentSourceTrigger || 'relatives-memo',
+        consent: fd.get('consent') === 'on',
+        allowTelegramUsername: true,
+        clinicPhone: CLINIC_PHONE,
+      });
+
+      if (!res.ok) {
+        if (res.field === 'phone' && memoContactErr) {
+          memoContactErr.textContent = res.message;
+          memoContactErr.hidden = false;
+          if (memoContactHint) memoContactHint.hidden = true;
+          memoContactInput?.classList.add('user-invalid-fallback');
+          memoContactInput?.focus();
+        } else if (res.field === 'consent' && memoConsentErr) {
+          memoConsentErr.textContent = res.message;
+          memoConsentErr.hidden = false;
+          memoConsentInput?.focus();
+        } else if (memoGeneralErr) {
+          memoGeneralErr.textContent = res.message || formatSubmitError(CLINIC_PHONE);
+          memoGeneralErr.hidden = false;
+        }
+        return;
+      }
+
+      memoForm.reset();
+      showSuccessConfirmation({ phone: contact, channel: 'telegram', safeWindow: 'text-only', isMemo: true });
+    } catch {
+      if (memoGeneralErr) {
+        memoGeneralErr.textContent = formatSubmitError(CLINIC_PHONE);
+        memoGeneralErr.hidden = false;
+      }
+    } finally {
+      isMemoSubmitting = false;
+      if (memoSubmitBtn) {
+        memoSubmitBtn.disabled = false;
+        memoSubmitBtn.textContent = prevBtnLabel;
+      }
+    }
   });
 </script>

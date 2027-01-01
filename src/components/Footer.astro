@@ -43,20 +43,22 @@ import { FOOTER_LEGAL_LINKS, SITE } from '../data/site';
           <p class="text-[12px] font-medium uppercase tracking-[0.08em] text-hairline">
             Контакты
           </p>
-          <p>
-            <a
-              href={`mailto:${SITE.email}`}
-              class="text-white hover:text-mint underline underline-offset-4 decoration-white/30 hover:decoration-mint transition-colors break-words"
-            >
-              {SITE.email.split('@')[0]}<wbr />@{SITE.email.split('@')[1]}
-            </a>
-          </p>
+          {SITE.emailParts && (
+            <p>
+              <a
+                href={`mailto:${SITE.email}`}
+                class="text-white hover:text-mint underline underline-offset-4 decoration-white/30 hover:decoration-mint transition-colors break-words"
+              >
+                {SITE.emailParts.local}<wbr />@{SITE.emailParts.domain}
+              </a>
+            </p>
+          )}
           <div class="flex flex-wrap gap-2 pt-0.5">
             {SITE.messengers.map((m) => (
               <a
                 href={m.href}
-                target={m.href.startsWith('http') ? '_blank' : undefined}
-                rel={m.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                target={m.isExternal ? '_blank' : undefined}
+                rel={m.isExternal ? 'noopener noreferrer' : undefined}
                 class="inline-flex items-center justify-center h-9 px-3.5 rounded-[10px] border border-white/15 bg-white/[0.05] hover:border-mint/60 hover:text-mint text-[13px] font-medium text-fog transition-colors"
               >
                 {m.label}
@@ -71,7 +73,7 @@ import { FOOTER_LEGAL_LINKS, SITE } from '../data/site';
     <div class="pt-6 space-y-2.5">
       <div class="flex flex-col lg:flex-row lg:items-baseline justify-between gap-3 text-[12px] leading-relaxed text-hairline">
         <p class="tabular-nums">
-          {SITE.legalName} · ИНН {SITE.inn} · ОГРН {SITE.ogrn} · Лицензия №&nbsp;<span class="whitespace-nowrap">{SITE.licenseNumber}</span> от 02.10.2015, выдана Минздравом Самарской области
+          {SITE.legalName} · ИНН {SITE.inn} · ОГРН {SITE.ogrn} · {SITE.licenseFull}
         </p>
 
         <ul class="flex flex-wrap gap-x-5 gap-y-1.5 text-fog shrink-0">

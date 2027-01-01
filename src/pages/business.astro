@@ -3,22 +3,31 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import LeadSuccessView from '../components/LeadSuccessView.astro';
 import { SITE } from '../data/site';
+import { extractFromPrice, getPrice } from '../data/prices';
+
+const drugTestPrice = getPrice('drug-test', '2 500 ₽');
+const detoxFrom = extractFromPrice(
+  getPrice('detox-outpatient', '5 000 / 8 000 / 20 000 / 40 000 ₽'),
+  'от 5 000 ₽',
+);
+const primaryPrice = getPrice('primary-consultation', '3 500 ₽');
+const rehabPrice = getPrice('rehab-14-days', '126 000 ₽');
 
 const b2bServices = [
   {
     title: 'Тестирование на алкоголь и наркотики',
     text: 'Тестирование ваших сотрудников на содержание алкоголя и наркотиков в крови.',
-    price: 'от 2\u00A0500\u00A0₽',
+    price: `от ${drugTestPrice}`,
   },
   {
     title: 'Вывод из запоя',
     text: 'Амбулаторно или в стационаре, от 1 до 10 дней под наблюдением врача.',
-    price: 'от 5\u00A0000\u00A0₽',
+    price: detoxFrom,
   },
   {
     title: 'Программа реабилитации, 14 дней',
     text: 'Стационар: ежедневные занятия с психологом, групповая терапия, круглосуточное наблюдение.',
-    price: '126\u00A0000\u00A0₽',
+    price: rehabPrice,
   },
 ];
 
@@ -69,17 +78,21 @@ const workflowSteps = [
 ];
 
 const b2bPriceTable = [
-  { name: 'Тест на наркотики', price: '2\u00A0500\u00A0₽' },
+  { name: 'Тест на наркотики', price: drugTestPrice },
   { name: 'Освидетельствование на алкоголь и наркотики', price: 'по запросу' },
-  { name: 'Приём психиатра-нарколога', price: '3\u00A0500\u00A0₽' },
-  { name: 'Вывод из запоя, амбулаторно', price: 'от 5\u00A0000\u00A0₽' },
-  { name: 'Курс реабилитации, 14 дней', price: '126\u00A0000\u00A0₽' },
+  { name: 'Приём психиатра-нарколога', price: primaryPrice },
+  { name: 'Вывод из запоя, амбулаторно', price: detoxFrom },
+  { name: 'Курс реабилитации, 14 дней', price: rehabPrice },
 ];
 ---
 
 <BaseLayout
   title="Услуги для бизнеса"
   description="Анонимное тестирование, осмотр и реабилитация сотрудников для компаний в Самаре. Сохранение врачебной тайны и снижение производственных рисков."
+  breadcrumbs={[
+    { name: 'Главная', href: '/' },
+    { name: 'Услуги для бизнеса', href: '/business/' },
+  ]}
 >
   <PageHero
     title="Услуги для бизнеса"
@@ -290,17 +303,19 @@ const b2bPriceTable = [
 
           <div class="hidden lg:block pt-5 border-t border-surface/25 text-[14px] text-fog space-y-1.5">
             <p class="text-surface font-medium">{SITE.address}</p>
-            <p>
-              <a href={`mailto:${SITE.email}`} class="text-surface underline underline-offset-4 hover:text-mint transition-colors">
-                {SITE.email}
-              </a>
-            </p>
+            {SITE.emailParts && (
+              <p>
+                <a href={`mailto:${SITE.email}`} class="text-surface underline underline-offset-4 hover:text-mint transition-colors">
+                  {SITE.email}
+                </a>
+              </p>
+            )}
             <p>Лицензия №&nbsp;{SITE.licenseNumber}</p>
           </div>
         </div>
 
         <div id="b2b-lead-card" class="lg:col-span-7 bg-surface text-obsidian rounded-[22px] p-6 md:p-8 border border-hairline">
-          <form id="b2b-lead-form" class="space-y-4" novalidate>
+          <form id="b2b-lead-form" data-clinic-phone={SITE.phoneDisplay} class="space-y-4" novalidate>
             <div>
               <label for="b2b-company" class="block text-[14px] font-medium text-obsidian mb-1.5">
                 Компания
@@ -338,9 +353,11 @@ const b2bPriceTable = [
                   id="b2b-phone"
                   name="phone"
                   type="tel"
+                  inputmode="tel"
                   autocomplete="tel"
+                  spellcheck="false"
+                  enterkeyhint="send"
                   required
-                  minlength="10"
                   placeholder="+7 (917) 000-00-00"
                   class="w-full h-12 px-4 rounded-[12px] bg-fog/55 border border-hairline text-[16px] md:text-[14px] text-obsidian tabular-nums placeholder:text-sage-ink/70"
                 />
@@ -358,17 +375,18 @@ const b2bPriceTable = [
                 <span>Даю согласие на обработку персональных данных.</span>
               </label>
               <p class="pl-[26px] text-[12px] text-sage-ink leading-relaxed">
-                <a href="/legal#privacy" class="text-pine underline underline-offset-2 hover:text-obsidian transition-colors">
+                <a href="/legal/#privacy" class="text-pine underline underline-offset-2 hover:text-obsidian transition-colors">
                   Подробнее в политике обработки персональных данных
                 </a>
               </p>
+              <div class="consent-feedback-slot">
+                <p id="b2b-lead-status" class="text-[12px] font-medium text-error leading-relaxed" role="alert" hidden></p>
+              </div>
             </div>
-
-            <div id="b2b-lead-status" class="hidden rounded-[12px] px-4 py-3 text-[14px]" role="status" aria-live="polite"></div>
 
             <button
               type="submit"
-              class="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[15px] font-medium transition-colors cursor-pointer"
+              class="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 rounded-[14px] bg-obsidian hover:bg-midnight text-surface text-[15px] font-medium transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
             >
               Оставить заявку
             </button>
@@ -397,7 +415,7 @@ const b2bPriceTable = [
 
 <script>
   import { initMobileCarousel } from '../lib/carousel';
-  import { submitLead } from '../lib/lead';
+  import { submitLead, formatSubmitError } from '../lib/lead';
   import { attachPhoneMask } from '../lib/phone';
 
   initMobileCarousel({
@@ -436,15 +454,24 @@ const b2bPriceTable = [
 
   const b2bPhoneInput = form?.querySelector<HTMLInputElement>('input[name="phone"]');
   const b2bConsentInput = form?.querySelector<HTMLInputElement>('input[name="consent"]');
+  const b2bSubmitBtn = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const clinicPhone = form?.dataset.clinicPhone || '';
+  let isB2bSubmitting = false;
+
+  const hideB2bError = () => {
+    if (!statusEl) return;
+    statusEl.textContent = '';
+    statusEl.hidden = true;
+  };
 
   b2bPhoneInput?.addEventListener('input', () => {
     b2bPhoneInput.classList.remove('user-invalid-fallback');
     b2bPhoneInput.setAttribute('aria-invalid', 'false');
-    statusEl?.classList.add('hidden');
+    hideB2bError();
   });
 
   b2bConsentInput?.addEventListener('change', (e) => {
-    if ((e.target as HTMLInputElement).checked) statusEl?.classList.add('hidden');
+    if ((e.target as HTMLInputElement).checked) hideB2bError();
   });
 
   successCloseBtn?.addEventListener('click', () => {
@@ -486,52 +513,80 @@ const b2bPriceTable = [
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (isB2bSubmitting) return;
+    hideB2bError();
+
     const fd = new FormData(form);
     const company = String(fd.get('company') || '').trim();
     const name = String(fd.get('name') || '').trim();
     const phone = String(fd.get('phone') || '').trim();
     const phoneInput = form.querySelector<HTMLInputElement>('input[name="phone"]');
 
-    const res = await submitLead({
-      audience: 'business',
-      name: [company, name].filter(Boolean).join(' · '),
-      phone,
-      subject: 'Корпоративное сотрудничество (/business)',
-      sourcePage: '/business',
-      consent: fd.get('consent') === 'on',
-    });
+    isB2bSubmitting = true;
+    const prevBtnLabel = b2bSubmitBtn?.textContent?.trim() || 'Оставить заявку';
+    if (b2bSubmitBtn) {
+      b2bSubmitBtn.disabled = true;
+      b2bSubmitBtn.textContent = 'Отправляем…';
+    }
 
-    if (!statusEl) return;
-    statusEl.classList.remove('hidden', 'bg-fog', 'text-obsidian', 'bg-error/6', 'text-error', 'border', 'border-pine/30', 'border-error/30');
-    if (res.ok) {
-      phoneInput?.classList.remove('user-invalid-fallback');
-      phoneInput?.setAttribute('aria-invalid', 'false');
-      statusEl.classList.add('hidden');
-      lastB2bSubmission = { company, name, phone };
-      form.reset();
+    try {
+      const res = await submitLead({
+        audience: 'business',
+        name: [company, name].filter(Boolean).join(' · '),
+        phone,
+        subject: 'Корпоративное сотрудничество (/business/)',
+        sourcePage: '/business/',
+        consent: fd.get('consent') === 'on',
+        clinicPhone,
+      });
 
-      if (successView) {
-        const formHeight = form.offsetHeight;
-        if (successPhone) successPhone.textContent = phone;
-        successView.style.minHeight = formHeight > 0 ? `${formHeight}px` : '';
-        form.hidden = true;
-        successView.hidden = false;
-        successView.classList.remove('kovcheg-fade-in');
-        void successView.offsetWidth;
-        successView.classList.add('kovcheg-fade-in');
-        successView.focus({ preventScroll: true });
-      }
-    } else {
-      statusEl.classList.add('bg-error/6', 'text-error', 'border', 'border-error/30');
-      statusEl.textContent = res.message;
-      if (res.field === 'consent') {
+      if (res.ok) {
         phoneInput?.classList.remove('user-invalid-fallback');
         phoneInput?.setAttribute('aria-invalid', 'false');
-        b2bConsentInput?.focus();
+        hideB2bError();
+        lastB2bSubmission = { company, name, phone };
+        form.reset();
+
+        if (successView) {
+          const formHeight = form.offsetHeight;
+          if (successPhone) successPhone.textContent = phone;
+          successView.style.minHeight = formHeight > 0 ? `${formHeight}px` : '';
+          form.hidden = true;
+          successView.hidden = false;
+          successView.classList.remove('kovcheg-fade-in');
+          void successView.offsetWidth;
+          successView.classList.add('kovcheg-fade-in');
+          successView.focus({ preventScroll: true });
+        }
       } else {
-        phoneInput?.classList.add('user-invalid-fallback');
-        phoneInput?.setAttribute('aria-invalid', 'true');
-        phoneInput?.focus();
+        if (statusEl) {
+          statusEl.textContent = res.message || formatSubmitError(clinicPhone);
+          statusEl.hidden = false;
+        }
+        if (res.field === 'phone') {
+          phoneInput?.classList.add('user-invalid-fallback');
+          phoneInput?.setAttribute('aria-invalid', 'true');
+          phoneInput?.focus();
+        } else {
+          phoneInput?.classList.remove('user-invalid-fallback');
+          phoneInput?.setAttribute('aria-invalid', 'false');
+          if (res.field === 'consent') {
+            b2bConsentInput?.focus();
+          }
+        }
+      }
+    } catch {
+      phoneInput?.classList.remove('user-invalid-fallback');
+      phoneInput?.setAttribute('aria-invalid', 'false');
+      if (statusEl) {
+        statusEl.textContent = formatSubmitError(clinicPhone);
+        statusEl.hidden = false;
+      }
+    } finally {
+      isB2bSubmitting = false;
+      if (b2bSubmitBtn) {
+        b2bSubmitBtn.disabled = false;
+        b2bSubmitBtn.textContent = prevBtnLabel;
       }
     }
   });
