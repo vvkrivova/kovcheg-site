@@ -18,6 +18,7 @@ const primaryDuration = getPriceDuration('primary-consultation', '1–2 часа
 const phonePrice = formatPriceSentence(getPrice('phone-psychologist', 'бесплатно'));
 const phoneDuration = getPriceDuration('phone-psychologist', '15 минут');
 const groupAfterDischargePrice = getPrice('group-after-discharge', '2 000 ₽ за занятие');
+const outpatientCoursePrice = getPrice('outpatient-program', '70 000 ₽');
 const relativesGroupBasePrice = extractBaseAmount(getPrice('relatives-group', '1 500 ₽ за занятие'), '1 500 ₽');
 const relativesGroupDuration = getPriceDuration('relatives-group', '2 часа');
 ---
@@ -111,7 +112,12 @@ const relativesGroupDuration = getPriceDuration('relatives-group', '2 часа')
             </p>
           </div>
           <div class="pt-5 border-t border-surface/15 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2.5 sm:gap-4">
-            <span class="text-[19px] md:text-[20px] font-medium text-mint tabular-nums">{groupAfterDischargePrice}</span>
+            <div>
+              <span class="block text-[19px] md:text-[20px] font-medium text-mint tabular-nums">{groupAfterDischargePrice}</span>
+              <span class="block text-[13px] text-fog/90 mt-0.5 tabular-nums">
+                курс 35 занятий — {outpatientCoursePrice}
+              </span>
+            </div>
             <button
               type="button"
               data-open-callback

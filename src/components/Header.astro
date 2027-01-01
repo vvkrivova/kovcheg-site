@@ -420,7 +420,7 @@ const navWithState = MAIN_NAV.map((item, idx) => {
         >
           <summary
             class:list={[
-              'flex items-center justify-between gap-3 py-3.5 text-[18px] leading-[1.2] font-medium tracking-[-0.02em] cursor-pointer list-none select-none',
+              'flex items-center justify-between gap-3 py-2.5 min-h-[44px] text-[18px] leading-[1.2] font-medium tracking-[-0.02em] cursor-pointer list-none select-none',
               isHeroOverlay ? 'text-white' : 'text-obsidian',
             ]}
           >
@@ -451,7 +451,7 @@ const navWithState = MAIN_NAV.map((item, idx) => {
                   href={sub.href}
                   aria-current={stripSlash(sub.href) === normalizedPath ? 'page' : undefined}
                   class:list={[
-                    'block py-2 px-1 text-[14.5px] leading-snug transition-colors',
+                    'flex items-center min-h-[44px] py-2 px-1 text-[14.5px] leading-snug transition-colors',
                     stripSlash(sub.href) === normalizedPath
                       ? isHeroOverlay
                         ? 'text-mint font-medium'
@@ -472,7 +472,7 @@ const navWithState = MAIN_NAV.map((item, idx) => {
           href={item.href}
           aria-current={item.isCurrent ? 'page' : undefined}
           class:list={[
-            'flex items-center justify-between gap-3 py-3.5 text-[18px] leading-[1.2] font-medium tracking-[-0.02em] border-b last:border-b-0 transition-colors',
+            'flex items-center justify-between gap-3 py-2.5 min-h-[44px] text-[18px] leading-[1.2] font-medium tracking-[-0.02em] border-b last:border-b-0 transition-colors',
             isHeroOverlay ? 'border-white/12' : 'border-hairline/60',
             item.isCurrent
               ? isHeroOverlay
@@ -558,15 +558,21 @@ const navWithState = MAIN_NAV.map((item, idx) => {
 <script>
   const wraps = document.querySelectorAll<HTMLElement>('.nav-dropdown-wrap');
 
-  const closeAllDropdowns = (except?: HTMLElement) => {
+  const closeAllDropdowns = (except?: HTMLElement, restoreFocus = false) => {
+    const active = document.activeElement;
     wraps.forEach((wrap) => {
       if (wrap === except) return;
       const btn = wrap.querySelector<HTMLButtonElement>('.nav-dropdown-trigger');
       const panel = wrap.querySelector<HTMLElement>('.nav-dropdown-panel');
       const chevron = wrap.querySelector<SVGElement>('.nav-chevron');
+      const wasOpen = btn?.getAttribute('aria-expanded') === 'true';
+      const hadFocusInside = Boolean(active && wrap.contains(active));
       btn?.setAttribute('aria-expanded', 'false');
       panel?.classList.add('hidden');
       chevron?.classList.remove('rotate-180');
+      if (restoreFocus && wasOpen && hadFocusInside) {
+        btn?.focus();
+      }
     });
   };
 
@@ -632,7 +638,7 @@ const navWithState = MAIN_NAV.map((item, idx) => {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeAllDropdowns();
+      closeAllDropdowns(undefined, true);
       if (mobileDrawer && mobileDrawer.dataset.open === 'true') setDrawerOpen(false);
     }
   });

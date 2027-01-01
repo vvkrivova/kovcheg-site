@@ -369,6 +369,8 @@ const triageGroups: Array<{
           <article class="shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-center first:snap-start last:snap-end flex flex-col gap-3.5 md:gap-4 h-full">
             <a
               href={`/team/${sp.slug}/`}
+              tabindex="-1"
+              aria-hidden="true"
               class="block w-full aspect-[4/3] overflow-hidden rounded-[18px] border border-hairline bg-fog/55 hover:border-pine transition-colors"
             >
               <img
@@ -399,7 +401,7 @@ const triageGroups: Array<{
         ))}
       </div>
 
-      <div id="home-team-dots" class="flex md:hidden items-center justify-center gap-0 mt-3" aria-label="Навигация по карточкам врачей">
+      <div id="home-team-dots" role="group" class="flex md:hidden items-center justify-center gap-0 mt-3" aria-label="Навигация по карточкам врачей">
         {HOME_SPECIALISTS.map((sp, i) => (
           <button
             type="button"

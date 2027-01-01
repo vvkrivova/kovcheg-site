@@ -18,7 +18,7 @@ const methods = [
   },
   {
     title: 'Комфортная среда',
-    text: 'Заказное питание, тренажёрный зал, пребывание в двухместной палате.',
+    text: 'Трёхразовое питание, комфортные палаты (двухместные и одноместная «Люкс») и зона отдыха.',
   },
   {
     title: 'Помощь',
@@ -76,6 +76,8 @@ const patientLetters = mediaData.patientLetters;
             {chiefDoctor && (
               <a
                 href={`/team/${chiefDoctor.slug}/`}
+                tabindex="-1"
+                aria-hidden="true"
                 class="block w-full aspect-[4/3] sm:aspect-[3/4] overflow-hidden rounded-[16px] border border-hairline bg-surface hover:border-pine transition-colors"
               >
                 <img
@@ -154,6 +156,7 @@ const patientLetters = mediaData.patientLetters;
 
       <div
         id="about-methods-dots"
+        role="group"
         class="flex md:hidden items-center justify-center gap-0 mt-3"
         aria-label="Навигация по методам центра"
       >

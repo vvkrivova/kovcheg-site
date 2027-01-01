@@ -16,14 +16,15 @@ const included = [
   'Работа с мышлением и поведением',
   'Задания, которые проверяет куратор',
   'Ежедневная групповая терапия и выездные группы поддержки',
+  'Участие семьи в программе (2 раза в неделю)',
 ];
 
 const clinicPhotos = mediaData.rehabPhotos;
 
 const conditions = [
-  'Комфортные палаты',
+  'Комфортные палаты (двухместные и одноместная «Люкс»)',
   'Трёхразовое питание',
-  'Комната для курения',
+  'Зона отдыха и комната для курения',
   'Круглосуточное наблюдение специалистов',
 ];
 
@@ -162,6 +163,7 @@ const exclusions = [
 
         <div
           id="rehab-cards-dots"
+          role="group"
           class="flex lg:hidden items-center justify-center gap-0 mt-2.5"
           aria-label="Навигация по составу курса"
         >
@@ -210,6 +212,7 @@ const exclusions = [
 
       <div
         id="rehab-stages-dots"
+        role="group"
         class="flex md:hidden items-center justify-center gap-0 mt-3"
         aria-label="Навигация по этапам курса"
       >

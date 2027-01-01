@@ -76,12 +76,12 @@ import { FOOTER_LEGAL_LINKS, SITE } from '../data/site';
           {SITE.legalName} · ИНН {SITE.inn} · ОГРН {SITE.ogrn} · {SITE.licenseFull}
         </p>
 
-        <ul class="flex flex-wrap gap-x-5 gap-y-1.5 text-fog shrink-0">
+        <ul class="flex flex-wrap gap-x-5 gap-y-2.5 text-fog shrink-0">
           {FOOTER_LEGAL_LINKS.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="hover:text-mint underline underline-offset-4 decoration-white/30 hover:decoration-mint transition-colors"
+                class="inline-block py-1 hover:text-mint underline underline-offset-4 decoration-white/30 hover:decoration-mint transition-colors"
               >
                 {item.label}
               </a>

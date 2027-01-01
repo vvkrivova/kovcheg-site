@@ -29,14 +29,14 @@ const isDocument = mode === 'document';
 >
   <div class="flex flex-col max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))]">
     <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-hairline bg-surface shrink-0">
-      <h3 id={`${id}-title`} data-lb-title class="text-[15px] sm:text-[16px] font-medium text-obsidian truncate">
+      <h2 id={`${id}-title`} data-lb-title class="text-[15px] sm:text-[16px] font-medium text-obsidian truncate">
         {defaultTitle}
-      </h3>
+      </h2>
       <button
         type="button"
         data-lb-close
         aria-label="Закрыть просмотр"
-        class="w-9 h-9 rounded-[10px] border border-hairline hover:bg-fog inline-flex items-center justify-center text-obsidian shrink-0 cursor-pointer transition-colors"
+        class="w-11 h-11 md:w-9 md:h-9 rounded-[10px] border border-hairline hover:bg-fog inline-flex items-center justify-center text-obsidian shrink-0 cursor-pointer transition-colors"
       >
         <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />

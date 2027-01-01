@@ -140,15 +140,26 @@ export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
             : 'Укажите корректный @username в Telegram (5–32 латинских символа) или номер телефона.',
       };
     }
-  } else if (digits.length < 11) {
-    return {
-      ok: false,
-      field: 'phone',
-      message:
-        digits.length === 0
-          ? 'Введите номер телефона (11 цифр).'
-          : `В номере нужно 11 цифр — сейчас введено ${digits.length}.`,
-    };
+  } else {
+    const isInternational = raw.startsWith('+') && digits.length > 0 && digits[0] !== '7';
+    if (isInternational) {
+      if (!/^[+\d\s().-]+$/.test(raw) || digits.length < 8 || digits.length > 15) {
+        return {
+          ok: false,
+          field: 'phone',
+          message: 'Введите полный международный номер (от 8 до 15 цифр после +).',
+        };
+      }
+    } else if (digits.length < 11) {
+      return {
+        ok: false,
+        field: 'phone',
+        message:
+          digits.length === 0
+            ? 'Введите номер телефона (11 цифр).'
+            : `В номере нужно 11 цифр — сейчас введено ${digits.length}.`,
+      };
+    }
   }
   if (!payload.consent) {
     return {
