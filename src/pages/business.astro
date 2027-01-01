@@ -138,7 +138,7 @@ const b2bPriceTable = [
             aria-current={i === 0 ? 'true' : undefined}
             class:list={[
               'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
-              i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/25',
+              i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/45',
             ]}
           />
         ))}
@@ -179,7 +179,7 @@ const b2bPriceTable = [
             aria-current={i === 0 ? 'true' : undefined}
             class:list={[
               'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
-              i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/25',
+              i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/45',
             ]}
           />
         ))}
@@ -243,7 +243,7 @@ const b2bPriceTable = [
             aria-current={i === 0 ? 'true' : undefined}
             class:list={[
               'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
-              i === 0 ? 'w-6 bg-mint' : 'w-2 bg-surface/25',
+              i === 0 ? 'w-6 bg-mint' : 'w-2 bg-surface/45',
             ]}
           />
         ))}
@@ -416,27 +416,26 @@ const b2bPriceTable = [
 <script>
   import { initMobileCarousel } from '../lib/carousel';
   import { submitLead, formatSubmitError } from '../lib/lead';
-  import { attachPhoneMask } from '../lib/phone';
 
   initMobileCarousel({
     trackId: 'b2b-services-track',
     dotSelector: '[data-b2b-srv-dot]',
     activeClass: 'bg-pine',
-    inactiveClass: 'bg-obsidian/25',
+    inactiveClass: 'bg-obsidian/45',
   });
 
   initMobileCarousel({
     trackId: 'b2b-risks-track',
     dotSelector: '[data-b2b-risk-dot]',
     activeClass: 'bg-pine',
-    inactiveClass: 'bg-obsidian/25',
+    inactiveClass: 'bg-obsidian/45',
   });
 
   initMobileCarousel({
     trackId: 'b2b-workflow-track',
     dotSelector: '[data-b2b-step-dot]',
     activeClass: 'bg-mint',
-    inactiveClass: 'bg-surface/25',
+    inactiveClass: 'bg-surface/45',
   });
 
   const form = document.getElementById('b2b-lead-form') as HTMLFormElement | null;
@@ -447,10 +446,6 @@ const b2bPriceTable = [
   const successEditBtn = successView?.querySelector<HTMLButtonElement>('[data-success-edit]');
 
   let lastB2bSubmission: { company: string; name: string; phone: string } | null = null;
-
-  if (form) {
-    attachPhoneMask(form);
-  }
 
   const b2bPhoneInput = form?.querySelector<HTMLInputElement>('input[name="phone"]');
   const b2bConsentInput = form?.querySelector<HTMLInputElement>('input[name="consent"]');

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import PhotoLightbox from '../components/PhotoLightbox.astro';
 import { SITE } from '../data/site';
 import { SPECIALISTS_WITH_HOURS } from '../data/team';
 import mediaData from '../data/media.json';
@@ -177,7 +178,7 @@ const medicationDocs = [
       </div>
 
       <!-- Реальные сканы документов: свайп-карусель на мобильном + 3 колонки на десктопе + просмотр крупно -->
-      <div class="lg:col-span-6" data-legal-gallery>
+      <div class="lg:col-span-6" data-photo-gallery>
         <p class="text-[13.5px] text-sage-ink mb-3.5">
           Официальные документы. Нажмите на лист, чтобы открыть крупно.
         </p>
@@ -186,13 +187,12 @@ const medicationDocs = [
           id="legal-scans-track"
           class="legal-track flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-1 md:grid md:grid-cols-3 md:gap-4 md:mx-0 md:px-0 md:pb-0 md:overflow-visible"
         >
-          {legalScans.map((doc, idx) => (
+          {legalScans.map((doc) => (
             <figure class="shrink-0 w-[68%] sm:w-[44%] md:w-auto snap-center first:snap-start last:snap-end space-y-2">
               <button
                 type="button"
-                data-legal-open
-                data-legal-index={idx}
-                data-legal-title={doc.title}
+                data-gallery-open
+                data-gallery-title={doc.title}
                 class="group relative block w-full aspect-[3/4] overflow-hidden rounded-[14px] border border-hairline hover:border-pine bg-fog/55 transition-colors cursor-pointer text-left"
               >
                 <img
@@ -225,7 +225,7 @@ const medicationDocs = [
               aria-current={i === 0 ? 'true' : undefined}
               class:list={[
                 'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
-                i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/25',
+                i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/45',
               ]}
             />
           ))}
@@ -315,7 +315,7 @@ const medicationDocs = [
             aria-current={i === 0 ? 'true' : undefined}
             class:list={[
               'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
-              i === 0 ? 'w-6 bg-mint' : 'w-2 bg-surface/25',
+              i === 0 ? 'w-6 bg-mint' : 'w-2 bg-surface/45',
             ]}
           />
         ))}
@@ -565,63 +565,12 @@ const medicationDocs = [
     </div>
   </section>
 
-  <!-- Lightbox для просмотра и перелистывания официальных сканов -->
-  <dialog
+  <PhotoLightbox
     id="legal-lightbox"
-    class="kovcheg-dialog !max-w-[min(860px,calc(100vw-1.5rem))]"
-    aria-labelledby="legal-lightbox-title"
-    {...({ closedby: 'any' } as Record<string, string>)}
-  >
-    <div class="flex flex-col max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))]">
-      <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-hairline bg-surface shrink-0">
-        <h3 id="legal-lightbox-title" class="text-[15px] sm:text-[16px] font-medium text-obsidian truncate">
-          Документ
-        </h3>
-        <button
-          type="button"
-          id="legal-lightbox-close"
-          aria-label="Закрыть просмотр"
-          class="w-9 h-9 rounded-[10px] border border-hairline hover:bg-fog inline-flex items-center justify-center text-obsidian shrink-0 cursor-pointer transition-colors"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
-
-      <div id="legal-lightbox-body" tabindex="0" aria-label="Область просмотра скана документа" class="overflow-y-auto p-3 sm:p-5 bg-fog/55 flex-1">
-        <img
-          id="legal-lightbox-img"
-          alt=""
-          class="w-full h-auto rounded-[10px] border border-hairline bg-surface block"
-        />
-      </div>
-
-      <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-t border-hairline bg-surface shrink-0">
-        <button
-          type="button"
-          id="legal-prev"
-          aria-disabled="false"
-          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer aria-disabled:opacity-35 aria-disabled:cursor-not-allowed"
-        >
-          ← Назад
-        </button>
-
-        <span id="legal-counter" aria-live="polite" aria-atomic="true" class="text-[13px] font-medium text-sage-ink tabular-nums">
-          1 / 3
-        </span>
-
-        <button
-          type="button"
-          id="legal-next"
-          aria-disabled="false"
-          class="inline-flex items-center justify-center h-10 px-3.5 sm:px-4 rounded-[10px] border border-hairline bg-fog/55 hover:bg-fog text-[13.5px] font-medium text-obsidian transition-colors cursor-pointer aria-disabled:opacity-35 aria-disabled:cursor-not-allowed"
-        >
-          Дальше →
-        </button>
-      </div>
-    </div>
-  </dialog>
+    mode="document"
+    defaultTitle="Документ"
+    bodyAriaLabel="Область просмотра скана документа"
+  />
 </BaseLayout>
 
 <style>
@@ -646,118 +595,15 @@ const medicationDocs = [
     trackId: 'legal-scans-track',
     dotSelector: '[data-scan-dot]',
     activeClass: 'bg-pine',
-    inactiveClass: 'bg-obsidian/25',
+    inactiveClass: 'bg-obsidian/45',
   });
 
   initMobileCarousel({
     trackId: 'legal-schedule-track',
     dotSelector: '[data-schedule-dot]',
     activeClass: 'bg-mint',
-    inactiveClass: 'bg-surface/25',
+    inactiveClass: 'bg-surface/45',
   });
-
-  const lightbox = document.getElementById('legal-lightbox') as HTMLDialogElement | null;
-  const lbBody = document.getElementById('legal-lightbox-body');
-  const lbImg = document.getElementById('legal-lightbox-img') as HTMLImageElement | null;
-  const lbTitle = document.getElementById('legal-lightbox-title');
-  const lbClose = document.getElementById('legal-lightbox-close');
-  const lbPrev = document.getElementById('legal-prev') as HTMLButtonElement | null;
-  const lbNext = document.getElementById('legal-next') as HTMLButtonElement | null;
-  const lbCounter = document.getElementById('legal-counter');
-
-  let activeItems: Array<{ src: string; title: string }> = [];
-  let activeIndex = 0;
-
-  const renderPage = (idx: number, force = false) => {
-    if (!lbImg || !activeItems.length) return;
-    const clamped = Math.max(0, Math.min(activeItems.length - 1, idx));
-    if (!force && clamped === activeIndex && lbImg.getAttribute('src')) return;
-    activeIndex = clamped;
-    const item = activeItems[activeIndex];
-    lbImg.src = item.src;
-    lbImg.alt = item.title;
-    lbImg.classList.remove('kovcheg-fade-in');
-    void lbImg.offsetWidth;
-    lbImg.classList.add('kovcheg-fade-in');
-    if (lbTitle) lbTitle.textContent = item.title;
-    if (lbCounter) lbCounter.textContent = `${activeIndex + 1} / ${activeItems.length}`;
-    if (lbPrev) lbPrev.setAttribute('aria-disabled', String(activeIndex === 0));
-    if (lbNext) lbNext.setAttribute('aria-disabled', String(activeIndex === activeItems.length - 1));
-    if (lbBody) lbBody.scrollTop = 0;
-  };
-
-  document.querySelectorAll<HTMLButtonElement>('[data-legal-open]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (!lightbox || !lbImg) return;
-      const gallery = btn.closest<HTMLElement>('[data-legal-gallery]');
-      const btns = gallery
-        ? Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-legal-open]'))
-        : [btn];
-      activeItems = btns.map((b) => ({
-        src: b.querySelector('img')?.getAttribute('src') || '',
-        title: b.dataset.legalTitle || 'Документ',
-      }));
-      const startIdx = Math.max(0, btns.indexOf(btn));
-      renderPage(startIdx, true);
-      lightbox.showModal();
-    });
-  });
-
-  lbPrev?.addEventListener('click', () => {
-    if (activeIndex > 0) renderPage(activeIndex - 1);
-  });
-  lbNext?.addEventListener('click', () => {
-    if (activeIndex < activeItems.length - 1) renderPage(activeIndex + 1);
-  });
-  lbClose?.addEventListener('click', () => lightbox?.close());
-
-  lightbox?.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      if (activeIndex > 0) renderPage(activeIndex - 1);
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      if (activeIndex < activeItems.length - 1) renderPage(activeIndex + 1);
-    }
-  });
-
-  let touchStartX = 0;
-  let touchStartY = 0;
-  lbBody?.addEventListener(
-    'touchstart',
-    (e) => {
-      if (e.touches.length !== 1) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-    },
-    { passive: true }
-  );
-  lbBody?.addEventListener(
-    'touchend',
-    (e) => {
-      if (!e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        if (dx < 0 && activeIndex < activeItems.length - 1) {
-          renderPage(activeIndex + 1);
-        } else if (dx > 0 && activeIndex > 0) {
-          renderPage(activeIndex - 1);
-        }
-      }
-    },
-    { passive: true }
-  );
-
-  if (lightbox && !('closedBy' in HTMLDialogElement.prototype)) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target !== lightbox) return;
-      const r = lightbox.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
-        lightbox.close();
-      }
-    });
-  }
 
   const openPrivacyDoc = () => {
     const el = document.getElementById('privacy') as HTMLDetailsElement | null;

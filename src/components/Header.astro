@@ -10,7 +10,7 @@ interface Props {
 const { currentPath = '/', theme = 'light' } = Astro.props;
 const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const strippedPath =
-  basePrefix && currentPath.startsWith(basePrefix)
+  basePrefix && (currentPath === basePrefix || currentPath.startsWith(`${basePrefix}/`))
     ? currentPath.slice(basePrefix.length) || '/'
     : currentPath;
 const stripSlash = (p: string) => (p === '/' ? '/' : p.replace(/\/$/, ''));
@@ -470,11 +470,11 @@ const navWithState = MAIN_NAV.map((item, idx) => {
       ) : (
         <a
           href={item.href}
-          aria-current={stripSlash(item.href) === normalizedPath ? 'page' : undefined}
+          aria-current={item.isCurrent ? 'page' : undefined}
           class:list={[
             'flex items-center justify-between gap-3 py-3.5 text-[18px] leading-[1.2] font-medium tracking-[-0.02em] border-b last:border-b-0 transition-colors',
             isHeroOverlay ? 'border-white/12' : 'border-hairline/60',
-            stripSlash(item.href) === normalizedPath
+            item.isCurrent
               ? isHeroOverlay
                 ? 'text-mint'
                 : 'text-pine'

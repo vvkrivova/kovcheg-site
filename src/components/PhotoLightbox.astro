@@ -1,22 +1,36 @@
 ---
 interface Props {
   id?: string;
+  mode?: 'photo' | 'document';
+  defaultTitle?: string;
+  bodyAriaLabel?: string;
 }
 
-const { id = 'photo-lightbox' } = Astro.props;
+const {
+  id = 'photo-lightbox',
+  mode = 'photo',
+  defaultTitle = mode === 'document' ? 'Документ' : 'Фотография клиники',
+  bodyAriaLabel = mode === 'document' ? 'Область просмотра документа' : 'Область просмотра изображения',
+} = Astro.props;
+
+const isDocument = mode === 'document';
 ---
 
 <dialog
   id={id}
   data-photo-lightbox
-  class="kovcheg-dialog !max-w-[min(920px,calc(100vw-1.5rem))]"
+  data-default-title={defaultTitle}
+  class:list={[
+    'kovcheg-dialog',
+    isDocument ? '!max-w-[min(860px,calc(100vw-1.5rem))]' : '!max-w-[min(920px,calc(100vw-1.5rem))]',
+  ]}
   aria-labelledby={`${id}-title`}
   {...({ closedby: 'any' } as Record<string, string>)}
 >
   <div class="flex flex-col max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))]">
     <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-hairline bg-surface shrink-0">
       <h3 id={`${id}-title`} data-lb-title class="text-[15px] sm:text-[16px] font-medium text-obsidian truncate">
-        Фотография клиники
+        {defaultTitle}
       </h3>
       <button
         type="button"
@@ -30,11 +44,22 @@ const { id = 'photo-lightbox' } = Astro.props;
       </button>
     </div>
 
-    <div data-lb-body tabindex="0" aria-label="Область просмотра изображения" class="overflow-y-auto p-3 sm:p-5 bg-fog/55 flex-1 flex items-center justify-center">
+    <div
+      data-lb-body
+      tabindex="0"
+      aria-label={bodyAriaLabel}
+      class:list={[
+        'overflow-y-auto p-3 sm:p-5 bg-fog/55 flex-1',
+        !isDocument && 'flex items-center justify-center',
+      ]}
+    >
       <img
         data-lb-img
         alt=""
-        class="w-full h-auto max-h-[68dvh] object-contain rounded-[10px] border border-hairline bg-surface block"
+        class:list={[
+          'w-full h-auto rounded-[10px] border border-hairline bg-surface block',
+          !isDocument && 'max-h-[68dvh] object-contain',
+        ]}
       />
     </div>
 
@@ -49,7 +74,7 @@ const { id = 'photo-lightbox' } = Astro.props;
       </button>
 
       <span data-lb-counter aria-live="polite" aria-atomic="true" class="text-[13px] font-medium text-sage-ink tabular-nums">
-        1 / 4
+        1 / 1
       </span>
 
       <button
@@ -69,6 +94,7 @@ const { id = 'photo-lightbox' } = Astro.props;
     if (lightbox.dataset.bound === '1') return;
     lightbox.dataset.bound = '1';
 
+    const fallbackTitle = lightbox.dataset.defaultTitle || 'Изображение';
     const lbBody = lightbox.querySelector<HTMLElement>('[data-lb-body]');
     const lbImg = lightbox.querySelector<HTMLImageElement>('[data-lb-img]');
     const lbTitle = lightbox.querySelector<HTMLElement>('[data-lb-title]');
@@ -99,6 +125,8 @@ const { id = 'photo-lightbox' } = Astro.props;
     };
 
     document.querySelectorAll<HTMLButtonElement>('[data-gallery-open]').forEach((btn) => {
+      const targetId = btn.dataset.galleryTarget;
+      if (targetId && targetId !== lightbox.id) return;
       btn.addEventListener('click', () => {
         const gallery = btn.closest<HTMLElement>('[data-photo-gallery]');
         const btns = gallery
@@ -106,7 +134,7 @@ const { id = 'photo-lightbox' } = Astro.props;
           : [btn];
         activeItems = btns.map((b) => ({
           src: b.querySelector('img')?.getAttribute('src') || '',
-          title: b.dataset.galleryTitle || 'Фотография клиники',
+          title: b.dataset.galleryTitle || fallbackTitle,
         }));
         const startIdx = Math.max(0, btns.indexOf(btn));
         renderPage(startIdx, true);

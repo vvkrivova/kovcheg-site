@@ -3,21 +3,36 @@ import { typografHtml } from './lib/typograf';
 
 const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 
+function prefixSinglePath(rest: string): string {
+  const normalized = `/${rest}`;
+  if (normalized === BASE_PREFIX || normalized.startsWith(`${BASE_PREFIX}/`)) {
+    return normalized;
+  }
+  if (rest === '') {
+    return `${BASE_PREFIX}/`;
+  }
+  return `${BASE_PREFIX}/${rest}`;
+}
+
 function prefixRootPaths(html: string): string {
   if (!BASE_PREFIX) return html;
-  return html.replace(
-    /\b(href|src)="\/(?!\/)([^"]*)"/g,
-    (full, attr: string, rest: string) => {
-      const normalized = `/${rest}`;
-      if (normalized === BASE_PREFIX || normalized.startsWith(`${BASE_PREFIX}/`)) {
-        return full;
+  return html
+    .replace(
+      /(?<=[\s])(href|src|action|poster)="\/(?!\/)([^"]*)"/g,
+      (_full, attr: string, rest: string) => `${attr}="${prefixSinglePath(rest)}"`
+    )
+    .replace(
+      /(?<=[\s])srcset="([^"]*)"/g,
+      (_full, value: string) => {
+        const rewritten = value
+          .split(',')
+          .map((part) =>
+            part.replace(/^(\s*)\/(?!\/)(\S*)/, (_m, lead: string, rest: string) => `${lead}${prefixSinglePath(rest)}`)
+          )
+          .join(',');
+        return `srcset="${rewritten}"`;
       }
-      if (rest === '') {
-        return `${attr}="${BASE_PREFIX}/"`;
-      }
-      return `${attr}="${BASE_PREFIX}/${rest}"`;
-    }
-  );
+    );
 }
 
 export const onRequest = defineMiddleware(async (_context, next) => {

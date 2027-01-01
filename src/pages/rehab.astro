@@ -173,7 +173,7 @@ const exclusions = [
               aria-current={i === 0 ? 'true' : undefined}
               class:list={[
                 'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
-                i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/25',
+                i === 0 ? 'w-6 bg-pine' : 'w-2 bg-obsidian/45',
               ]}
             />
           ))}
@@ -221,7 +221,7 @@ const exclusions = [
             aria-current={i === 0 ? 'true' : undefined}
             class:list={[
               'carousel-dot h-2 rounded-full transition-all duration-200 cursor-pointer',
-              i === 0 ? 'w-6 bg-mint' : 'w-2 bg-surface/25',
+              i === 0 ? 'w-6 bg-mint' : 'w-2 bg-surface/45',
             ]}
           />
         ))}
@@ -317,13 +317,13 @@ const exclusions = [
     trackId: 'rehab-cards-track',
     dotSelector: '[data-rehab-card-dot]',
     activeClass: 'bg-pine',
-    inactiveClass: 'bg-obsidian/25',
+    inactiveClass: 'bg-obsidian/45',
   });
 
   initMobileCarousel({
     trackId: 'rehab-stages-track',
     dotSelector: '[data-rehab-stage-dot]',
     activeClass: 'bg-mint',
-    inactiveClass: 'bg-surface/25',
+    inactiveClass: 'bg-surface/45',
   });
 </script>
